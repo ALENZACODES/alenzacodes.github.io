@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALENZA CODES — Open tools for real problems</title>
+<link rel="icon" href="assets/favicon.png">
+<meta name="description" content="ALENZA CODES is a small Toronto software studio building open, careful tools for accessibility, housing, transit and personal finance.">
+<style>
+  :root{--ink:#0f1a24;--muted:#5b6b78;--line:#e3e8ec;--bg:#f7f9fa;--accent:#c2552d;--deep:#14283a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.top{position:absolute;inset:0 0 auto 0;z-index:2}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;color:#fff;text-decoration:none}
+  nav a{color:#fff;opacity:.85;text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{opacity:1}
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-start;color:#fff;overflow:hidden;
+        background:linear-gradient(180deg,#1d3b55 0%,#3d6a86 45%,#e9b48a 100%)}
+  .hero .photo{position:absolute;inset:0;background:url("assets/hero.jpg") 70% center/cover no-repeat}
+  @media (max-width:760px){.hero .photo{background-image:url("assets/hero-mobile.jpg");background-position:center bottom}}
+  .hero svg{position:absolute;bottom:0;left:0;width:100%;height:70%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,32,.72) 0%,rgba(8,18,32,.35) 45%,rgba(8,18,32,0) 70%)}
+  .hero .copy{position:relative;width:100%;padding:150px 24px 0}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin:0 0 16px;max-width:13ch}
+  .hero p{font-size:clamp(17px,1.8vw,20px);max-width:38ch;margin:0 0 28px;opacity:.95}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:10px}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.8)}
+  section{padding:84px 0}
+  h2{font-size:32px;margin:0 0 8px}
+  .lede{color:var(--muted);max-width:60ch;margin:0 0 40px;font-size:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;background:#fff}
+  .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .card h3{margin:6px 0 8px;font-size:20px}
+  .card p{margin:0 0 16px;color:#33424f;flex:1}
+  .card .links a{margin-right:14px;font-weight:600;font-size:15px}
+  .alt{background:var(--bg)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+  .cols h3{margin:0 0 6px}
+  .cols p{margin:0;color:#33424f}
+  footer{background:var(--deep);color:#c9d5de;padding:40px 0;font-size:14px}
+  footer a{color:#fff}
+  @media (max-width:640px){nav{display:none}.hero .shade{background:linear-gradient(180deg,rgba(8,18,32,.55) 0%,rgba(8,18,32,.45) 60%,rgba(8,18,32,.2) 100%)}.hero .copy{padding-top:110px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.png" alt="" width="44" height="18" style="height:18px;width:auto">ALENZA CODES</a>
+  <nav><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero" aria-label="Introduction">
+  <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 600 L0 420 L180 300 L320 380 L520 180 L700 330 L880 120 L1040 260 L1200 60 L1440 300 L1440 600Z" fill="#20384d" opacity=".55"/>
+    <path d="M0 600 L0 480 L240 360 L420 450 L640 280 L860 430 L1060 300 L1260 400 L1440 340 L1440 600Z" fill="#132636" opacity=".85"/>
+  </svg>
+  <div class="photo" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap copy">
+    <h1>Open tools for the climb people are already on.</h1>
+    <p>ALENZA CODES is a small Toronto software studio. We build careful, open-source tools for accessibility, housing, transit and personal finance, and we say plainly what each one can and cannot do.</p>
+    <a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a>
+  </div>
+</section>
+
+<section id="work"><div class="wrap">
+  <h2>Work</h2>
+  <p class="lede">Every project below is public. Most run entirely in your browser and send nothing anywhere.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">Accessibility</span><h3>Access</h3>
+      <p>An offline-first accessibility prototype for Ontario, starting with people who live with spinal cord injury. Preferences stay on the device, and every record shows its source, licence, date and verification tier.</p>
+      <div class="links"><a href="https://alenzacodes.github.io/access-main/">Demo</a><a href="https://github.com/ALENZACODES/access-main">Code</a></div></article>
+    <article class="card"><span class="tag">Personal finance</span><h3>Renewal Radar</h3>
+      <p>Understand a Canadian mortgage renewal before you sign: read the letter, compare offers, check the stress-test switch question, and estimate the penalty with each lender's published method.</p>
+      <div class="links"><a href="https://renewal-radar-nplp.onrender.com">Live demo</a><a href="https://github.com/ALENZACODES/renewal-radar">Code</a></div></article>
+    <article class="card"><span class="tag">Transit</span><h3>Wait or Walk</h3>
+      <p>Subway stopped? Paste a TTC alert to see how often comparable recorded delays lasted ten minutes or more, and which timetabled buses are nearby.</p>
+      <div class="links"><a href="https://alenzacodes.github.io/wait-or-walk/">Live</a><a href="https://github.com/ALENZACODES/wait-or-walk">Code</a></div></article>
+    <article class="card"><span class="tag">Housing</span><h3>FixFile</h3>
+      <p>A free tool for Toronto tenants with a repair that isn't getting fixed: see which City provision may apply and leave with a dated repair log and a draft request letter. Not legal advice.</p>
+      <div class="links"><a href="https://alenzacodes.github.io/fixfile/">Live</a><a href="https://github.com/ALENZACODES/fixfile">Code</a></div></article>
+    <article class="card"><span class="tag">Learning</span><h3>Aleph</h3>
+      <p>An interactive Hebrew course with a companion book, built for reading Torah and prayers aloud and for getting around in Israel. A static web app that works offline.</p>
+      <div class="links"><a href="https://alef-review.onrender.com/">Live</a><a href="https://github.com/ALENZACODES/Al-Heb">Code</a></div></article>
+    <article class="card"><span class="tag">Beauty</span><h3>BELJOUR</h3>
+      <p>A beauty studio for trying looks on your own photo. Everything runs on your device, so photos never leave the browser.</p>
+      <div class="links"><a href="https://alenzacodes.github.io/beljour-app/">Try it</a></div></article>
+    <article class="card"><span class="tag">Renting</span><h3>Move-In Mark</h3>
+      <p>A Snap Spectacles Lens prototype that turns a new apartment into the checklist: eight hands-free move-in checks and a summary of recorded issues.</p>
+      <div class="links"><a href="https://github.com/ALENZACODES/move-in-mark">Code</a></div></article>
+    <article class="card"><span class="tag">Science tools</span><h3>Gem Check</h3>
+      <p>Tools for saving and checking sweeps from an open-source NV diamond magnetometer. A working prototype, tested on simulated and published data.</p>
+      <div class="links"><a href="https://alenzacodes.github.io/gem-check/">Try it</a><a href="https://github.com/ALENZACODES/gem-check">Code</a></div></article>
+  </div>
+</div></section>
+
+<section id="approach" class="alt"><div class="wrap">
+  <h2>Approach</h2>
+  <p class="lede">Small steps, honest limits, and tools people can check for themselves.</p>
+  <div class="cols">
+    <div><h3>Open by default</h3><p>Code is public, so anyone can see how a number was reached.</p></div>
+    <div><h3>Private by design</h3><p>Where we can, tools run in the browser and keep your data on your device.</p></div>
+    <div><h3>Clear about limits</h3><p>Each tool says what it does not know, and where an official source controls.</p></div>
+    <div><h3>Built with the people affected</h3><p>Accessibility work is shaped by lived experience and by the community it serves.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <p class="lede">ALENZA CODES was founded by John Khan in Toronto in 2024. John brings decades of experience in Canadian finance and a long record of community and accessibility advocacy to the studio's work. He is an AMD ROCm Certified Associate.</p>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lede">Questions, partnerships or feedback: find the studio on <a href="https://github.com/ALENZACODES">GitHub</a>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026
+</div></footer>
+</body>
+</html>
