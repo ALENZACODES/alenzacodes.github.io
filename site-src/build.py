@@ -22,25 +22,25 @@ EN_UI = {
     "skip": "Skip to content", "main": "Main", "menu": "Menu", "search": "Search", "nav": {},
     "more": [("Researchers", "/researchers/"), ("Method", "/method/"), ("Glossary", "/glossary/"), ("Institutes", "/institutes/"),
              ("Procurement", "/procurement/"), ("Risk briefs", "/risks/")],
-    "foot": [("Track", [("Blog", "/blog/"), ("Interactive tools", "/interactive/"), ("AI Watch", "/watch/"), ("Key dates", "/watch/calendar/"), ("World AI law", "/world/"), ("Frameworks", "/frameworks/")]),
+    "foot": [("Track", [("Analysis", "/blog/"), ("Interactive tools", "/interactive/"), ("AI Watch", "/watch/"), ("Key dates", "/watch/calendar/"), ("World AI law", "/world/"), ("Frameworks", "/frameworks/")]),
              ("Sectors", [("Healthcare AI", "/healthcare/"), ("Governance guides", "/guides/"), ("Glossary", "/glossary/"), ("Risk briefs", "/risks/"), ("Tool directory", "/tools/"), ("Sources we follow", "/sources/")]),
              ("People", [("Researchers", "/researchers/"), ("Institutes", "/institutes/"), ("Founder's outlook", "/outlook/"), ("Careers", "/careers/")]),
              ("Work with us", [("Services", "/services/"), ("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
-    "fine": f"Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed {REVIEWED}.",
+    "fine": "Information on this site is general and educational. It is not legal, medical, regulatory or financial advice. Every page links to its official sources; confirm against them before relying on it.",
     "legal": "Disclaimer &amp; privacy", "sitemap": "Site map",
     "company": "ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026",
 }
 FR_UI = {
     "skip": "Passer au contenu", "main": "Navigation principale", "menu": "Menu", "search": "Recherche",
-    "nav": {"Blog": "Blogue", "Watch": "Veille", "World": "Monde", "Frameworks": "Cadres", "Healthcare": "Santé",
+    "nav": {"Analysis": "Analyses", "Watch": "Veille", "World": "Monde", "Frameworks": "Cadres", "Healthcare": "Santé",
             "Tools": "Outils", "Guides": "Guides", "Services": "Services", "Careers": "Carrières"},
     "more": [("Chercheurs", "/researchers/"), ("Méthode", "/method/"), ("Glossaire", "/glossary/"), ("Instituts", "/institutes/"),
              ("Approvisionnement", "/procurement/"), ("Fiches de risques", "/risks/")],
-    "foot": [("Suivre", [("Blogue", "/blog/"), ("Outils interactifs", "/interactive/"), ("Veille IA", "/watch/"), ("Dates clés", "/watch/calendar/"), ("Lois sur l'IA dans le monde", "/world/"), ("Cadres", "/frameworks/")]),
+    "foot": [("Suivre", [("Analyses", "/blog/"), ("Outils interactifs", "/interactive/"), ("Veille IA", "/watch/"), ("Dates clés", "/watch/calendar/"), ("Lois sur l'IA dans le monde", "/world/"), ("Cadres", "/frameworks/")]),
              ("Secteurs", [("IA en santé", "/healthcare/"), ("Guides de gouvernance", "/guides/"), ("Glossaire", "/glossary/"), ("Fiches de risques", "/risks/"), ("Répertoire d'outils", "/tools/"), ("Nos sources", "/sources/")]),
              ("Personnes", [("Chercheurs", "/researchers/"), ("Instituts", "/institutes/"), ("Vision du fondateur", "/outlook/"), ("Carrières", "/careers/")]),
              ("Travailler avec nous", [("Services", "/services/"), ("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
-    "fine": f"L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier; vérifiez toujours auprès de la source officielle. Contenu révisé le {REVIEWED_FR}.",
+    "fine": "L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier. Chaque page renvoie à ses sources officielles; vérifiez-les avant de vous y fier.",
     "legal": "Avis et confidentialité", "sitemap": "Plan du site",
     "company": "ALENZA CODES est un studio de 2846352 Ontario Inc., Toronto (Ontario), Canada. &copy; 2026",
 }
@@ -48,7 +48,7 @@ FR_UI = {
 ORDER = ["watch", "world", "frameworks", "healthcare", "researchers", "institutes",
          "guides", "glossary", "services", "method", "procurement", "work", "about-site"]
 
-NAV = [("Blog", "/blog/"), ("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
+NAV = [("Analysis", "/blog/"), ("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
        ("Healthcare", "/healthcare/"), ("Tools", "/interactive/"), ("Guides", "/guides/"), ("Services", "/services/"), ("Careers", "/careers/")]
 
 MD = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list"])
@@ -163,6 +163,34 @@ def card(p, sec, thumbs=False):
     return (f'<a class="card" href="{p["url"]}">' + th + (f'<span class="tag">{esc(tag)}</span>' if tag else "") +
             f'<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>')
 
+def row(p, label=None):
+    lab = f'<p class="label">{esc(label)}</p>' if label else ""
+    return f'<a class="row" href="{p["url"]}">{lab}<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>'
+
+def tile(p, label=None):
+    lab = f'<p class="label">{esc(label)}</p>' if label else ""
+    img = f'<img src="{p["hero"][0]}" alt="" loading="lazy">' if p.get("hero") else ""
+    return f'<a class="tile" href="{p["url"]}">{img}{lab}<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>'
+
+def render_blog(sec):
+    posts = sec["pages"]
+    deep = [p for p in posts if p.get("group") != "2026, month by month"]
+    months = [p for p in posts if p.get("group") == "2026, month by month"]
+    lead, rest = deep[0], deep[1:]
+    tl = "".join(f'<li><span class="when">{esc(p["covers"].split()[0][:3])}</span><div><h3><a href="{p["url"]}">{esc(p["title"].split(": ", 1)[-1][:1].upper() + p["title"].split(": ", 1)[-1][1:])}</a></h3><p>{esc(p["summary"])}</p></div></li>' for p in months)
+    out = head(sec["title"], sec["summary"], sec["url"])
+    out += f"""<main id="main" class="wrap page">
+{crumbs([(sec["title"], None)])}
+<header class="sechead"><h1>Analysis and commentary</h1><p class="deck">Original analysis of AI governance, built on public records and open data. Every chart can be explored, and its data downloaded.</p></header>
+<a class="lead" href="{lead["url"]}"><img src="{lead["hero"][0]}" alt="{esc(lead["hero"][1])}"><div><h3>{esc(lead["title"])}</h3><p>{esc(lead["summary"])}</p></div></a>
+<h2 class="gh">Analysis</h2>
+<div class="tiles">{"".join(tile(p) for p in rest)}</div>
+<h2 class="gh">2026, month by month</h2>
+<p class="glede">One review for each month of the year: the laws that took effect, the guidance that changed, and what the US federal record shows.</p>
+<ol class="timeline">{tl}</ol>
+</main>"""
+    return out + footer()
+
 CHARTS = {}
 def chart_html(cid):
     c = CHARTS.get(cid)
@@ -170,7 +198,7 @@ def chart_html(cid):
         raise SystemExit(f"missing chart {cid}")
     note = f'<p class="chart-note">{esc(c["note"])}</p>' if c.get("note") else ""
     dl = f' · <a href="{c["csv"]}" download>Download data (CSV)</a>' if c.get("csv") else ""
-    data = json.dumps({k: c[k] for k in ("type", "title", "x", "series")}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({k: c[k] for k in ("type", "title", "x", "series", "colors", "h") if k in c}, ensure_ascii=False).replace("</", "<\\/")
     return (f'<figure class="chart"><figcaption><strong>{esc(c["title"])}</strong></figcaption>'
             f'<div class="chart-legend"></div><div class="chart-canvas"></div><div class="chart-tip" role="status"></div>'
             f'<script type="application/json" class="chart-data">{data}</script>{note}'
@@ -183,13 +211,11 @@ def render_page(p, sec, allpages):
     if p.get("html"):
         body += p["html"]
     has_chart = "class=\"chart\"" in body
-    if p.get("covers"):
-        p.setdefault("_meta_extra", f'Covers {p["covers"]} · ')
     sources = p.get("sources") or []
     src_html = ""
     if sources:
-        src_html = '<section class="sources"><h2>Official sources &amp; further reading</h2><ul>' + "".join(
-            f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in sources) + "</ul></section>"
+        src_html = '<section class="sources"><h2>Sources</h2><ol>' + "".join(
+            f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in sources) + "</ol></section>"
     rel = []
     for r in p.get("related") or []:
         if r in allpages:
@@ -198,11 +224,11 @@ def render_page(p, sec, allpages):
         sib = [q for q in sec["pages"] if q["url"] != p["url"]]
         i = next((k for k, q in enumerate(sec["pages"]) if q["url"] == p["url"]), 0)
         rel = (sib[i:] + sib[:i])[:3]
-    rel_html = '<section class="related"><h2>Related</h2><div class="grid sm">' + "".join(card(q, sec) for q in rel[:4]) + "</div></section>"
+    rel_html = '<section class="related"><h2>Read next</h2><div class="rows">' + "".join(row(q) for q in rel[:4]) + "</div></section>"
     side = '<aside class="side"><strong><a href="' + sec["url"] + '">' + esc(sec["title"]) + '</a></strong><ul>' + "".join(
         f'<li><a href="{q["url"]}"' + (' aria-current="page"' if q["url"] == p["url"] else "") + f'>{esc(q.get("short") or q["title"])}</a></li>'
         for q in sec["pages"]) + "</ul></aside>"
-    mins = max(1, round(words(p["body"]) / 220))
+    mins = max(1, round(words(p["body"]) / 230 + body.count('class="chart"') * 0.4))
     note = ""
     facts = [(k, p[f]) for k, f in (("Jurisdiction", "where"), ("Status", "status"), ("Who it affects", "affects"),
              ("Date checked", "checked")) if p.get(f)]
@@ -215,11 +241,10 @@ def render_page(p, sec, allpages):
     out = head(p["title"], p["summary"], p["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], sec["url"]), (p.get("short") or p["title"], None)])}
-<div class="layout"><article class="prose">
-<p class="kicker">{esc(p.get("tag") or sec["title"])}</p>
+<div class="layout"><article class="prose{" app" if p.get("section") == "interactive" else ""}">
 <h1>{esc(p["title"])}</h1>
 <p class="deck">{esc(p["summary"])}</p>
-<p class="meta">{p.get("_meta_extra","")}{"Published" if p.get("covers") else "Reviewed"} {REVIEWED} · {mins} min read</p>
+{f'<p class="meta">Published {REVIEWED}. {mins}-minute read.</p>' if p.get("section") == "blog" else ""}
 {f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") and p.get("section") != "interactive" else ""}
 {note}
 {body}
@@ -233,6 +258,8 @@ def render_page(p, sec, allpages):
     return out
 
 def render_section(sec):
+    if sec["url"] == "/blog/":
+        return render_blog(sec)
     intro = md(sec.get("intro", ""))
     groups = sec.get("groups")
     if groups:
@@ -240,17 +267,17 @@ def render_section(sec):
         for g in groups:
             ps = [p for p in sec["pages"] if p.get("group") == g]
             if ps:
-                t = all(p.get("hero") and p.get("thumb", True) for p in ps)
-                blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec, t) for p in ps) + "</div>"
+                t = len(ps) > 1 and all(p.get("hero") and p.get("thumb", True) for p in ps)
+                blocks += f'<h2 class="gh">{esc(g)}</h2>' + (f'<div class="tiles">{"".join(tile(p) for p in ps)}</div>' if t else f'<div class="rows">{"".join(row(p) for p in ps)}</div>')
     else:
         t = all(p.get("hero") and p.get("thumb", True) for p in sec["pages"])
-        blocks = '<div class="grid">' + "".join(card(p, sec, t) for p in sec["pages"]) + "</div>"
+        blocks = f'<div class="tiles">{"".join(tile(p) for p in sec["pages"])}</div>' if t else f'<div class="rows">{"".join(row(p) for p in sec["pages"])}</div>'
     hero = f'<img class="sechero{" whole" if "whiteboard" in sec["hero"][0] or sec["hero"][0].endswith(".png") else ""}" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], None)])}
-<header class="sechead"><p class="kicker">{len(sec["pages"])} {sec.get("count_label", "pages")} · reviewed {REVIEWED}</p><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
-{hero}<div class="prose wide">{intro}</div>
+<header class="sechead"><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
+{hero}<div class="prose wide secintro">{intro}</div>
 {blocks}
 </main>"""
     return out + footer()
@@ -358,7 +385,7 @@ def main():
 
     # home, search, sitemap, 404
     import home
-    write("/", home.render(sections, head, footer, md, esc, card, REVIEWED)); urls.insert(0, "/")
+    write("/", home.render(sections, head, footer, md, esc, card, REVIEWED, chart_html=chart_html, charts=CHARTS)); urls.insert(0, "/")
     idx = [{"t": p["title"], "u": p["url"], "s": sections[p["section"]]["title"], "d": p["summary"],
             "k": " ".join(p.get("keywords", []))} for p in allpages.values()]
     idx += [{"t": s["title"], "u": s["url"], "s": "Section", "d": s["summary"], "k": ""} for s in sections.values() if not s.get("standalone")]
@@ -418,15 +445,15 @@ def render_page_fr(p, fp, sec, fsec):
     sources = p.get("sources") or []
     src_html = ""
     if sources:
-        src_html = '<section class="sources"><h2>Sources officielles et lectures complémentaires</h2><ul>' + "".join(
-            f'<li><a href="{esc(u)}" rel="noopener" hreflang="en">{esc(n)}</a></li>' for n, u in sources) + "</ul></section>"
+        src_html = '<section class="sources"><h2>Sources</h2><ol>' + "".join(
+            f'<li><a href="{esc(u)}" rel="noopener" hreflang="en">{esc(n)}</a></li>' for n, u in sources) + "</ol></section>"
     sib = [q for q in sec["pages"] if q["url"] in FR_URLS]
     side = ('<aside class="side"><strong><a href="' + sec["url"] + '">' + esc(fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"])) + '</a></strong><ul>' + "".join(
         f'<li><a href="{q["url"]}"' + (' aria-current="page"' if q["url"] == p["url"] else "") + f'>{esc(FR_PAGES[q["url"]].get("short") or FR_PAGES[q["url"]]["title"])}</a></li>'
         for q in sib) + "</ul></aside>")
     rel = [q for q in sib if q["url"] != p["url"]][:3]
-    rel_html = ('<section class="related"><h2>À lire aussi</h2><div class="grid sm">' + "".join(
-        f'<a class="card" href="{q["url"]}"><span class="tag">{esc(fsec["title"] if fsec else "")}</span><h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
+    rel_html = ('<section class="related"><h2>À lire aussi</h2><div class="rows">' + "".join(
+        f'<a class="row" href="{q["url"]}"><h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
         for q in rel) + "</div></section>") if rel else ""
     mins = max(1, round(words(fp["body"]) / 200))
     note = f'<p class="note">{esc(fp["disclaimer"])}</p>' if fp.get("disclaimer") else ""
@@ -439,10 +466,9 @@ def render_page_fr(p, fp, sec, fsec):
     out += f"""<main id="main" class="wrap page">
 {crumbs([(fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"]), sec["url"]), (fp.get("short") or fp["title"], None)], "fr")}
 <div class="layout"><article class="prose">
-<p class="kicker">{esc(kicker)}</p>
 <h1>{esc(fp["title"])}</h1>
 <p class="deck">{esc(fp["summary"])}</p>
-<p class="meta">Révisé le {REVIEWED_FR} · {mins} min de lecture · <a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
+<p class="meta"><a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
 {hero}
 {note}
 {body}
@@ -456,8 +482,8 @@ def render_page_fr(p, fp, sec, fsec):
 
 def render_section_fr(sec, fsec):
     cards = "".join(
-        f'<a class="card" href="{q["url"]}">' + (f'<img class="thumb" src="{q["hero"][0]}" alt="" loading="lazy">' if q.get("hero") else "") +
-        f'<span class="tag">{esc(fsec["title"])}</span><h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
+        f'<a class="tile" href="{q["url"]}">' + (f'<img src="{q["hero"][0]}" alt="" loading="lazy">' if q.get("hero") else "") +
+        f'<h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
         for q in sec["pages"] if q["url"] in FR_URLS)
     rest = [q for q in sec["pages"] if q["url"] not in FR_URLS]
     more = ""
@@ -468,9 +494,9 @@ def render_section_fr(sec, fsec):
     out = head(fsec["title"], fsec["summary"], "/fr" + sec["url"], lang="fr")
     out += f"""<main id="main" class="wrap page">
 {crumbs([(fsec["title"], None)], "fr")}
-<header class="sechead"><p class="kicker">Révisé le {REVIEWED_FR}</p><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
+<header class="sechead"><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
 {hero}<div class="prose wide">{md(fsec.get("intro", ""))}</div>
-<div class="grid">{cards}</div>
+<div class="tiles">{cards}</div>
 {more}
 </main>"""
     return en_marker(localize(out + footer("fr")))
@@ -487,8 +513,7 @@ def render_home_fr(sections, allpages):
             f'<a class="card" href="{p["url"]}"><h3>{esc(FR_PAGES[p["url"]]["title"])}</h3><p>{esc(FR_PAGES[p["url"]]["summary"])}</p></a>' for p in ps) + "</div>"
     out = head("ALENZA CODES : une IA responsable, à l'ère de l'information", "ALENZA CODES évalue et met à l'essai les systèmes d'IA, avec des preuves que chacun peut vérifier, et publie une veille ouverte sur la gouvernance de l'IA.", "/fr/", lang="fr")
     out += f"""<main id="main" class="wrap page">
-<header class="sechead"><p class="kicker">Gouvernance de l'IA · Toronto, Canada</p>
-<h1>Une IA responsable, à l'ère de l'information.</h1>
+<header class="sechead"><h1>Une IA responsable, à l'ère de l'information.</h1>
 <p class="deck">ALENZA CODES évalue les systèmes d'IA avec des preuves que chacun peut vérifier, publie une méthode d'évaluation ouverte et suit la façon dont le monde encadre l'intelligence artificielle : lois, normes, conformité en santé et chercheurs du domaine.</p></header>
 <div class="prose wide">
 <p>Nous traduisons le site en français par étapes, en commençant par les pages les plus consultées. Les pages ci-dessous sont offertes en français; les autres sont pour le moment en anglais et sont signalées comme telles.</p>

@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "blog", "title": "Blog",
+    "key": "blog", "title": "Analysis",
     "summary": "Data-driven writing on AI governance: a month-by-month look back at 2026, and deep dives built on open data you can download and reuse.",
     "groups": ["Data deep dives", "2026, month by month"],
     "intro": """

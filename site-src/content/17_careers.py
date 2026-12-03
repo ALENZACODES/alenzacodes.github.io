@@ -1,7 +1,7 @@
 SECTION = {
     "key": "careers", "hero": ('/assets/team-workshop.jpg', 'Illustration: a diverse team in a brick-walled Toronto studio, one colleague using a wheelchair reviews charts on a laptop while others map ideas on a whiteboard'), "title": "Careers", "count_label": "open positions",
     "summary": "Join ALENZA CODES: open roles in AI research, assurance, engineering, accessibility, public-sector partnerships and operations. Remote across Canada, Toronto-based.",
-    "groups": ["Research & Development", "Expert Services", "Engineering", "Sales & Partnerships", "G&A", "Students and fellowships"],
+    "groups": ["Research & Development", "Expert Services", "Engineering", "Sales & Partnerships", "Operations", "Students and fellowships"],
     "intro": """
 We are building a small, senior team that makes AI accountable: researchers, testers, engineers and people who know how public institutions work. We test AI so that it works for everyone, including people with disabilities, and we publish our methods openly.
 
@@ -120,7 +120,7 @@ J("healthcare-partnerships-manager", "Healthcare Partnerships Manager", "Sales &
   "You will work with health organisations adopting AI scribes, decision support and patient-facing tools, and with vendors preparing for regulators.",
   ["Develop relationships with hospitals, health agencies and health tech firms", "Shape offers around procurement and privacy requirements"],
   ["Experience in health technology, health system administration or health sales"]),
-J("operations-and-finance-coordinator", "Operations and Finance Coordinator", "G&A", CT,
+J("operations-and-finance-coordinator", "Operations and Finance Coordinator", "Operations", CT,
   "Keep the studio running smoothly as it grows.",
   "You will handle the operational backbone: contracts, invoicing, vendor and supplier registrations, insurance and compliance records.",
   ["Maintain supplier registrations and procurement documents", "Run invoicing, payables and basic bookkeeping", "Coordinate hiring logistics and onboarding"],
