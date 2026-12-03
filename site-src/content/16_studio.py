@@ -21,7 +21,7 @@ The information age was built on a simple bargain. Information became abundant, 
 
 ## What that means in practice
 
-It is why this site publishes its sources and review dates on every page; why our [assessment method](/method/) is open; why our [findings come with reproducible evidence](/method/evidence-standard/).
+It is why every page on this site links to its sources; why our [assessment method](/method/) is open; why our [findings come with reproducible evidence](/method/evidence-standard/).
 
 We expect the next decade of AI to be decided less by what models can do than by whether people can trust what they do. We intend to help make that trust earned.
 """, sources=[]),
@@ -131,7 +131,7 @@ summary="How to use the information on this site, how we handle privacy, and the
 body="""
 ## Information, not advice
 
-Content on alenza.dev is general information for education and orientation. It is **not legal, regulatory, medical, financial or professional advice**, and reading it does not create a client relationship. Laws and guidance change; always confirm against the official source and consult qualified advisers for your situation. Each page shows the date it was last reviewed.
+Content on alenza.dev is general information for education and orientation. It is **not legal, regulatory, medical, financial or professional advice**, and reading it does not create a client relationship. Laws and guidance change; always confirm against the official source and consult qualified advisers for your situation. Analysis pieces show their publication date, and regulatory pages give the dates of the rules they describe.
 
 ## Accuracy and corrections
 
@@ -153,6 +153,6 @@ This site uses **no cookies, no analytics, no advertising and no tracking script
 
 ## Accessibility
 
-We aim to meet WCAG 2.2 Level AA. If anything on this site is hard to use with your assistive technology, please tell us and we will fix it or provide the information another way.
+We aim to meet WCAG 2.2 Level AA. See our [accessibility statement](/accessibility/) for how we test and how to report a barrier.
 """, sources=[("GitHub Privacy Statement","https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement")]),
 ]
