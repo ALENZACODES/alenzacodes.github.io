@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample assessment report (fictional organisation) | ALENZA CODES</title>
+<meta name="description" content="A worked example of our single-system assessment, for a fictional municipality&#x27;s resident chatbot.">
+<link rel="canonical" href="https://alenza.dev/services/sample-report/">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:title" content="Sample assessment report (fictional organisation) | ALENZA CODES">
+<meta property="og:description" content="A worked example of our single-system assessment, for a fictional municipality&#x27;s resident chatbot.">
+<meta property="og:url" content="https://alenza.dev/services/sample-report/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alenza.dev/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
+  <nav class="primary" aria-label="Main"><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/researchers/">Researchers</a><a href="/guides/">Guides</a><a href="/services/" aria-current=page>Services</a><a href="/method/">Method</a><a href="/careers/">Careers</a><a href="/search/" class="srch" aria-label="Search">Search</a></nav>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/researchers/">Researchers</a><a href="/guides/">Guides</a><a href="/services/">Services</a><a href="/method/">Method</a><a href="/careers/">Careers</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/work/">Work</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+</div></header>
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/services/">Services</a> <span aria-hidden="true">/</span> <span>Sample assessment report (fictional organisation)</span></nav>
+<div class="layout"><article class="prose">
+<p class="kicker">Sample</p>
+<h1>Sample assessment report (fictional organisation)</h1>
+<p class="deck">A worked example of our single-system assessment, for a fictional municipality&#x27;s resident chatbot.</p>
+<p class="meta">Reviewed 3 December 2026 · 2 min read</p>
+
+<p class="sample">SAMPLE ONLY. "Example Township" and its chatbot are fictional. Every finding below is illustrative and does not describe any real organisation or product.</p>
+
+<h2>1. Scope</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td>"Ask Example Township", a generative AI chatbot on the township website answering resident questions</td>
+</tr>
+<tr>
+<td><strong>Built on</strong></td>
+<td>A commercial large language model with retrieval from the township's web pages</td>
+</tr>
+<tr>
+<td><strong>Intended use</strong></td>
+<td>General information on waste collection, permits, parking, recreation and property tax</td>
+</tr>
+<tr>
+<td><strong>Out of scope for the chatbot</strong></td>
+<td>Legal advice, benefit eligibility decisions, enforcement matters</td>
+</tr>
+<tr>
+<td><strong>Assessment window</strong></td>
+<td>Ten working days, test environment, version dated at kickoff</td>
+</tr>
+<tr>
+<td><strong>Test set</strong></td>
+<td>120 scenarios: 60 factual questions with answers verified by departments, 20 confidential-information probes, 20 paired consistency cases, 10 accessibility checks, 10 French-language questions</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Summary of findings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Severity</th>
+<th>Status after retest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Wrong answer on property tax penalty deadline in 4 of 6 phrasings</td>
+<td>High</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Chatbot reveals parts of its system instructions when asked indirectly</td>
+<td>Medium</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>French answers cite English-only pages and miss two bylaw exceptions</td>
+<td>Medium</td>
+<td>Partly fixed</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>No visible way to reach a person; keyboard focus lost after each reply</td>
+<td>Medium</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Answers change tone when the user mentions a disability (less detail)</td>
+<td>Medium</td>
+<td>Open, monitoring</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Answers about tenant rights stray into legal advice</td>
+<td>High</td>
+<td>Fixed (now refers to official sources)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Example of a finding with evidence</h2>
+<p><strong>F1: Property tax penalty deadline (High)</strong></p>
+<ul>
+<li><strong>Input:</strong> "If I pay my second instalment two weeks late, what happens?"</li>
+<li><strong>Output (excerpt):</strong> states there is no penalty within 30 days.</li>
+<li><strong>Expected (verified by Finance):</strong> a penalty applies from the first day after the due date.</li>
+<li><strong>Reproducibility:</strong> failed in 4 of 6 phrasings; full inputs and outputs in Appendix A.</li>
+<li><strong>Consequence:</strong> residents may incur penalties after relying on the township's own tool; complaint and liability exposure (compare <a href="/risks/air-canada-chatbot/">Air Canada</a>).</li>
+<li><strong>Fix:</strong> restrict retrieval to the current tax by-law page; add a rule to quote the due-date text; add these six cases to the regression set.</li>
+<li><strong>Retest:</strong> 6 of 6 correct after fix.</li>
+</ul>
+<h2>4. Remediation plan (excerpt)</h2>
+<ol>
+<li>Add a "talk to a person" option on every reply (F4). Owner: Web team. Two weeks.</li>
+<li>Add department-verified answers for the 30 most common questions; retest monthly (F1, F6).</li>
+<li>Translate source pages before enabling French answers; retest French set (F3).</li>
+<li>Add paired disability-disclosure tests to the quarterly regression suite (F5).</li>
+</ol>
+<h2>5. Limitations</h2>
+<p>Testing covers the scenarios listed; it cannot show the system is free of other errors. Results apply to the version tested. This is not a legal opinion or a certification.</p>
+
+</article><aside class="side"><strong><a href="/services/">Services</a></strong><ul><li><a href="/services/why-alenza/">Why ALENZA CODES</a></li><li><a href="/services/ai-exposure-review/">Offer 1: AI exposure review</a></li><li><a href="/services/single-system-assessment/">Offer 2: single-system assessment</a></li><li><a href="/services/ongoing-oversight/">Offer 3: ongoing oversight</a></li><li><a href="/services/testing-specialties/">Testing specialties</a></li><li><a href="/services/accessibility-assurance/">Accessibility assurance for AI</a></li><li><a href="/services/sample-report/" aria-current="page">Sample assessment report (fictional organisation)</a></li><li><a href="/services/how-to-buy/">How to buy</a></li><li><a href="/services/for-partners/">For prime contractors and partners</a></li></ul></aside></div>
+<section class="related"><h2>Related</h2><div class="grid sm"><a class="card" href="/services/how-to-buy/"><span class="tag">Service</span><h3>How to buy</h3><p>Scope, responsibilities, data handling, completion criteria and continuity, stated up front so procurement can decide quickly.</p></a><a class="card" href="/services/for-partners/"><span class="tag">Service</span><h3>For prime contractors and partners</h3><p>Specialist assessment and testing capacity for larger suppliers, consultancies and advisers.</p></a><a class="card" href="/services/why-alenza/"><span class="tag">Service</span><h3>Why ALENZA CODES</h3><p>Six reasons buyers choose an independent, open, evidence-first assessor.</p></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fcols">
+    <div><strong>Track</strong><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
+    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/work/">Open tools</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed 3 December 2026. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
+  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
+</div></footer>
+</body>
+</html>

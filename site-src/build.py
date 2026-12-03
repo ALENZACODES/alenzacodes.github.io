@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Static site builder for alenza.dev.
+
+Content lives in site-src/content/*.py. Each module defines SECTION (dict) and
+PAGES (list of dicts). Run:  python3 site-src/build.py
+Output is written to the repository root (served by GitHub Pages).
+Requires: pip install markdown
+"""
+import html, importlib.util, json, os, re, shutil, sys
+from pathlib import Path
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = Path(__file__).resolve().parent
+SITE = "https://alenza.dev"
+REVIEWED = "3 December 2026"
+REVIEWED_ISO = "2026-12-03"
+
+ORDER = ["watch", "world", "frameworks", "healthcare", "researchers", "institutes",
+         "guides", "glossary", "services", "method", "procurement", "work", "about-site"]
+
+NAV = [("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
+       ("Healthcare", "/healthcare/"), ("Researchers", "/researchers/"),
+       ("Guides", "/guides/"), ("Services", "/services/"), ("Method", "/method/"), ("Careers", "/careers/")]
+
+MD = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list"])
+
+def md(text):
+    MD.reset()
+    return MD.convert(text.strip())
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def load_sections():
+    sections = {}
+    for f in sorted((SRC / "content").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f.stem, f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        s = mod.SECTION
+        s["pages"] = mod.PAGES
+        sections[s["key"]] = s
+    return sections
+
+CSS = (SRC / "style.css").read_text()
+
+def head(title, desc, path, extra=""):
+    full = title if title.startswith("ALENZA") else f"{title} | ALENZA CODES"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:title" content="{esc(full)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+{extra}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
+  <nav class="primary" aria-label="Main">{''.join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{n}</a>' for n,u in NAV)}<a href="/search/" class="srch" aria-label="Search">Search</a></nav>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/work/">Work</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+</div></header>
+"""
+
+def footer():
+    return f"""
+<footer class="foot"><div class="wrap">
+  <div class="fcols">
+    <div><strong>Track</strong><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
+    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/work/">Open tools</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed {REVIEWED}. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
+  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
+</div></footer>
+</body>
+</html>
+"""
+
+def crumbs(items):
+    parts = ['<a href="/">Home</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in items]
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">/</span> '.join(parts) + '</nav>'
+
+def words(text):
+    return len(re.findall(r"\w+", text))
+
+def card(p, sec):
+    tag = p.get("tag") or ""
+    return (f'<a class="card" href="{p["url"]}">' + (f'<span class="tag">{esc(tag)}</span>' if tag else "") +
+            f'<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>')
+
+def render_page(p, sec, allpages):
+    body = md(p["body"])
+    sources = p.get("sources") or []
+    src_html = ""
+    if sources:
+        src_html = '<section class="sources"><h2>Official sources &amp; further reading</h2><ul>' + "".join(
+            f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in sources) + "</ul></section>"
+    rel = []
+    for r in p.get("related") or []:
+        if r in allpages:
+            rel.append(allpages[r])
+    if not rel:
+        sib = [q for q in sec["pages"] if q["url"] != p["url"]]
+        i = next((k for k, q in enumerate(sec["pages"]) if q["url"] == p["url"]), 0)
+        rel = (sib[i:] + sib[:i])[:3]
+    rel_html = '<section class="related"><h2>Related</h2><div class="grid sm">' + "".join(card(q, sec) for q in rel[:4]) + "</div></section>"
+    side = '<aside class="side"><strong><a href="' + sec["url"] + '">' + esc(sec["title"]) + '</a></strong><ul>' + "".join(
+        f'<li><a href="{q["url"]}"' + (' aria-current="page"' if q["url"] == p["url"] else "") + f'>{esc(q.get("short") or q["title"])}</a></li>'
+        for q in sec["pages"]) + "</ul></aside>"
+    mins = max(1, round(words(p["body"]) / 220))
+    note = ""
+    facts = [(k, p[f]) for k, f in (("Jurisdiction", "where"), ("Status", "status"), ("Who it affects", "affects"),
+             ("Date checked", "checked")) if p.get(f)]
+    if facts:
+        if p.get("sources"):
+            facts.insert(3, ("Primary source", f'<a href="{esc(p["sources"][0][1])}">{esc(p["sources"][0][0])}</a>'))
+        note += '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v if k=='Primary source' else esc(v)}</dd></div>" for k, v in facts) + "</dl>"
+    if sec.get("disclaimer"):
+        note = f'<p class="note">{esc(sec["disclaimer"])}</p>'
+    out = head(p["title"], p["summary"], p["url"])
+    out += f"""<main id="main" class="wrap page">
+{crumbs([(sec["title"], sec["url"]), (p.get("short") or p["title"], None)])}
+<div class="layout"><article class="prose">
+<p class="kicker">{esc(p.get("tag") or sec["title"])}</p>
+<h1>{esc(p["title"])}</h1>
+<p class="deck">{esc(p["summary"])}</p>
+<p class="meta">Reviewed {REVIEWED} · {mins} min read</p>
+{note}
+{body}
+{src_html}
+</article>{side}</div>
+{rel_html}
+</main>"""
+    out += footer()
+    return out
+
+def render_section(sec):
+    intro = md(sec.get("intro", ""))
+    groups = sec.get("groups")
+    if groups:
+        blocks = ""
+        for g in groups:
+            ps = [p for p in sec["pages"] if p.get("group") == g]
+            if ps:
+                blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec) for p in ps) + "</div>"
+    else:
+        blocks = '<div class="grid">' + "".join(card(p, sec) for p in sec["pages"]) + "</div>"
+    out = head(sec["title"], sec["summary"], sec["url"])
+    out += f"""<main id="main" class="wrap page">
+{crumbs([(sec["title"], None)])}
+<header class="sechead"><p class="kicker">{len(sec["pages"])} {sec.get("count_label", "pages")} · reviewed {REVIEWED}</p><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
+<div class="prose wide">{intro}</div>
+{blocks}
+</main>"""
+    return out + footer()
+
+def write(path, content):
+    f = ROOT / path.lstrip("/")
+    if path.endswith("/"):
+        f = f / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(content)
+
+def fmt_date(d):
+    from datetime import date
+    try:
+        return date.fromisoformat(d).strftime("%-d %b %Y")
+    except Exception:
+        return d or "n.d."
+
+def add_generated(sections):
+    """The official-sources feed and the tender watch (data from site-src/pipeline/collect.py)."""
+    data = SRC / "data"
+    watch = sections["watch"]
+    lf = data / "latest.json"
+    if lf.exists():
+        L = json.loads(lf.read_text())
+        rows = "\n".join(f'| {fmt_date(i["date"])} | {i["where"]} | [{i["title"].replace("|", "/")}]({i["link"]}) |'
+                         for i in L["items"] if i["kind"] == "regulation")
+        res = "\n".join(f'- [{i["title"]}]({i["link"]}) ({fmt_date(i["date"])})' for i in L["items"] if i["kind"] == "research")
+        feeds = ", ".join(sorted({i["source"] for i in L["items"]}))
+        watch["pages"].insert(1, dict(slug="latest", title="Latest from official sources", short="Latest (auto-updated)", tag="Live feed",
+            summary=f"AI-related notices from governments and standards bodies, collected automatically. Last checked {fmt_date(L['checked'])}.",
+            keywords=["latest", "news", "this week", "updates"],
+            body=f"""
+This page is refreshed by our collection pipeline each week. It lists new AI-related items from official sources, newest first, with a link to the original. Items here are **not yet reviewed**: the briefings in [AI Watch](/watch/) are the ones we have read, checked and explained.
+
+## Government and regulator notices
+
+| Date | Jurisdiction | Item |
+|---|---|---|
+{rows}
+
+## New research on AI governance (arXiv preprints, not peer reviewed)
+
+{res}
+
+Sources checked: {feeds}. Last checked {fmt_date(L['checked'])}. Briefings in AI Watch are written and checked by our team.
+"""))
+    tf = data / "tenders.json"
+    if tf.exists() and "procurement" in sections:
+        T = json.loads(tf.read_text())
+        rows = "\n".join(f'| {fmt_date(t["closes"])} | [{t["title"].replace("|", "/")}]({t["url"]}) | {t["buyer"]} | {t["type"] or t["method"]} | {t["number"]} |'
+                         for t in T["items"])
+        sections["procurement"]["pages"].insert(0, dict(slug="tender-watch", title="AI Tender Watch: open Canadian public-sector opportunities", short="Tender Watch (auto-updated)", tag="Live feed",
+            summary=f"Open CanadaBuys notices that mention AI, machine learning or related work, collected automatically. Last checked {fmt_date(T['checked'])}.",
+            keywords=["tenders", "CanadaBuys", "RFP", "procurement", "opportunities", "bids"],
+            body=f"""
+We scan every open tender notice published on CanadaBuys each week and list the ones that mention AI, machine learning, chatbots, automated decisions or data science. Matching is by keyword, so some notices are only loosely related. **Always read the full notice and its amendments on the official site: closing dates and terms change.**
+
+| Closes | Notice | Buyer | Type | Number |
+|---|---|---|---|---|
+{rows}
+
+{len(T["items"])} open notices matched on {fmt_date(T['checked'])}.
+
+## Other places to look
+
+- [CanadaBuys](https://canadabuys.canada.ca/) for federal opportunities, and provincial portals such as Ontario's [Tenders Portal](https://ontariotenders.app.jaggaer.com/).
+- [Innovative Solutions Canada](https://ised-isde.canada.ca/site/innovative-solutions-canada/en) challenges, where government buys R&D. See our [guide](/procurement/innovative-solutions-canada/).
+- [SAM.gov](https://sam.gov/) (US federal), [Tenders Electronic Daily](https://ted.europa.eu/) (EU) and [Find a Tender](https://www.find-tender.service.gov.uk/) (UK).
+
+*Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).*
+"""))
+
+def main():
+    sections = load_sections()
+    add_generated(sections)
+    for key, sec in sections.items():
+        sec.setdefault("url", f"/{key}/")
+    # clean generated folders
+    for key in [k for k, s in sections.items() if not s.get("standalone")] + ["search", "sitemap"]:
+        d = ROOT / (sections[key]["url"].strip("/") if key in sections else key)
+        if d.exists() and d.is_dir() and d.name not in ("assets", "site-src", ".git", ".github", ""):
+            shutil.rmtree(d)
+    allpages = {}
+    for key, sec in sections.items():
+        sec.setdefault("url", f"/{key}/")
+        for p in sec["pages"]:
+            p["url"] = p.get("url") or f'{sec["url"]}{p["slug"]}/'
+            p["section"] = key
+            allpages[p["url"]] = p
+    urls = []
+    for key, sec in sections.items():
+        if not sec.get("standalone"):
+            write(sec["url"], render_section(sec)); urls.append(sec["url"])
+        for p in sec["pages"]:
+            write(p["url"], render_page(p, sec, allpages)); urls.append(p["url"])
+
+    # home, search, sitemap, 404
+    import home
+    write("/", home.render(sections, head, footer, md, esc, card, REVIEWED)); urls.insert(0, "/")
+    idx = [{"t": p["title"], "u": p["url"], "s": sections[p["section"]]["title"], "d": p["summary"],
+            "k": " ".join(p.get("keywords", []))} for p in allpages.values()]
+    idx += [{"t": s["title"], "u": s["url"], "s": "Section", "d": s["summary"], "k": ""} for s in sections.values() if not s.get("standalone")]
+    (ROOT / "assets" / "search-index.json").write_text(json.dumps(idx, ensure_ascii=False))
+    write("/search/", home.render_search(head, footer)); urls.append("/search/")
+    write("/sitemap/", home.render_sitemap(sections, head, footer, esc)); urls.append("/sitemap/")
+    (ROOT / "404.html").write_text(home.render_404(head, footer))
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{REVIEWED_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(sm)
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    (ROOT / "assets" / "site.css").write_text(CSS)
+    print(f"Built {len(urls)} pages ({len(allpages)} articles in {len(sections)} sections).")
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(SRC))
+    main()

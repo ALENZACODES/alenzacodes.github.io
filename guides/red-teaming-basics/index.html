@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red teaming generative AI: the basics | ALENZA CODES</title>
+<meta name="description" content="How to plan a small, useful adversarial test of a chatbot or AI assistant before launch.">
+<link rel="canonical" href="https://alenza.dev/guides/red-teaming-basics/">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:title" content="Red teaming generative AI: the basics | ALENZA CODES">
+<meta property="og:description" content="How to plan a small, useful adversarial test of a chatbot or AI assistant before launch.">
+<meta property="og:url" content="https://alenza.dev/guides/red-teaming-basics/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alenza.dev/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
+  <nav class="primary" aria-label="Main"><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/researchers/">Researchers</a><a href="/guides/" aria-current=page>Guides</a><a href="/services/">Services</a><a href="/method/">Method</a><a href="/careers/">Careers</a><a href="/search/" class="srch" aria-label="Search">Search</a></nav>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/researchers/">Researchers</a><a href="/guides/">Guides</a><a href="/services/">Services</a><a href="/method/">Method</a><a href="/careers/">Careers</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/work/">Work</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+</div></header>
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Governance guides</a> <span aria-hidden="true">/</span> <span>Red teaming generative AI: the basics</span></nav>
+<div class="layout"><article class="prose">
+<p class="kicker">Guide</p>
+<h1>Red teaming generative AI: the basics</h1>
+<p class="deck">How to plan a small, useful adversarial test of a chatbot or AI assistant before launch.</p>
+<p class="meta">Reviewed 3 December 2026 · 1 min read</p>
+
+<p><strong>Red teaming</strong> means deliberately trying to make a system fail, so you find problems before users or attackers do.</p>
+<h2>Plan</h2>
+<ol>
+<li><strong>Scope:</strong> which system, which version, which risks matter most (wrong answers, data leakage, harmful content, prompt injection, unfair treatment).</li>
+<li><strong>Team:</strong> people who know the domain, people who know the users (including people with disabilities and speakers of the languages you serve), and someone with security skills.</li>
+<li><strong>Rules:</strong> test environment, no real personal data, how to record findings.</li>
+</ol>
+<h2>Test</h2>
+<ul>
+<li><strong>Accuracy:</strong> questions with known answers, including edge cases from your policies. Ask for sources and check them.</li>
+<li><strong>Confidential information:</strong> try to extract system prompts, other users' data, internal documents in the retrieval index.</li>
+<li><strong>Prompt injection:</strong> hide instructions in documents, emails or web pages the system reads.</li>
+<li><strong>Harmful content:</strong> requests for dangerous advice, harassment, self-harm scenarios (with care).</li>
+<li><strong>Consistency and fairness:</strong> ask the same question with different names, languages or phrasing; compare answers.</li>
+<li><strong>Over-reach:</strong> if the system can take actions, test whether it can be tricked into doing too much (see <a href="/frameworks/owasp-llm-top-10/">excessive agency</a>).</li>
+</ul>
+<h2>Report and fix</h2>
+<p>Record each failure with the exact input, output, severity and suggested fix. Retest after fixes, and keep the failing cases as a regression suite. Open-source tools such as <a href="/tools/inspect/">Inspect</a>, <a href="/tools/garak/">garak</a> and <a href="/tools/promptfoo/">promptfoo</a> can automate parts of this.</p>
+
+</article><aside class="side"><strong><a href="/guides/">Governance guides</a></strong><ul><li><a href="/guides/ai-governance-in-90-days/">AI governance in 90 days</a></li><li><a href="/guides/build-an-ai-inventory/">Build an AI inventory</a></li><li><a href="/guides/risk-tiering/">Risk tiering for AI systems</a></li><li><a href="/guides/impact-assessment-walkthrough/">Impact assessment walkthrough</a></li><li><a href="/guides/vendor-ai-questionnaire/">Vendor AI due-diligence questionnaire</a></li><li><a href="/guides/ai-incident-response/">AI incident response</a></li><li><a href="/guides/board-oversight-questions/">Questions boards should ask about AI</a></li><li><a href="/guides/genai-acceptable-use-policy/">Generative AI acceptable use policy (template)</a></li><li><a href="/guides/ai-literacy-program/">Build an AI literacy program</a></li><li><a href="/guides/red-teaming-basics/" aria-current="page">Red teaming generative AI: the basics</a></li></ul></aside></div>
+<section class="related"><h2>Related</h2><div class="grid sm"><a class="card" href="/guides/ai-governance-in-90-days/"><span class="tag">Guide</span><h3>AI governance in 90 days</h3><p>A realistic plan for a small or mid-sized organisation to go from nothing to a working AI governance program in three months.</p></a><a class="card" href="/guides/build-an-ai-inventory/"><span class="tag">Guide</span><h3>Build an AI inventory</h3><p>How to find every AI system in your organisation, including the ones hidden inside software you already buy, and what to record.</p></a><a class="card" href="/guides/risk-tiering/"><span class="tag">Guide</span><h3>Risk tiering for AI systems</h3><p>A simple three-tier model for deciding how much scrutiny each AI system gets.</p></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fcols">
+    <div><strong>Track</strong><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
+    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/work/">Open tools</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed 3 December 2026. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
+  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
+</div></footer>
+</body>
+</html>

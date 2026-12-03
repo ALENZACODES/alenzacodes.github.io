@@ -1,0 +1,28 @@
+name: Rebuild site
+
+# Rebuilds the HTML whenever content or templates change on main.
+on:
+  push:
+    branches: [main]
+    paths: ["site-src/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown
+      - run: python3 site-src/build.py
+      - name: Commit rebuilt pages
+        run: |
+          git config user.name "alenza-build"
+          git config user.email "john@alenza.dev"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Rebuild site" && git push)

@@ -1,0 +1,31 @@
+name: Refresh official sources and tenders
+
+# Every Monday 11:17 UTC (06:17 Toronto), or on demand from the Actions tab.
+# Collects AI-related notices from official feeds and open CanadaBuys tenders,
+# then rebuilds the "Latest from official sources" and "Tender Watch" pages.
+# No AI is used: titles and links are listed exactly as published.
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown
+      - run: python3 site-src/pipeline/collect.py
+      - run: python3 site-src/build.py
+      - name: Commit refreshed pages
+        run: |
+          git config user.name "alenza-build"
+          git config user.email "john@alenza.dev"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Refresh official sources and tender watch" && git push)
