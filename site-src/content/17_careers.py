@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "careers", "hero": ('/assets/team-collab.jpg', 'Illustration: a diverse team, including a colleague who uses a wheelchair, working together at a laptop with the Toronto skyline behind them'), "title": "Careers", "count_label": "open positions",
+    "key": "careers", "hero": ('/assets/team-workshop.jpg', 'Illustration: a diverse team in a brick-walled Toronto studio, one colleague using a wheelchair reviews charts on a laptop while others map ideas on a whiteboard'), "title": "Careers", "count_label": "open positions",
     "summary": "Join ALENZA CODES: open roles in AI research, assurance, engineering, accessibility, public-sector partnerships and operations. Remote across Canada, Toronto-based.",
     "groups": ["Research & Development", "Expert Services", "Engineering", "Sales & Partnerships", "G&A", "Students and fellowships"],
     "intro": """
