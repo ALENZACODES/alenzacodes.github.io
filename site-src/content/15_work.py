@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "work", "title": "Open tools",
+    "key": "work", "hero": ("/assets/hackathon.jpg", "Illustration: teams coding on laptops at a night-time hackathon in a Toronto event space, with string lights and the CN Tower through the windows"), "title": "Open tools",
     "summary": "Working open-source software from ALENZA CODES for accessibility, housing, transit, personal finance, learning and science. Our public track record.",
     "intro": """
 Every project here is public, so anyone can see how it works. Most run entirely in your browser and send nothing anywhere. Each one says plainly what it can and cannot do, which is the same discipline we bring to [assessing other people's AI](/services/).
