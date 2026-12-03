@@ -19,9 +19,9 @@ Ces dates figurent dans des lois ou des orientations officielles en date de notr
 
 | Date | Territoire | Ce qui s'applique |
 |---|---|---|
-| 1 janv. 2027 | Colorado, États-Unis | La loi SB 26-189 (technologies de prise de décision automatisée) entre en vigueur et remplace la Colorado AI Act de 2024. [Détails](/world/colorado/) |
-| 1 janv. 2027 | New York, États-Unis | Les obligations de transparence de la loi RAISE pour les modèles de pointe entrent en vigueur. [Détails](/watch/new-york-raise-act-final/) |
-| 1 janv. 2027 | Californie, États-Unis | Les exigences relatives aux technologies de prise de décision automatisée (ADMT) prévues par les règlements de la CCPA commencent à s'appliquer. [Détails](/world/california/) |
+| 1er janv. 2027 | Colorado, États-Unis | La loi SB 26-189 (technologies de prise de décision automatisée) entre en vigueur et remplace la Colorado AI Act de 2024. [Détails](/world/colorado/) |
+| 1er janv. 2027 | New York, États-Unis | Les obligations de transparence de la loi RAISE pour les modèles de pointe entrent en vigueur. [Détails](/watch/new-york-raise-act-final/) |
+| 1er janv. 2027 | Californie, États-Unis | Les exigences relatives aux technologies de prise de décision automatisée (ADMT) prévues par les règlements de la CCPA commencent à s'appliquer. [Détails](/world/california/) |
 | À partir de janv. 2027 | Corée du Sud | La période de grâce d'au moins un an prévue par la loi-cadre sur l'IA pourrait prendre fin. [Détails](/world/south-korea/) |
 | 2 août 2027 | Union européenne | Les modèles d'IA à usage général mis sur le marché avant le 2 août 2025 doivent se conformer au règlement sur l'IA. [Détails](/frameworks/eu-ai-act-gpai/) |
 | 2 déc. 2027 | Union européenne | Les obligations du haut risque s'appliquent aux systèmes d'IA autonomes (annexe III), comme les outils d'embauche, de crédit et d'éducation. [Détails](/frameworks/eu-ai-act-high-risk/) |
@@ -312,3 +312,24 @@ La *loi japonaise sur la promotion de la recherche, du développement et de l'ut
 Le Japon illustre un modèle de « droit souple d'abord » : coordination nationale, lignes directrices pour les entreprises et pouvoir d'enquêter et de nommer publiquement des entreprises, plutôt que des amendes à l'européenne. Le plan doit être mis à jour à peu près chaque année.
 """),
 }
+
+# Encadré « en bref » de chaque note
+FACTS = {
+"/watch/eu-ai-omnibus-in-force/": ("Union européenne", "En vigueur (loi), 27 juill. 2026", "Fournisseurs et déployeurs d'IA sur le marché de l'Union européenne"),
+"/watch/eu-transparency-code/": ("Union européenne", "Code volontaire définitif (orientation), 10 juin 2026", "Fournisseurs d'IA générative; déployeurs qui publient des contenus synthétiques"),
+"/watch/fda-genai-discussion-paper/": ("États-Unis", "Document de réflexion (pas une ligne directrice); commentaires clos le 19 oct. 2026", "Fabricants de dispositifs médicaux fondés sur l'IA générative"),
+"/watch/canada-ai-for-all/": ("Canada (fédéral)", "Stratégie nationale (politique), 4 juin 2026", "Toutes les organisations qui conçoivent ou utilisent l'IA au Canada"),
+"/watch/colorado-replaces-ai-act/": ("Colorado, États-Unis", "Loi adoptée, en vigueur le 1er janv. 2027", "Développeurs et déployeurs d'ADMT pour des décisions lourdes de conséquences"),
+"/watch/new-york-raise-act-final/": ("New York, États-Unis", "Loi adoptée, en vigueur le 1er janv. 2027", "Développeurs de modèles de pointe (>10^26 opérations)"),
+"/watch/us-executive-order-14365/": ("États-Unis (fédéral)", "Décret en vigueur, 11 déc. 2025", "États dotés de lois sur l'IA; entreprises qui y sont assujetties"),
+"/watch/health-canada-2026-guidance/": ("Canada (fédéral)", "Lignes directrices (administratives), mars à avr. 2026", "Fabricants d'instruments médicaux des classes II à IV"),
+"/watch/ai-scribe-guidance-ontario-bc/": ("Ontario et Colombie-Britannique", "Orientations des organismes de réglementation, 28 janv. 2026", "Dépositaires de renseignements sur la santé et fournisseurs de scribes IA"),
+"/watch/korea-ai-basic-act/": ("Corée du Sud", "En vigueur (loi), 22 janv. 2026; amendes reportées d'au moins un an", "Fournisseurs d'IA qui servent des utilisateurs coréens, y compris les entreprises étrangères"),
+"/watch/vietnam-ai-law/": ("Vietnam", "En vigueur (loi), 1er mars 2026", "Développeurs, fournisseurs et déployeurs d'IA nationaux et étrangers"),
+"/watch/india-synthetic-content-rules/": ("Inde", "En vigueur (règles), 20 févr. 2026", "Intermédiaires et plateformes en ligne qui hébergent des médias synthétiques"),
+"/watch/china-ai-rules-2026/": ("Chine", "En vigueur (loi et mesures), 1er janv. et 15 juill. 2026", "Fournisseurs de services d'IA en Chine"),
+"/watch/uk-committee-ai-bill/": ("Royaume-Uni", "Recommandation parlementaire (proposition), nov. 2026", "Développeurs d'IA de pointe; organismes de réglementation britanniques"),
+"/watch/japan-ai-basic-plan/": ("Japon", "Plan gouvernemental (politique), déc. 2025 et juill. 2026", "Organisations qui développent ou utilisent l'IA au Japon"),
+}
+for _u, (_w, _s, _a) in FACTS.items():
+    PAGES[_u].update(where=_w, status=_s, affects=_a)

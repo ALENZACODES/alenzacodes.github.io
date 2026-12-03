@@ -123,3 +123,94 @@ def render_404(head, footer):
     out = head("Page not found", "This page does not exist.", "/404.html")
     out += '<main id="main" class="wrap page"><div class="prose"><h1>That page isn&#39;t here.</h1><p class="deck">It may have moved. Try the search, or start from the home page.</p><p><a class="btn" href="/search/">Search</a> <a class="btn line" href="/">Home</a></p></div></main>'
     return out + footer()
+
+KEY_DATES_FR = [
+    ("1er janv. 2027", "La loi du Colorado sur l'ADMT (SB 26-189) et la loi RAISE de New York entrent en vigueur; les règles de la CCPA californienne sur la prise de décision automatisée commencent à s'appliquer.", "/world/colorado/"),
+    ("Janv. 2027", "La période de grâce d'un an prévue par la loi-cadre sud-coréenne sur l'IA doit prendre fin.", "/world/south-korea/"),
+    ("2 août 2027", "Règlement européen sur l'IA : les modèles d'IA à usage général mis sur le marché avant août 2025 doivent se conformer.", "/frameworks/eu-ai-act-timeline/"),
+    ("2 déc. 2027", "Règlement européen sur l'IA : les obligations visant les systèmes autonomes à haut risque (annexe III) s'appliquent, selon les modifications de l'omnibus.", "/frameworks/eu-ai-act-high-risk/"),
+    ("2 août 2028", "Règlement européen sur l'IA : les obligations visant l'IA à haut risque intégrée à des produits réglementés (annexe I), dont de nombreux dispositifs médicaux.", "/healthcare/eu-ai-act-and-mdr/"),
+]
+
+def render_fr(sections, fr_pages, head, footer, esc, chart_html, charts, fr_typo):
+    T = lambda u: fr_pages[u]
+    watch = [p for p in sections["watch"]["pages"] if p.get("slug") not in ("calendar", "latest") and p["url"] in fr_pages][:6]
+    deep = [p for p in sections["blog"]["pages"] if p.get("group") != "2026, month by month" and p["url"] in fr_pages]
+    counts = {k: len(s["pages"]) for k, s in sections.items()}
+    fm = charts["fr_monthly"]
+    y25, y26 = (sum(v for v in s["values"] if v) for s in fm["series"])
+    library = [
+        ("Les lois sur l'IA dans le monde", "/world/", f'{counts["world"]} territoires', "Où en est chaque pays, province et État, avec le texte officiel."),
+        ("Cadres et normes", "/frameworks/", f'{counts["frameworks"]} fiches', "Le règlement européen sur l'IA, le NIST AI RMF, l'ISO/IEC 42001 et la directive canadienne, en langage clair."),
+        ("L'IA en santé", "/healthcare/", f'{counts["healthcare"]} guides', "Santé Canada, la FDA, l'Union européenne, la LPRPS et la HIPAA, et l'IA d'assistance."),
+        ("Guides de gouvernance", "/guides/", f'{counts["guides"]} guides', "Inventaires, niveaux de risque, réponse aux incidents et questions à poser au conseil."),
+        ("Fiches de risques", "/risks/", f'{counts["risks"]} incidents', "Des défaillances documentées de l'IA, ce qui a mal tourné et les contrôles qui auraient aidé."),
+        ("Chercheurs", "/researchers/", f'{counts["researchers"]} profils', "Les personnes dont les travaux ont façonné l'IA moderne et sa reddition de comptes."),
+        ("Outils d'assurance", "/tools/", f'{counts["tools"]} outils', "Des outils libres pour tester et surveiller l'IA, avec des notes sur le traitement des données."),
+        ("Glossaire", "/glossary/", f'{counts["glossary"]} termes', "Les mots qu'emploient les organismes de réglementation et les ingénieurs, définis."),
+    ]
+    ledger = "".join(
+        f'<li><span class="where">{esc(T(p["url"]).get("where") or "")}</span>'
+        f'<div><h3><a href="{p["url"]}">{esc(fr_typo(T(p["url"])["title"]))}</a></h3><p>{esc(fr_typo(T(p["url"])["summary"]))}</p></div>'
+        f'<span class="status">{esc(fr_typo(T(p["url"]).get("status") or ""))}</span></li>' for p in watch)
+    dates = "".join(f'<li><span class="when">{esc(d)}</span><div><p>{esc(fr_typo(t))} <a href="{u}">Détails</a></p></div></li>' for d, t, u in KEY_DATES_FR)
+    lead = deep[0]
+    side = "".join(f'<a class="row" href="{p["url"]}"><h3>{esc(fr_typo(T(p["url"])["title"]))}</h3><p>{esc(fr_typo(T(p["url"])["summary"]))}</p></a>' for p in deep[1:4])
+    tools = "".join(f'<a class="row" href="{p["url"]}"><h3>{esc(fr_typo(T(p["url"])["title"]))}</h3><p>{esc(fr_typo(T(p["url"])["summary"]))}</p></a>'
+                    for p in sections["interactive"]["pages"] if p["url"] in fr_pages)
+    lib = "".join(f'<li><a href="{u}">{esc(t)}</a><span class="n">{esc(c)}</span><p>{esc(d)}</p></li>' for t, u, c, d in library)
+    out = head("ALENZA CODES : recherche et évaluation indépendantes en gouvernance de l'IA", "Recherche et évaluation canadiennes indépendantes en gouvernance de l'IA : lois sur l'IA dans le monde, normes, IA en santé, analyses de données originales et guides pratiques.", "/fr/", lang="fr")
+    out += f"""<main id="main">
+<div class="wrap">
+<section class="intro" aria-label="Introduction">
+  <div>
+    <h1>Une IA responsable, à l'ère de l'information.</h1>
+    <p class="deck">ALENZA CODES est un studio indépendant établi à Toronto. Nous mettons à l'essai des systèmes d'IA et publions les preuves, afin que chacun puisse vérifier nos constats. Nous suivons aussi la façon dont les gouvernements du monde encadrent l'IA.</p>
+    <p class="actions"><a class="btn" href="/services/">Travailler avec nous</a><a class="btn line" href="/blog/">Lire les analyses</a></p>
+  </div>
+  <div class="figure">
+    <p class="label">Documents fédéraux américains qui mentionnent l'intelligence artificielle</p>
+    <div class="big">{y26}<small>en 2026, contre {y25} en 2025</small></div>
+    {chart_html("fr_monthly")}
+    <p class="label" style="margin-top:6px">Graphique en anglais pour le moment.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sechd"><div><h2>Ce qui a changé</h2><p>Les récents changements juridiques et politiques, chacun avec un lien vers le texte officiel.</p></div><a class="more" href="/watch/">Toutes les notes</a></div>
+  <ul class="ledger">{ledger}</ul>
+</section>
+
+<section class="sec">
+  <div class="sechd"><div><h2>Analyses</h2><p>Des travaux originaux fondés sur des registres publics et des données ouvertes. Chaque graphique peut être exploré et téléchargé.</p></div><a class="more" href="/blog/">Toutes les analyses</a></div>
+  <div class="split">
+    <a class="lead" style="grid-template-columns:1fr;gap:18px;margin:20px 0 0" href="{lead["url"]}"><img src="{lead["hero"][0]}" alt="Aperçu du graphique : {esc(T(lead["url"])["title"])}"><div><h3>{esc(fr_typo(T(lead["url"])["title"]))}</h3><p>{esc(fr_typo(T(lead["url"])["summary"]))}</p></div></a>
+    <div class="rows one" style="margin-top:8px">{side}</div>
+  </div>
+</section>
+
+<section class="sec split">
+  <div><h2>Outils</h2><p style="color:var(--ink-2);max-width:44ch">Des outils gratuits qui fonctionnent dans votre navigateur. Ce que vous saisissez reste sur votre appareil.</p><div class="rows one">{tools}</div></div>
+  <div><h2>Dates à venir</h2><p style="color:var(--ink-2);max-width:44ch">Des échéances déjà fixées par la loi. <a href="/watch/calendar/">Calendrier complet</a></p><ol class="timeline">{dates}</ol></div>
+</section>
+
+<section class="sec">
+  <div class="sechd"><div><h2>La bibliothèque</h2><p>Des pages de référence sur le droit, les normes et la pratique. Chacune renvoie à ses sources officielles.</p></div></div>
+  <ul class="index">{lib}</ul>
+</section>
+
+<section class="sec split">
+  <div>
+    <p class="quote">L'IA devrait gagner la confiance comme l'a toujours fait une bonne information : en montrant ses sources, en reconnaissant ses limites et en restant ouverte à l'examen.</p>
+    <p style="color:var(--ink-2);max-width:52ch">Notre fondateur s'intéresse de près à l'avenir de l'intelligence artificielle, et à ce qu'elle demeure responsable, ouverte et utile aux gens à mesure que l'ère de l'information évolue.</p>
+    <a class="more" href="/outlook/">Lire la vision du fondateur</a>
+  </div>
+  <div class="hire" style="grid-template-columns:1fr;gap:20px">
+    <img src="/assets/team-workshop.jpg" alt="Une équipe, dont une collègue en fauteuil roulant, travaille ensemble dans un studio de Toronto" loading="lazy">
+    <div><h2 style="margin:0 0 8px">Nous embauchons</h2><p style="color:var(--ink-2)">{counts["careers"]} postes en recherche sur l'IA, en assurance, en accessibilité, en ingénierie et en partenariats avec le secteur public. En télétravail partout au Canada. Une personne lit chaque candidature. Nous répondons en français ou en anglais.</p><a class="btn" href="/careers/">Voir les postes</a></div>
+  </div>
+</section>
+</div>
+</main>"""
+    out += '<script src="/assets/charts.js" defer></script>'
+    return out + footer("fr")

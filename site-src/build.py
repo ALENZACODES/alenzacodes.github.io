@@ -450,7 +450,12 @@ def main():
 # ---------- French edition ----------
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."]
 def fmt_date_fr(d):
-    from datetime import date
+    from datetime import date, datetime
+    for f in ("%d %B %Y", "%d %b %Y"):
+        try:
+            d = datetime.strptime(d, f).date().isoformat(); break
+        except Exception:
+            pass
     try:
         x = date.fromisoformat(d)
         return f"{'1er' if x.day == 1 else x.day} {MOIS[x.month-1]} {x.year}"
@@ -567,6 +572,13 @@ def render_page_fr(p, fp, sec, fsec):
         for q in rel) + "</div></section>") if rel else ""
     mins = max(1, round(words(fp["body"]) / 200))
     note = f'<p class="note">{esc(fp["disclaimer"])}</p>' if fp.get("disclaimer") else ""
+    facts = [(k, fp[f]) for k, f in (("Territoire", "where"), ("Statut", "status"), ("Personnes visées", "affects")) if fp.get(f)]
+    if facts:
+        if p.get("sources"):
+            facts.append(("Source principale", f'<a href="{esc(p["sources"][0][1])}" lang="en">{esc(p["sources"][0][0])}</a>'))
+        if p.get("checked"):
+            facts.append(("Date de vérification", esc(fmt_date_fr(p["checked"]))))
+        note += '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v if k in ('Source principale', 'Date de vérification') else esc(fr_typo(v))}</dd></div>" for k, v in facts) + "</dl>"
     hero = ""
     if p.get("hero") and p.get("section") != "interactive":
         hero = f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(fp.get("hero_alt") or p["hero"][1])}">'
@@ -618,37 +630,25 @@ def render_section_fr(sec, fsec):
         more = '<h2 class="gh">En anglais pour le moment</h2><ul class="enlist">' + "".join(
             f'<li><a href="{q["url"]}" lang="en">{esc(q["title"])}</a></li>' for q in rest) + "</ul>"
     hero = f'<img class="sechero" src="{sec["hero"][0]}" alt="">' if sec.get("hero") else ""
+    import glance
+    glance_fr = ""
+    if sec["url"] == "/world/":
+        glance_fr = glance.world_matrix_fr(sec, FR_PAGES, fsec.get("groups", {}))
+    elif sec["url"] == "/frameworks/":
+        glance_fr = glance.frameworks_table_fr()
     out = head(fsec["title"], fsec["summary"], "/fr" + sec["url"], lang="fr")
     out += f"""<main id="main" class="wrap page">
 {crumbs([(fsec["title"], None)], "fr")}
 <header class="sechead"><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
-{hero}<div class="prose wide secintro">{md(fr_typo(fsec.get("intro", "")))}</div>
+{hero}<div class="prose wide secintro">{md(fr_typo(fsec.get("intro", "")))}</div>{glance_fr}
 {blocks}
 {more}
 </main>"""
     return en_marker(localize(out + footer("fr")))
 
 def render_home_fr(sections, allpages):
-    groups = {}
-    for u in FR_PAGES:
-        p = allpages[u]
-        groups.setdefault(p["section"], []).append(p)
-    blocks = ""
-    for key, ps in groups.items():
-        name = FR_SECTIONS.get(sections[key]["url"], {}).get("title") or FR_SECTION_NAMES.get(key, sections[key]["title"])
-        blocks += f'<h2 class="gh">{esc(name)}</h2><div class="grid">' + "".join(
-            f'<a class="card" href="{p["url"]}"><h3>{esc(FR_PAGES[p["url"]]["title"])}</h3><p>{esc(FR_PAGES[p["url"]]["summary"])}</p></a>' for p in ps) + "</div>"
-    out = head("ALENZA CODES : une IA responsable, à l'ère de l'information", "ALENZA CODES évalue et met à l'essai les systèmes d'IA, avec des preuves que chacun peut vérifier, et publie une veille ouverte sur la gouvernance de l'IA.", "/fr/", lang="fr")
-    out += f"""<main id="main" class="wrap page">
-<header class="sechead"><h1>Une IA responsable, à l'ère de l'information.</h1>
-<p class="deck">ALENZA CODES évalue les systèmes d'IA avec des preuves que chacun peut vérifier, publie une méthode d'évaluation ouverte et suit la façon dont le monde encadre l'intelligence artificielle : lois, normes, conformité en santé et chercheurs du domaine.</p></header>
-<div class="prose wide">
-<p>Nous traduisons le site en français par étapes, en commençant par les pages les plus consultées. Les pages ci-dessous sont offertes en français; les autres sont pour le moment en anglais et sont signalées comme telles.</p>
-</div>
-{blocks}
-<div class="prose wide"><h2>Nous joindre</h2><p>Écrivez-nous à <a href="mailto:john@alenza.dev">john@alenza.dev</a>, en français ou en anglais.</p></div>
-</main>"""
-    return en_marker(localize(out + footer("fr")))
+    import home
+    return en_marker(localize(home.render_fr(sections, FR_PAGES, head, footer, esc, chart_html, CHARTS, fr_typo)))
 
 FR_SECTION_NAMES = {"healthcare": "Conformité de l'IA en santé", "studio": "Studio", "services": "Services", "careers": "Carrières", "method": "Méthode ouverte", "watch": "Veille IA", "world": "Lois sur l'IA dans le monde", "frameworks": "Cadres et normes", "guides": "Guides de gouvernance", "glossary": "Glossaire", "risks": "Fiches de risques", "tools": "Répertoire d'outils", "researchers": "Chercheurs", "institutes": "Instituts", "procurement": "Approvisionnement", "sources": "Nos sources", "interactive": "Outils interactifs", "blog": "Analyses"}
 FR_SECTIONS, FR_PAGES = {}, {}
