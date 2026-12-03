@@ -417,6 +417,7 @@ def main():
             elif key != "careers":
                 p.pop("hero", None)
     fsecs, fpages = load_fr()
+    fpages.update(generated_fr())
     FR_URLS.update(fpages); FR_URLS.update(fsecs); FR_URLS.add("/")
     urls = []
     for key, sec in sections.items():
@@ -447,6 +448,68 @@ def main():
 
 
 # ---------- French edition ----------
+MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."]
+def fmt_date_fr(d):
+    from datetime import date
+    try:
+        x = date.fromisoformat(d)
+        return f"{'1er' if x.day == 1 else x.day} {MOIS[x.month-1]} {x.year}"
+    except Exception:
+        return d or "s.d."
+
+def generated_fr():
+    """French versions of the two weekly pages. Item titles stay in the language of the source."""
+    out, data = {}, SRC / "data"
+    lf = data / "latest.json"
+    if lf.exists():
+        L = json.loads(lf.read_text())
+        rows = "\n".join(f'| {fmt_date_fr(i["date"])} | {i["where"]} | [{i["title"].replace("|", "/")}]({i["link"]}) |'
+                         for i in L["items"] if i["kind"] == "regulation")
+        res = "\n".join(f'- [{i["title"]}]({i["link"]}) ({fmt_date_fr(i["date"])})' for i in L["items"] if i["kind"] == "research")
+        feeds = ", ".join(sorted({i["source"] for i in L["items"]}))
+        out["/watch/latest/"] = dict(title="Les dernières nouvelles des sources officielles", short="Dernières nouvelles (mise à jour automatique)",
+            summary=f"Des avis liés à l'IA publiés par des gouvernements et des organismes de normalisation, recueillis automatiquement. Dernière vérification : {fmt_date_fr(L['checked'])}.",
+            body=f"""
+Notre chaîne de collecte met cette page à jour chaque semaine. Elle répertorie les nouveaux éléments liés à l'IA publiés par des sources officielles, du plus récent au plus ancien, avec un lien vers l'original. Les titres sont donnés dans la langue de la source. Les éléments de cette page **n'ont pas encore été examinés** : les notes de la [Veille IA](/watch/) sont celles que nous avons lues, vérifiées et expliquées.
+
+## Avis des gouvernements et des organismes de réglementation
+
+| Date | Territoire | Élément |
+|---|---|---|
+{rows}
+
+## Nouvelles recherches sur la gouvernance de l'IA (prépublications arXiv, non évaluées par les pairs)
+
+{res}
+
+Sources vérifiées : {feeds}. Dernière vérification : {fmt_date_fr(L['checked'])}. Les notes de la Veille IA sont rédigées et vérifiées par notre équipe.
+""")
+    tf = data / "tenders.json"
+    if tf.exists():
+        T = json.loads(tf.read_text())
+        rows = "\n".join(f'| {fmt_date_fr(t["closes"])} | [{t["title"].replace("|", "/")}]({t["url"]}) | {t["buyer"]} | {t["type"] or t["method"]} | {t["number"]} |'
+                         for t in T["items"])
+        out["/procurement/tender-watch/"] = dict(title="Veille des appels d'offres en IA : occasions ouvertes dans le secteur public canadien", short="Veille des appels d'offres (mise à jour automatique)",
+            summary=f"Les avis ouverts sur CanadaBuys qui mentionnent l'IA, l'apprentissage automatique ou des travaux connexes, recueillis automatiquement. Dernière vérification : {fmt_date_fr(T['checked'])}.",
+            body=f"""
+Chaque semaine, nous parcourons tous les avis d'appel d'offres ouverts publiés sur CanadaBuys et retenons ceux qui mentionnent l'IA, l'apprentissage automatique, les agents conversationnels, les décisions automatisées ou la science des données. La sélection se fait par mots-clés; certains avis n'ont donc qu'un lien ténu. Les titres sont donnés tels qu'ils sont publiés. **Lisez toujours l'avis complet et ses modifications sur le site officiel : les dates de clôture et les conditions changent.**
+
+| Clôture | Avis | Acheteur | Type | Numéro |
+|---|---|---|---|---|
+{rows}
+
+{len(T["items"])} avis ouverts retenus le {fmt_date_fr(T['checked'])}.
+
+## Autres endroits où chercher
+
+- [AchatsCanada](https://achatscanada.canada.ca/) pour les occasions fédérales, et les portails provinciaux comme le [portail des appels d'offres de l'Ontario](https://ontariotenders.app.jaggaer.com/).
+- Les défis de [Solutions innovatrices Canada](https://ised-isde.canada.ca/site/solutions-innovatrices-canada/fr), où le gouvernement achète de la R-D. Voir notre [guide](/procurement/innovative-solutions-canada/).
+- [SAM.gov](https://sam.gov/) (gouvernement fédéral américain), [Tenders Electronic Daily](https://ted.europa.eu/) (Union européenne) et [Find a Tender](https://www.find-tender.service.gov.uk/) (Royaume-Uni).
+
+*Contient des renseignements visés par la [Licence du gouvernement ouvert – Canada](https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada).*
+""")
+    return out
+
 def load_fr():
     import importlib.util
     secs, pages = {}, {}
@@ -591,7 +654,7 @@ FR_SECTION_NAMES = {"healthcare": "Conformité de l'IA en santé", "studio": "St
 FR_SECTIONS, FR_PAGES = {}, {}
 
 def build_fr(sections, allpages, urls):
-    FR_SECTIONS.update(load_fr()[0]); FR_PAGES.update(load_fr()[1])
+    FR_SECTIONS.update(load_fr()[0]); FR_PAGES.update(load_fr()[1]); FR_PAGES.update(generated_fr())
     missing = [u for u in FR_PAGES if u not in allpages]
     if missing:
         raise SystemExit(f"French pages with no English original: {missing}")
