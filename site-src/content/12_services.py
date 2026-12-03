@@ -157,7 +157,7 @@ We reference the Web Content Accessibility Guidelines (WCAG) for interface check
 ## Why us
 
 Accessibility is often an afterthought in AI governance. Our founder serves on accessibility and disability boards and has advised governments on access for people with mobility issues; that experience shapes our test design. Where appropriate, we involve people with lived experience in testing.
-""", sources=[("Accessibility Standards Canada","https://accessible.canada.ca/"),("W3C: Web Content Accessibility Guidelines (WCAG)","https://www.w3.org/WAI/standards-guidelines/wcag/")]),
+""", sources=[("Accessibility Standards Canada","https://accessible.canada.ca/"),("W3C: Web Content Accessibility Guidelines (WCAG)","https://www.w3.org/WAI/standards-guidelines/wcag/")], hero=("/assets/accessibility-demo.jpg", "Illustration: a developer presents an accessibility app with wheelchair, hearing, vision and mobility icons to a panel of judges in a Toronto event space")),
 
 P("sample-report", "Sample assessment report (fictional organisation)", "A worked example of our single-system assessment, for a fictional municipality's resident chatbot.",
 """
