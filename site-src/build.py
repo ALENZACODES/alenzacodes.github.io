@@ -27,7 +27,7 @@ EN_UI = {
              ("People", [("Researchers", "/researchers/"), ("Institutes", "/institutes/"), ("Founder's outlook", "/outlook/"), ("Careers", "/careers/")]),
              ("Work with us", [("Services", "/services/"), ("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
     "fine": "Information on this site is general and educational. It is not legal, medical, regulatory or financial advice. Every page links to its official sources; confirm against them before relying on it.",
-    "legal": "Disclaimer &amp; privacy", "sitemap": "Site map",
+    "legal": "Disclaimer &amp; privacy", "a11y": "Accessibility", "sitemap": "Site map",
     "company": "ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026",
 }
 FR_UI = {
@@ -41,7 +41,7 @@ FR_UI = {
              ("Personnes", [("Chercheurs", "/researchers/"), ("Instituts", "/institutes/"), ("Vision du fondateur", "/outlook/"), ("Carrières", "/careers/")]),
              ("Travailler avec nous", [("Services", "/services/"), ("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
     "fine": "L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier. Chaque page renvoie à ses sources officielles; vérifiez-les avant de vous y fier.",
-    "legal": "Avis et confidentialité", "sitemap": "Plan du site",
+    "legal": "Avis et confidentialité", "a11y": "Accessibilité", "sitemap": "Plan du site",
     "company": "ALENZA CODES est un studio de 2846352 Ontario Inc., Toronto (Ontario), Canada. &copy; 2026",
 }
 
@@ -143,7 +143,7 @@ def footer(lang="en"):
     return f"""
 <footer class="foot"><div class="wrap">
   <div class="fcols">{cols}</div>
-  <p class="fine">{T["fine"]} <a href="/legal/">{T["legal"]}</a> · <a href="/sitemap/">{T["sitemap"]}</a></p>
+  <p class="fine">{T["fine"]} <a href="/legal/">{T["legal"]}</a> · <a href="/accessibility/">{T["a11y"]}</a> · <a href="/sitemap/">{T["sitemap"]}</a></p>
   <p class="fine">{T["company"]}</p>
 </div></footer>
 </body>

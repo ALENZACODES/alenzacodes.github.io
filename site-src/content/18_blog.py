@@ -1,6 +1,6 @@
 SECTION = {
     "key": "blog", "title": "Analysis",
-    "summary": "Data-driven writing on AI governance: a month-by-month look back at 2026, and deep dives built on open data you can download and reuse.",
+    "summary": "Original analysis of AI governance built on public records and open data, plus a month-by-month review of 2026.",
     "groups": ["Data deep dives", "2026, month by month"],
     "intro": """
 Every post here is built on **real, citable data**: US Federal Register records, the FDA's list of AI-enabled devices, CanadaBuys tenders, Statistics Canada tables published on Kaggle by our founder, and public datasets from other Kaggle members, each credited and used within its licence. Charts are interactive: hover for values, switch series on and off, open the data table, or download the CSV.
@@ -21,7 +21,7 @@ def D(n, slug, file, title, summary, body, sources, alt, covers="2026"):
 
 PAGES = [
 # ------------------------------------------------------------------ DEEP DIVES
-D(25, "where-ai-laws-stand", "ai-laws-map", "Where AI laws stand: 31 jurisdictions, one view",
+D(25, "where-ai-laws-stand", "ai-laws-map", "Most of the world still governs AI with laws written for something else",
 "We sorted every jurisdiction in our World library by how it governs AI. Most still rely on existing law. Use the interactive tracker to explore.",
 """
 When people ask "what does the law say about AI?", the honest answer is usually "which law, where?". We track 31 jurisdictions on this site, and they fall into four patterns, with one comprehensive bill still pending (Brazil).
@@ -85,7 +85,7 @@ Data integrity is a governance issue too: the [EU AI Act](/frameworks/eu-ai-act-
       ("Data Science Job Salaries 2020–2025 (Kaggle, CC0)", "https://www.kaggle.com/datasets/saurabhbadole/latest-data-science-job-salaries-2024")],
 "A magnifying glass resting on a printed spreadsheet with highlighted rows"),
 
-D(14, "fda-ai-medical-devices", "fda-devices", "1,614 AI-enabled medical devices: what the FDA's list tells us",
+D(14, "fda-ai-medical-devices", "fda-devices", "Three in four AI medical devices cleared by the FDA are for radiology",
 "The FDA has authorised more than 1,600 AI-enabled devices. Three in four are in radiology, and nearly all came through the 510(k) pathway.",
 """
 The US Food and Drug Administration keeps a public list of medical devices that use artificial intelligence and have been authorised for sale. The latest version runs to **1,614 devices**, with decisions up to 29 June 2026.
@@ -112,11 +112,11 @@ Large imaging manufacturers lead, alongside specialist AI firms. Canada appears 
 
 ## What it means
 
-The pace of authorisations is outrunning many hospitals' capacity to evaluate what they buy. Our [procurement checklist](/healthcare/procurement-checklist/) and the FDA's [PCCP guidance](/healthcare/fda-pccp/) are good starting points.
+Hospitals now choose from far more AI devices than they did five years ago, and each one still needs to be evaluated locally before use. Our [procurement checklist](/healthcare/procurement-checklist/) and the FDA's [PCCP guidance](/healthcare/fda-pccp/) are good starting points.
 """, [("FDA: Artificial Intelligence-Enabled Medical Devices (list)", "https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices")],
 "A modern ultrasound machine and CT scanner in a bright hospital imaging suite"),
 
-D(13, "us-federal-ai-documents-2026", "federal-register", "301 US federal documents about AI in 2026, and who wrote them",
+D(13, "us-federal-ai-documents-2026", "federal-register", "US federal agencies wrote about AI 73% more in 2026",
 "US federal agencies published 301 Federal Register documents mentioning AI in 2026, up from 174 in all of 2025. Health and securities regulators lead.",
 """
 The Federal Register is the US government's daily journal of rules, proposed rules, notices and presidential documents. Counting documents that mention "artificial intelligence" is a rough but honest measure of how much AI is showing up in federal regulatory work.
@@ -170,7 +170,7 @@ Two themes repeat: **governance** (traceability, qualification, skills) and **ac
 """, [("CanadaBuys open tender notices (Open Government Licence – Canada)", "https://canadabuys.canada.ca/en/tender-opportunities")],
 "A procurement officer's desk with printed tender documents and a laptop, river view"),
 
-D(17, "who-leads-the-arena", "arena", "Who leads the AI leaderboard, and how fast that changes",
+D(17, "who-leads-the-arena", "arena", "The top of the AI leaderboard changed hands more than 20 times",
 "Across 223 snapshots of the public Arena leaderboard, the number-one model changed hands more than 20 times. The gap between closed and open models has narrowed.",
 """
 The Arena (formerly LMSYS Chatbot Arena) ranks language models by asking people to compare two anonymous answers and pick the better one. A Kaggle member, riyagarg0314, compiled **223 leaderboard snapshots from May 2023 to July 2026**. We used it to ask two questions.
@@ -230,7 +230,7 @@ Fully remote roles were about half of responses in 2021 and 2022, then dropped t
 """, [("Data Science Job Salaries 2020–2025 (Kaggle, CC0), from ai-jobs.net", "https://www.kaggle.com/datasets/saurabhbadole/latest-data-science-job-salaries-2024")],
 "A small modern tech office with two developers at standing desks, city skyline beyond"),
 
-D(20, "canada-technical-talent-demand", "vacancies", "Canada's demand for technical talent has cooled, but not disappeared",
+D(20, "canada-technical-talent-demand", "vacancies", "Vacancy rates in Canada's technical services have halved since 2022",
 "Job vacancy rates in professional, scientific and technical services peaked at 6.1% in 2022. By August 2026 they were 3.0%, still above the all-industry rate.",
 """
 AI adoption depends on people. Statistics Canada's job vacancy survey shows how hard employers are looking. Our founder publishes the monthly series on Kaggle; here are three sectors that matter for AI work.
@@ -251,7 +251,7 @@ The data is seasonally adjusted and covers payroll employers. It cannot isolate 
 """, [("Canada job vacancies by industry (Kaggle, johnnykhan1), from Statistics Canada table 14-10-0406-01", "https://www.kaggle.com/datasets/johnnykhan1/canada-job-vacancies-monthly")],
 "A busy career fair hall with booths and blurred job seekers holding folders"),
 
-D(21, "28-years-of-canadian-wages", "wages", "28 years of Canadian wages: the technical-services premium grew",
+D(21, "28-years-of-canadian-wages", "wages", "Canada's technical-services wage premium rose from 22% to 40%",
 "In 1997, professional, scientific and technical workers earned 22% more per week than the average Canadian employee. In 2025 the premium was 40%.",
 """
 Statistics Canada has tracked average weekly wages by industry since 1997. We compared the professional, scientific and technical services sector with all industries.
@@ -326,7 +326,7 @@ Census values are randomly rounded, so small neighbourhood figures are approxima
 """, [("Toronto Neighbourhood Profiles 2021 (Kaggle, johnnykhan1), from City of Toronto Open Data", "https://www.kaggle.com/datasets/johnnykhan1/toronto-neighbourhood-profiles-2021")],
 "A busy city street market at golden hour with diverse shoppers out of focus"),
 
-D(24, "compute-thresholds-in-ai-law", "model-prices", "How AI laws draw the line: compute thresholds explained",
+D(24, "compute-thresholds-in-ai-law", "model-prices", "The compute lines in AI law, and what they miss",
 "The EU, California, New York and South Korea all use training compute to decide which AI models face extra rules. Here is what the numbers mean.",
 """
 Most AI laws regulate **uses** (hiring, credit, health). A few also regulate **models**, and they need a way to decide which ones. The answer so far is training compute: the total number of arithmetic operations used to train a model.
@@ -350,8 +350,8 @@ For most organisations, the practical takeaway is simple: you are probably a **d
 """, [("EUR-Lex: AI Act, Article 51", "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"), ("New York RAISE Act signing (Governor of New York)", "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models")],
 "Macro shot of a computer chip on a circuit board with a soft orange glow"),
 
-D(16, "ai-governance-research-by-the-numbers", "arxiv", "AI governance research by the numbers",
-"Papers mentioning \"AI governance\" grew from a handful a year in 2018 to thousands in 2025 and 2026. The evidence base is growing faster than most policymakers can read.",
+D(16, "ai-governance-research-by-the-numbers", "arxiv", "Research on AI governance quadrupled in 2025",
+"Papers mentioning \"AI governance\" grew from a handful a year in 2018 to thousands in 2025 and 2026. Most of it appeared in the last two years.",
 """
 How much research is there on governing AI? We asked **OpenAlex**, an open index of more than 250 million scholarly works, how many papers mention three phrases in their title or abstract, year by year.
 

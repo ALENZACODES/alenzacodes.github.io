@@ -10,7 +10,7 @@
 :root{
   --ink:#172433;        /* text and headings */
   --ink-2:#435466;      /* secondary text */
-  --ink-3:#6a7a8a;      /* captions, meta */
+  --ink-3:#566575;      /* captions, meta */
   --paper:#ffffff;
   --mist:#f2f5f7;       /* quiet panels */
   --rule:#d9e0e6;       /* hairlines */
@@ -236,7 +236,7 @@ p{text-wrap:pretty}
 .fcols strong{display:block;color:#fff;font-weight:600;margin-bottom:10px}
 .fcols a{display:block;color:#cfd9e2;text-decoration:none;padding:4px 0}
 .fcols a:hover{color:#fff;text-decoration:underline}
-.fine{font-size:13.5px;color:#8b9cad;margin:6px 0;max-width:90ch}
+.fine{font-size:13.5px;color:#a3b2c1;margin:6px 0;max-width:90ch}
 .fine a{color:#cfd9e2}
 
 /* ---------- charts ---------- */

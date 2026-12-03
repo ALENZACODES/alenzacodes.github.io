@@ -93,6 +93,34 @@ A public [sample assessment report](/services/sample-report/), our open [assessm
 Registration numbers, insurance certificates and other procurement documents are available on request.
 """, sources=[]),
 
+dict(url="/accessibility/", slug="accessibility", title="Accessibility statement", short="Accessibility", tag="Studio",
+summary="How this site is built to be usable by everyone, how we test it, what we know still needs work, and how to tell us about a barrier.",
+body="""
+We test other organisations' AI systems for accessibility, so we hold this site to the same standard.
+
+## Our target
+
+This site aims to conform to the **Web Content Accessibility Guidelines (WCAG) 2.2, Level AA**, which also covers the WCAG 2.1 AA standard named in Canadian and US accessibility rules.
+
+## How we test
+
+- **Automated audit.** On 3 December 2026 we ran axe-core 4 against every page then on the site (320 pages) for WCAG 2.0, 2.1 and 2.2 Level A and AA rules. It found **no violations**. Automated tools catch only part of the problems a person can meet, so this is a floor, not a finish line.
+- **Keyboard.** Every link, button, filter and form control can be reached and used with a keyboard, with a visible focus outline.
+- **Charts.** Every chart has a text title, a data table you can open, and a CSV download, so the numbers do not depend on seeing the graphic. Series can be switched on and off with buttons, not only by pointing.
+- **Reading.** Body text is set at 19 pixels with generous line spacing and line lengths under 70 characters. Colours meet the AA contrast ratio.
+- **Privacy.** Fonts are served from this site, and there are no trackers, advertising scripts or third-party embeds.
+
+## Known limitations
+
+- We have not yet completed testing with people who use screen readers, switch access and voice control. We plan to, and will publish what we find.
+- Charts are drawn with SVG. Screen readers announce the chart title; the full values are in each chart's data table.
+- Some linked sources are PDFs and pages run by other organisations, which we do not control.
+- Most pages are in English only; a [French edition](/fr/) is being added in stages.
+
+## Tell us about a barrier
+
+Email [john@alenza.dev](mailto:john@alenza.dev) with the page and what went wrong. We aim to reply within five business days and to fix barriers on our own pages promptly. If you need content in another format, ask and we will provide it.
+""", sources=[("W3C: Web Content Accessibility Guidelines (WCAG) 2.2","https://www.w3.org/TR/WCAG22/"),("Deque: axe-core","https://github.com/dequelabs/axe-core")], keywords=["accessibility","WCAG","statement"]),
 dict(url="/legal/", slug="legal", title="Disclaimer, privacy and terms", short="Disclaimer & privacy", tag="Legal",
 summary="How to use the information on this site, how we handle privacy, and the licences for our content.",
 body="""

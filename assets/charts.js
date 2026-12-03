@@ -2,7 +2,7 @@
    series toggles, a data table view and CSV download. Reads <script type="application/json" class="chart-data">. */
 (function () {
   var PAL = ["#0b6e75", "#c48a1a", "#4c51a6", "#8a97a3", "#a14a73", "#3f7f4f", "#2f4a63"];
-  var INK = "#172433", MUTED = "#6a7a8a", GRID = "#e4e9ee";
+  var INK = "#172433", MUTED = "#566575", GRID = "#e4e9ee";
   function col(spec, i) { return (spec.colors && spec.colors[i]) || PAL[i % PAL.length]; }
   var NS = "http://www.w3.org/2000/svg";
   function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }

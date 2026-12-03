@@ -15,7 +15,7 @@ PAGES = {
 
 "/services/why-alenza/": dict(
 title="Pourquoi ALENZA CODES",
-summary="Six raisons pour lesquelles des acheteurs choisissent un évaluateur indépendant, ouvert et axé sur la preuve.",
+summary="Six éléments qui distinguent un évaluateur indépendant, ouvert et axé sur la preuve.",
 body="""
 La cartographie réglementaire, l'alignement sur les politiques canadiennes, les tableaux de bord et la surveillance continue font désormais partie de l'offre courante des logiciels de gouvernance de l'IA. Nous ne sommes pas une plateforme logicielle. Voici ce que nous offrons plutôt.
 

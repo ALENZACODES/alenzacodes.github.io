@@ -5,7 +5,7 @@ index page is a preview of the evidence, not decoration."""
 import math, re
 from html import escape
 
-INK, MUTED, GRID, SIGNAL, PRIOR = "#172433", "#6a7a8a", "#e4e9ee", "#0b6e75", "#aab6c1"
+INK, MUTED, GRID, SIGNAL, PRIOR = "#172433", "#566575", "#e4e9ee", "#0b6e75", "#aab6c1"
 PAL = ["#0b6e75", "#c48a1a", "#4c51a6", "#8a97a3", "#a14a73", "#3f7f4f"]
 W, H = 600, 400
 
