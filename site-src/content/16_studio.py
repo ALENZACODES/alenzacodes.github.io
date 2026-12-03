@@ -70,6 +70,18 @@ body="""
 4. Vendor-independent: no governance platform to sell.
 5. Founder-led delivery with full hand-over of test sets and scripts.
 
+## Programs and credentials
+
+| | Status (as of 3 December 2026) |
+|---|---|
+| IBM Partner Plus | Registered member |
+| AMD AI Developer Program | Member |
+| AMD ROCm Certified Associate | Credential held by our founder |
+| NVIDIA Inception | Application under review |
+| Google for Startups Cloud Program | Application under review |
+
+Program membership does not imply endorsement by, or a partnership with, these companies. Company names are trademarks of their owners.
+
 ## See our work
 
 A public [sample assessment report](/services/sample-report/), our open [assessment method](/method/), and this site's library of sourced guidance.
