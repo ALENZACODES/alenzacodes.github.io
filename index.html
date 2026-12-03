@@ -3,123 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALENZA CODES — Open tools for real problems</title>
-<link rel="icon" href="assets/favicon.png">
-<meta name="description" content="ALENZA CODES is a small Toronto software studio building open, careful tools for accessibility, housing, transit and personal finance.">
-<style>
-  :root{--ink:#0f1a24;--muted:#5b6b78;--line:#e3e8ec;--bg:#f7f9fa;--accent:#c2552d;--deep:#14283a}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-  a{color:var(--accent)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header.top{position:absolute;inset:0 0 auto 0;z-index:2}
-  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;color:#fff;text-decoration:none}
-  nav a{color:#fff;opacity:.85;text-decoration:none;margin-left:22px;font-size:15px}
-  nav a:hover{opacity:1}
-  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-start;color:#fff;overflow:hidden;
-        background:linear-gradient(180deg,#1d3b55 0%,#3d6a86 45%,#e9b48a 100%)}
-  .hero .photo{position:absolute;inset:0;background:url("assets/hero.jpg") 70% center/cover no-repeat}
-  @media (max-width:760px){.hero .photo{background-image:url("assets/hero-mobile.jpg");background-position:center bottom}}
-  .hero svg{position:absolute;bottom:0;left:0;width:100%;height:70%}
-  .hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,32,.72) 0%,rgba(8,18,32,.35) 45%,rgba(8,18,32,0) 70%)}
-  .hero .copy{position:relative;width:100%;padding:150px 24px 0}
-  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin:0 0 16px;max-width:13ch}
-  .hero p{font-size:clamp(17px,1.8vw,20px);max-width:38ch;margin:0 0 28px;opacity:.95}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:10px}
-  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.8)}
-  section{padding:84px 0}
-  h2{font-size:32px;margin:0 0 8px}
-  .lede{color:var(--muted);max-width:60ch;margin:0 0 40px;font-size:18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .card{border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;background:#fff}
-  .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  .card h3{margin:6px 0 8px;font-size:20px}
-  .card p{margin:0 0 16px;color:#33424f;flex:1}
-  .card .links a{margin-right:14px;font-weight:600;font-size:15px}
-  .alt{background:var(--bg)}
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-  .cols h3{margin:0 0 6px}
-  .cols p{margin:0;color:#33424f}
-  footer{background:var(--deep);color:#c9d5de;padding:40px 0;font-size:14px}
-  footer a{color:#fff}
-  @media (max-width:640px){nav{display:none}.hero .shade{background:linear-gradient(180deg,rgba(8,18,32,.55) 0%,rgba(8,18,32,.45) 60%,rgba(8,18,32,.2) 100%)}.hero .copy{padding-top:110px}}
-</style>
+<title>ALENZA CODES — Independent AI governance research and assessment</title>
+<meta name="description" content="Independent Canadian research and assessment on AI governance: world AI law, standards, healthcare AI compliance, researchers and practical guides, kept current.">
+<link rel="canonical" href="https://alenza.dev/">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:title" content="ALENZA CODES — Independent AI governance research and assessment">
+<meta property="og:description" content="Independent Canadian research and assessment on AI governance: world AI law, standards, healthcare AI compliance, researchers and practical guides, kept current.">
+<meta property="og:url" content="https://alenza.dev/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alenza.dev/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ALENZA CODES","legalName":"2846352 Ontario Inc.","url":"https://alenza.dev/","logo":"https://alenza.dev/assets/logo.png","email":"john@alenza.dev","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"}}</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="assets/logo.png" alt="" width="44" height="18" style="height:18px;width:auto">ALENZA CODES</a>
-  <nav><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
+  <nav class="primary" aria-label="Main"><a href="/blog/">Blog</a><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/interactive/">Tools</a><a href="/guides/">Guides</a><a href="/services/">Services</a><a href="/careers/">Careers</a><a href="/search/" class="srch" aria-label="Search">Search</a></nav>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="/blog/">Blog</a><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/interactive/">Tools</a><a href="/guides/">Guides</a><a href="/services/">Services</a><a href="/careers/">Careers</a><a href="/researchers/">Researchers</a><a href="/method/">Method</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
 </div></header>
-
+<main id="main">
 <section class="hero" aria-label="Introduction">
-  <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 600 L0 420 L180 300 L320 380 L520 180 L700 330 L880 120 L1040 260 L1200 60 L1440 300 L1440 600Z" fill="#20384d" opacity=".55"/>
-    <path d="M0 600 L0 480 L240 360 L420 450 L640 280 L860 430 L1060 300 L1260 400 L1440 340 L1440 600Z" fill="#132636" opacity=".85"/>
-  </svg>
-  <div class="photo" aria-hidden="true"></div>
-  <div class="shade" aria-hidden="true"></div>
+  <div class="photo" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
   <div class="wrap copy">
-    <h1>Open tools for the climb people are already on.</h1>
-    <p>ALENZA CODES is a small Toronto software studio. We build careful, open-source tools for accessibility, housing, transit and personal finance, and we say plainly what each one can and cannot do.</p>
-    <a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a>
+    <p class="eyebrow">AI governance · Toronto, Canada</p>
+    <h1>Keeping AI accountable in the information age.</h1>
+    <p>ALENZA CODES tracks how the world governs artificial intelligence, publishes an open method for assessing AI systems, and tests AI systems with evidence anyone can check. Laws, standards, healthcare compliance and the researchers behind the field, kept current and sourced.</p>
+    <a class="btn" href="/watch/">What changed this month</a><a class="btn ghost" href="/method/">See the open method</a>
   </div>
 </section>
 
-<section id="work"><div class="wrap">
-  <h2>Work</h2>
-  <p class="lede">Every project below is public. Most run entirely in your browser and send nothing anywhere.</p>
-  <div class="grid">
-    <article class="card"><span class="tag">Accessibility</span><h3>Access</h3>
-      <p>An offline-first accessibility prototype for Ontario, starting with people who live with spinal cord injury. Preferences stay on the device, and every record shows its source, licence, date and verification tier.</p>
-      <div class="links"><a href="https://alenzacodes.github.io/access-main/">Demo</a><a href="https://github.com/ALENZACODES/access-main">Code</a></div></article>
-    <article class="card"><span class="tag">Personal finance</span><h3>Renewal Radar</h3>
-      <p>Understand a Canadian mortgage renewal before you sign: read the letter, compare offers, check the stress-test switch question, and estimate the penalty with each lender's published method.</p>
-      <div class="links"><a href="https://renewal-radar-nplp.onrender.com">Live demo</a><a href="https://github.com/ALENZACODES/renewal-radar">Code</a></div></article>
-    <article class="card"><span class="tag">Transit</span><h3>Wait or Walk</h3>
-      <p>Subway stopped? Paste a TTC alert to see how often comparable recorded delays lasted ten minutes or more, and which timetabled buses are nearby.</p>
-      <div class="links"><a href="https://alenzacodes.github.io/wait-or-walk/">Live</a><a href="https://github.com/ALENZACODES/wait-or-walk">Code</a></div></article>
-    <article class="card"><span class="tag">Housing</span><h3>FixFile</h3>
-      <p>A free tool for Toronto tenants with a repair that isn't getting fixed: see which City provision may apply and leave with a dated repair log and a draft request letter. Not legal advice.</p>
-      <div class="links"><a href="https://alenzacodes.github.io/fixfile/">Live</a><a href="https://github.com/ALENZACODES/fixfile">Code</a></div></article>
-    <article class="card"><span class="tag">Learning</span><h3>Aleph</h3>
-      <p>An interactive Hebrew course with a companion book, built for reading Torah and prayers aloud and for getting around in Israel. A static web app that works offline.</p>
-      <div class="links"><a href="https://alef-review.onrender.com/">Live</a><a href="https://github.com/ALENZACODES/Al-Heb">Code</a></div></article>
-    <article class="card"><span class="tag">Beauty</span><h3>BELJOUR</h3>
-      <p>A beauty studio for trying looks on your own photo. Everything runs on your device, so photos never leave the browser.</p>
-      <div class="links"><a href="https://alenzacodes.github.io/beljour-app/">Try it</a></div></article>
-    <article class="card"><span class="tag">Renting</span><h3>Move-In Mark</h3>
-      <p>A Snap Spectacles Lens prototype that turns a new apartment into the checklist: eight hands-free move-in checks and a summary of recorded issues.</p>
-      <div class="links"><a href="https://github.com/ALENZACODES/move-in-mark">Code</a></div></article>
-    <article class="card"><span class="tag">Science tools</span><h3>Gem Check</h3>
-      <p>Tools for saving and checking sweeps from an open-source NV diamond magnetometer. A working prototype, tested on simulated and published data.</p>
-      <div class="links"><a href="https://alenzacodes.github.io/gem-check/">Try it</a><a href="https://github.com/ALENZACODES/gem-check">Code</a></div></article>
+<section class="band"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>308</b><span>pages of sourced guidance</span></div>
+    <div class="stat"><b>31</b><span>jurisdictions tracked</span></div>
+    <div class="stat"><b>25</b><span>healthcare compliance guides</span></div>
+    <div class="stat"><b>15</b><span>open positions</span></div>
+    <div class="stat"><b>0</b><span>trackers or ads on this site</span></div>
   </div>
 </div></section>
 
-<section id="approach" class="alt"><div class="wrap">
-  <h2>Approach</h2>
-  <p class="lede">Small steps, honest limits, and tools people can check for themselves.</p>
-  <div class="cols">
-    <div><h3>Open by default</h3><p>Code is public, so anyone can see how a number was reached.</p></div>
-    <div><h3>Private by design</h3><p>Where we can, tools run in the browser and keep your data on your device.</p></div>
-    <div><h3>Clear about limits</h3><p>Each tool says what it does not know, and where an official source controls.</p></div>
-    <div><h3>Built with the people affected</h3><p>Accessibility work is shaped by lived experience and by the community it serves.</p></div>
+<section class="band alt"><div class="wrap">
+  <h2>AI Watch: what changed</h2>
+  <p class="lede">Short briefings on the legal and policy changes that matter, each linked to the official text. Reviewed 3 December 2026.</p>
+  <div class="grid"><a class="card" href="/watch/eu-ai-omnibus-in-force/"><span class="tag">European Union</span><h3>EU AI Omnibus is in force: high-risk deadlines move to 2027 and 2028</h3><p>Regulation (EU) 2026/1744 amended the AI Act in July 2026, delaying high-risk obligations and adding two new prohibitions.</p></a><a class="card" href="/watch/eu-transparency-code/"><span class="tag">European Union</span><h3>EU publishes final Code of Practice on marking and labelling AI-generated content</h3><p>A voluntary code, published 10 June 2026, shows providers and deployers how to meet Article 50 transparency duties.</p></a><a class="card" href="/watch/fda-genai-discussion-paper/"><span class="tag">Healthcare · USA</span><h3>FDA floats a regulatory approach for generative-AI medical devices</h3><p>An August 2026 CDRH discussion paper asks how to evaluate devices built on generative AI; comments closed 19 October 2026.</p></a><a class="card" href="/watch/canada-ai-for-all/"><span class="tag">Canada</span><h3>Canada launches &quot;AI for All&quot; national strategy, without an AI-specific law</h3><p>The June 2026 strategy relies on privacy reform, online-harms law and targeted measures rather than comprehensive AI legislation.</p></a><a class="card" href="/watch/colorado-replaces-ai-act/"><span class="tag">United States</span><h3>Colorado repeals its AI Act and replaces it with a narrower ADMT law</h3><p>SB 26-189, signed 14 May 2026 and effective 1 January 2027, swaps impact assessments for disclosure and consumer rights.</p></a><a class="card" href="/watch/new-york-raise-act-final/"><span class="tag">United States</span><h3>New York finalises the RAISE Act for frontier AI models</h3><p>Signed December 2025 and amended March 2026, the law requires large frontier developers to publish safety frameworks from 2027.</p></a></div>
+  <a class="btn line" href="/watch/">All briefings</a>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>From the blog</h2>
+  <p class="lede">Data-driven writing on AI governance, built on open data you can download. Every chart is interactive.</p>
+  <div class="grid"><a class="card" href="/blog/where-ai-laws-stand/"><img class="thumb" src="/assets/blog/blog-25-ai-laws-map.jpg" alt="" loading="lazy"><span class="tag">Data</span><h3>Where AI laws stand: 31 jurisdictions, one view</h3><p>We sorted every jurisdiction in our World library by how it governs AI. Most still rely on existing law. Use the interactive tracker to explore.</p></a><a class="card" href="/blog/is-that-kaggle-dataset-real/"><img class="thumb" src="/assets/blog/blog-19-synthetic-data.jpg" alt="" loading="lazy"><span class="tag">Data</span><h3>Before you cite that Kaggle &quot;AI impact&quot; dataset, check whether it is real</h3><p>Several of Kaggle&#x27;s most downloaded datasets about AI&#x27;s effect on students and jobs are synthetic. Here is how to tell, with a test you can run in five minutes.</p></a><a class="card" href="/blog/fda-ai-medical-devices/"><img class="thumb" src="/assets/blog/blog-14-fda-devices.jpg" alt="" loading="lazy"><span class="tag">Data</span><h3>1,614 AI-enabled medical devices: what the FDA&#x27;s list tells us</h3><p>The FDA has authorised more than 1,600 AI-enabled devices. Three in four are in radiology, and nearly all came through the 510(k) pathway.</p></a><a class="card" href="/blog/us-federal-ai-documents-2026/"><img class="thumb" src="/assets/blog/blog-13-federal-register.jpg" alt="" loading="lazy"><span class="tag">Data</span><h3>301 US federal documents about AI in 2026, and who wrote them</h3><p>US federal agencies published 301 Federal Register documents mentioning AI in 2026, up from 174 in all of 2025. Health and securities regulators lead.</p></a></div>
+  <a class="btn line" href="/blog/">All 25 posts</a>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Interactive tools</h2>
+  <p class="lede">Free tools that run in your browser. Nothing you enter leaves the page.</p>
+  <div class="grid"><a class="card" href="/interactive/ai-law-tracker/"><img class="thumb" src="/assets/img/world-hero.jpg" alt="" loading="lazy"><span class="tag">Interactive</span><h3>AI Law Tracker</h3><p>Filter 31 jurisdictions by region, level and approach, and jump to each country&#x27;s page.</p></a><a class="card" href="/interactive/eu-ai-act-deadline-explorer/"><img class="thumb" src="/assets/img/method-banner.jpg" alt="" loading="lazy"><span class="tag">Interactive</span><h3>EU AI Act Deadline Explorer</h3><p>Every dated milestone in the EU AI Act, as amended in 2026, filterable by who it applies to.</p></a><a class="card" href="/interactive/is-your-ai-high-risk/"><img class="thumb" src="/assets/img/guide-risk-tier.jpg" alt="" loading="lazy"><span class="tag">Interactive</span><h3>Is your AI high-risk? A screening tool</h3><p>Ten questions that screen an AI system against the EU AI Act and gather the facts for an internal risk review.</p></a><a class="card" href="/interactive/ai-governance-self-assessment/"><img class="thumb" src="/assets/img/svc-oversight.jpg" alt="" loading="lazy"><span class="tag">Interactive</span><h3>AI governance self-assessment</h3><p>Rate your organisation on the four NIST AI RMF functions and get a starting point.</p></a></div>
+</div></section>
+
+<section class="band dark"><div class="wrap two">
+  <div><h2>Key dates ahead</h2><p class="lede">The compliance clock does not stop. These dates are fixed in law today.</p><a class="btn" href="/watch/calendar/">Full calendar</a></div>
+  <ul class="dates"><li><b>1 Jan 2027</b><span>Colorado&#x27;s ADMT law (SB 26-189) and New York&#x27;s RAISE Act take effect; California&#x27;s CCPA automated decision-making rules begin to apply. <a href="/world/colorado/" style="color:#f3c3a8">Details</a></span></li><li><b>Jan 2027</b><span>South Korea&#x27;s one-year enforcement grace period under the AI Basic Act is scheduled to wind down. <a href="/world/south-korea/" style="color:#f3c3a8">Details</a></span></li><li><b>2 Aug 2027</b><span>EU AI Act: general-purpose AI models placed on the market before August 2025 must comply. <a href="/frameworks/eu-ai-act-timeline/" style="color:#f3c3a8">Details</a></span></li><li><b>2 Dec 2027</b><span>EU AI Act: obligations for stand-alone (Annex III) high-risk AI systems apply, as amended by the AI Omnibus. <a href="/frameworks/eu-ai-act-high-risk/" style="color:#f3c3a8">Details</a></span></li><li><b>2 Aug 2028</b><span>EU AI Act: obligations for high-risk AI embedded in regulated products (Annex I), including many medical devices. <a href="/healthcare/eu-ai-act-and-mdr/" style="color:#f3c3a8">Details</a></span></li></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Explore the library</h2>
+  <p class="lede">Every page states when it was reviewed and links to the official source, so you can check us.</p>
+  <div class="grid"><a class="card" href="/world/"><img class="thumb" src="/assets/img/world-hero.jpg" alt=""><span class="tag">31 jurisdictions</span><h3>World AI law</h3><p>Where each country, province and state stands on AI law, with official sources.</p></a><a class="card" href="/frameworks/"><img class="thumb" src="/assets/img/frameworks-hero.jpg" alt=""><span class="tag">28 explainers</span><h3>Frameworks &amp; standards</h3><p>EU AI Act, NIST AI RMF, ISO/IEC 42001, the TBS Directive and more, in plain language.</p></a><a class="card" href="/healthcare/"><img class="thumb" src="/assets/healthcare-hero.jpg" alt=""><span class="tag">25 guides</span><h3>Healthcare AI compliance</h3><p>Health Canada, FDA, EU, PHIPA and HIPAA: what applies to clinical and health AI.</p></a><a class="card" href="/researchers/"><img class="thumb" src="/assets/img/researchers-hero.jpg" alt=""><span class="tag">30 profiles</span><h3>Researchers</h3><p>The people whose work shaped modern AI, and AI accountability.</p></a><a class="card" href="/guides/"><img class="thumb" src="/assets/whiteboard.jpg" alt=""><span class="tag">10 playbooks</span><h3>Governance guides</h3><p>Practical steps: inventories, risk tiers, incident response, board questions.</p></a><a class="card" href="/glossary/"><img class="thumb" src="/assets/img/glossary-hero.jpg" alt=""><span class="tag">33 terms</span><h3>Glossary</h3><p>Clear definitions of the words regulators and engineers use.</p></a><a class="card" href="/risks/"><img class="thumb" src="/assets/img/risks-hero.jpg" alt=""><span class="tag">13 real incidents</span><h3>AI risk briefs</h3><p>What went wrong in documented AI failures, and the controls that prevent them.</p></a><a class="card" href="/tools/"><img class="thumb" src="/assets/img/tools-hero.jpg" alt=""><span class="tag">12 open-source tools</span><h3>Assurance tool directory</h3><p>Tools for testing, evaluating and monitoring AI, with data-handling notes.</p></a></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <p class="kicker">Founder's outlook</p>
+    <p class="quote">AI should earn trust the way good information always has: by showing its sources, admitting its limits, and staying open to inspection.</p>
+    <p>Our founder is deeply interested in the future of artificial intelligence, and in keeping AI accountable, open and useful to people as the information age matures. That conviction shapes everything here.</p>
+    <a class="btn line" href="/outlook/">Read the outlook</a>
+  </div>
+  <div>
+    <p class="kicker">Work with us</p>
+    <h3 style="font-size:24px;margin:0 0 8px">AI governance that you can verify</h3>
+    <p>Assessments, AI inventories, compliance mapping, and accessibility review of AI systems. Every engagement uses our published method, so nothing about how we reach a finding is secret.</p>
+    <a class="btn" href="/services/">Services</a><a class="btn line" href="/capability-statement/">Capability statement</a>
   </div>
 </div></section>
 
-<section id="about"><div class="wrap">
-  <h2>About</h2>
-  <p class="lede">ALENZA CODES was founded by John Khan in Toronto in 2024. John brings decades of experience in Canadian finance and a long record of community and accessibility advocacy to the studio's work. He is an AMD ROCm Certified Associate.</p>
+<section class="band"><div class="wrap two">
+  <div><img class="sechero" src="/assets/team-workshop.jpg" alt="Illustration: a diverse team, including a colleague who uses a wheelchair, working together in a Toronto studio"></div>
+  <div><p class="kicker">Careers</p><h2>We're hiring</h2>
+  <p class="lede">15 open positions in AI research, assurance, accessibility, engineering and public-sector partnerships. Remote across Canada, Toronto-based. A person reads every application.</p>
+  <a class="btn" href="/careers/">See open positions</a></div>
 </div></section>
-
-<section id="contact" class="alt"><div class="wrap">
-  <h2>Contact</h2>
-  <p class="lede">Questions, partnerships or feedback: email <a href="mailto:john@alenza.dev">john@alenza.dev</a>, or find the studio on <a href="https://github.com/ALENZACODES">GitHub</a>.</p>
-</div></section>
-
-<footer><div class="wrap">
-  ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fcols">
+    <div><strong>Track</strong><a href="/blog/">Blog</a><a href="/interactive/">Interactive tools</a><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
+    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed 3 December 2026. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
+  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
 </div></footer>
 </body>
 </html>

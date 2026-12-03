@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk tiering for AI systems | ALENZA CODES</title>
+<meta name="description" content="A simple three-tier model for deciding how much scrutiny each AI system gets.">
+<link rel="canonical" href="https://alenza.dev/guides/risk-tiering/">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:title" content="Risk tiering for AI systems | ALENZA CODES">
+<meta property="og:description" content="A simple three-tier model for deciding how much scrutiny each AI system gets.">
+<meta property="og:url" content="https://alenza.dev/guides/risk-tiering/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alenza.dev/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
+  <nav class="primary" aria-label="Main"><a href="/blog/">Blog</a><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/interactive/">Tools</a><a href="/guides/" aria-current=page>Guides</a><a href="/services/">Services</a><a href="/careers/">Careers</a><a href="/search/" class="srch" aria-label="Search">Search</a></nav>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div><a href="/blog/">Blog</a><a href="/watch/">Watch</a><a href="/world/">World</a><a href="/frameworks/">Frameworks</a><a href="/healthcare/">Healthcare</a><a href="/interactive/">Tools</a><a href="/guides/">Guides</a><a href="/services/">Services</a><a href="/careers/">Careers</a><a href="/researchers/">Researchers</a><a href="/method/">Method</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+</div></header>
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Governance guides</a> <span aria-hidden="true">/</span> <span>Risk tiering for AI systems</span></nav>
+<div class="layout"><article class="prose">
+<p class="kicker">Guide</p>
+<h1>Risk tiering for AI systems</h1>
+<p class="deck">A simple three-tier model for deciding how much scrutiny each AI system gets.</p>
+<p class="meta">Reviewed 3 December 2026 · 1 min read</p>
+<img class="sechero" src="/assets/img/guide-risk-tier.jpg" alt="Illustration: three stacked tiers coloured green, amber and red for lower, medium and higher risk">
+
+<p>Not every AI system needs the same control. A spell-checker and a hiring screener should not go through the same process.</p>
+<h2>Questions that decide the tier</h2>
+<ol>
+<li>Does the system <strong>make or materially influence decisions about people</strong> (jobs, credit, housing, insurance, health, education, benefits, policing)?</li>
+<li>Could errors cause <strong>physical, financial, psychological or legal harm</strong>, or harm to rights?</li>
+<li>Does it use <strong>sensitive data</strong> (health, biometrics, children's data)?</li>
+<li>How <strong>autonomous</strong> is it, and how easy is it for a human to catch and reverse errors?</li>
+<li>Is it <strong>legally designated</strong> as high-risk somewhere you operate (for example <a href="/frameworks/eu-ai-act-high-risk/">EU Annex III</a>, a regulated <a href="/healthcare/health-canada-mlmd/">medical device</a>, or Canada's <a href="/frameworks/canada-directive-adm/">AIA</a> Level III or IV)?</li>
+<li>How many people does it reach?</li>
+</ol>
+<h2>Three tiers</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Typical examples</th>
+<th>Minimum controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>High</strong></td>
+<td>Hiring screens, credit decisions, clinical decision support, public-facing benefits chatbots</td>
+<td>Impact assessment, independent testing, documented human oversight, monitoring plan, executive sign-off, periodic reassessment</td>
+</tr>
+<tr>
+<td><strong>Medium</strong></td>
+<td>Customer-service chatbots, internal analytics informing decisions, content generation for publication</td>
+<td>Documented purpose, testing against key risks, user disclosure, owner review, incident route</td>
+</tr>
+<tr>
+<td><strong>Low</strong></td>
+<td>Spell-check, transcription for personal notes, code completion with review</td>
+<td>Inventory entry, acceptable-use rules</td>
+</tr>
+</tbody>
+</table>
+<p>Anything prohibited by law (such as EU <a href="/frameworks/eu-ai-act-prohibited/">Article 5</a> practices) is not a tier: it is a stop.</p>
+
+</article><aside class="side"><strong><a href="/guides/">Governance guides</a></strong><ul><li><a href="/guides/ai-governance-in-90-days/">AI governance in 90 days</a></li><li><a href="/guides/build-an-ai-inventory/">Build an AI inventory</a></li><li><a href="/guides/risk-tiering/" aria-current="page">Risk tiering for AI systems</a></li><li><a href="/guides/impact-assessment-walkthrough/">Impact assessment walkthrough</a></li><li><a href="/guides/vendor-ai-questionnaire/">Vendor AI due-diligence questionnaire</a></li><li><a href="/guides/ai-incident-response/">AI incident response</a></li><li><a href="/guides/board-oversight-questions/">Questions boards should ask about AI</a></li><li><a href="/guides/genai-acceptable-use-policy/">Generative AI acceptable use policy (template)</a></li><li><a href="/guides/ai-literacy-program/">Build an AI literacy program</a></li><li><a href="/guides/red-teaming-basics/">Red teaming generative AI: the basics</a></li></ul></aside></div>
+<section class="related"><h2>Related</h2><div class="grid sm"><a class="card" href="/guides/impact-assessment-walkthrough/"><span class="tag">Guide</span><h3>Impact assessment walkthrough</h3><p>How to assess an AI system&#x27;s effects on people, in a way that also satisfies the EU FRIA, Canada&#x27;s AIA and ISO/IEC 42005.</p></a><a class="card" href="/guides/vendor-ai-questionnaire/"><span class="tag">Guide</span><h3>Vendor AI due-diligence questionnaire</h3><p>Twenty questions to ask any vendor whose product uses AI, grouped by topic.</p></a><a class="card" href="/guides/ai-incident-response/"><span class="tag">Guide</span><h3>AI incident response</h3><p>A playbook for when an AI system misbehaves: chatbots giving wrong answers, leaked data, biased outcomes or misuse.</p></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fcols">
+    <div><strong>Track</strong><a href="/blog/">Blog</a><a href="/interactive/">Interactive tools</a><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
+    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed 3 December 2026. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
+  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
+</div></footer>
+</body>
+</html>

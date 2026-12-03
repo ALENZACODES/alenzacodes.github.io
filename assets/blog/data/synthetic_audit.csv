@@ -1,0 +1,7 @@
+dataset,rows,cols,says_synthetic,pct_pairs_near_zero_corr,pct_categories_evenly_split
+Impact of AI on Students (laveshjadon),50000,16,No statement,54.0,0.0
+AI Usage & Student Academic Performance (ranaghulamnabi),50000,16,No statement; file identical to the one above,54.0,0.0
+Global AI Job Market & Salary Trends 2025 (bismasajjad),15000,19,Yes: 'algorithmically generated',90.0,80.0
+AI Impact on Jobs 2030 (khushikyad001),3000,18,No statement,100.0,50.0
+AI Workforce Displacement 2020–2026 (alitaqishah),20800,23,Yes: 'research-calibrated synthetic data',37.0,33.0
+Data Science Job Salaries 2020–2025 (saurabhbadole),93597,11,Source named: ai-jobs.net,50.0,0.0
