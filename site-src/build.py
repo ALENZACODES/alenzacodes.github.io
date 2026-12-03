@@ -160,7 +160,7 @@ def render_section(sec):
                 blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec) for p in ps) + "</div>"
     else:
         blocks = '<div class="grid">' + "".join(card(p, sec) for p in sec["pages"]) + "</div>"
-    hero = f'<img class="sechero" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
+    hero = f'<img class="sechero{" whole" if "whiteboard" in sec["hero"][0] or sec["hero"][0].endswith(".png") else ""}" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], None)])}

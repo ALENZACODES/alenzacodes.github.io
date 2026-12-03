@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "guides", "title": "Governance guides",
+    "key": "guides", "hero": ("/assets/whiteboard.jpg", "Illustration: four colleagues map an AI system on a whiteboard, with arrows leading to a shield with a checkmark and a checklist"), "title": "Governance guides",
     "summary": "Practical playbooks for putting AI governance in place: inventories, risk tiers, documentation, vendor reviews, incidents and board oversight.",
     "intro": """
 These guides are written for the person who has just been told "you're responsible for AI governance now". Each is practical, works for a small team, and maps to the [NIST AI RMF](/frameworks/nist-ai-rmf/), [ISO/IEC 42001](/frameworks/iso-iec-42001/) and the [EU AI Act](/frameworks/eu-ai-act-overview/). Copy them freely: they are released under CC BY 4.0, like our [method](/method/).
