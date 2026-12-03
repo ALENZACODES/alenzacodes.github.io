@@ -139,6 +139,7 @@ def render_page(p, sec, allpages):
 <h1>{esc(p["title"])}</h1>
 <p class="deck">{esc(p["summary"])}</p>
 <p class="meta">Reviewed {REVIEWED} · {mins} min read</p>
+{f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") else ""}
 {note}
 {body}
 {src_html}

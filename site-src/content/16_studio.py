@@ -4,7 +4,7 @@ SECTION = {
 }
 
 PAGES = [
-dict(url="/outlook/", slug="outlook", title="Founder's outlook: AI in the information age", short="Founder's outlook", tag="Outlook",
+dict(url="/outlook/", slug="outlook", hero=("/assets/innovation-hub.jpg", "Illustration: people meeting and working in a glass-roofed innovation atrium beside a historic brick building, Toronto skyline beyond"), title="Founder's outlook: AI in the information age", short="Founder's outlook", tag="Outlook",
 summary="Why ALENZA CODES exists: a conviction that AI must stay accountable, open and useful to people as the information age matures.",
 body="""
 Our founder is deeply interested in the future of artificial intelligence, and in one question above all: **how do we keep AI accountable as it becomes part of how information is created, found and trusted?**

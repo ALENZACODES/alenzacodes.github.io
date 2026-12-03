@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "institutes", "title": "Institutes",
+    "key": "institutes", "hero": ("/assets/innovation-hub.jpg", "Illustration: people meeting and working in a glass-roofed innovation atrium beside a historic brick building, Toronto skyline beyond"), "title": "Institutes",
     "summary": "The research institutes, safety bodies and observatories that shape AI research and policy, in Canada and worldwide.",
     "groups": ["Canada", "Government AI safety bodies", "International and civil society"],
     "intro": "Who produces the research, evaluations and data that AI policy relies on. Inclusion implies no affiliation with ALENZA CODES.",
