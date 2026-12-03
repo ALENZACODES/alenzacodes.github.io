@@ -486,6 +486,9 @@ def fr_typo(t):
 def render_page_fr(p, fp, sec, fsec):
     fp = {k: fr_typo(v) if isinstance(v, str) else v for k, v in fp.items()}
     body = md(fp["body"])
+    body = re.sub(r"<p>\[\[chart:([\w-]+)\]\]</p>", lambda m: chart_html(m.group(1)), body)
+    if p.get("html"):
+        body += '<p class="note">L\'outil ci-dessous est offert en anglais pour le moment.</p>' + p["html"]
     sources = p.get("sources") or []
     src_html = ""
     if sources:
@@ -509,7 +512,7 @@ def render_page_fr(p, fp, sec, fsec):
     out = head(fp["title"], fp["summary"], fr_url, lang="fr")
     out += f"""<main id="main" class="wrap page">
 {crumbs([(fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"]), sec["url"]), (fp.get("short") or fp["title"], None)], "fr")}
-<div class="layout"><article class="prose">
+<div class="layout"><article class="prose{" app" if p.get("section") == "interactive" else ""}">
 <h1>{esc(fp["title"])}</h1>
 <p class="deck">{esc(fp["summary"])}</p>
 <p class="meta"><a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
@@ -521,6 +524,8 @@ def render_page_fr(p, fp, sec, fsec):
 </article>{side}</div>
 {rel_html}
 </main>"""
+    if 'class="chart"' in out:
+        out += '<script src="/assets/charts.js" defer></script>'
     out += footer("fr")
     return en_marker(localize(out))
 
