@@ -494,7 +494,7 @@ def render_home_fr(sections, allpages):
 <p>Nous traduisons le site en français par étapes, en commençant par les pages les plus consultées. Les pages ci-dessous sont offertes en français; les autres sont pour le moment en anglais et sont signalées comme telles.</p>
 </div>
 {blocks}
-<div class="prose wide"><h2>Nous joindre</h2><p>Écrivez-nous à <a href="mailto:john@alenza.dev">john@alenza.dev</a>.</p></div>
+<div class="prose wide"><h2>Nous joindre</h2><p>Écrivez-nous à <a href="mailto:john@alenza.dev">john@alenza.dev</a>, en français ou en anglais.</p></div>
 </main>"""
     return en_marker(localize(out + footer("fr")))
 

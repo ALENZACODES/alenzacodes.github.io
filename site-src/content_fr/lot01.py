@@ -180,6 +180,8 @@ body="""
 
 **Établi à :** Toronto (Ontario), Canada
 
+Nous répondons en français ou en anglais.
+
 ## Quoi inclure
 
 - **Pour une évaluation :** le système d'IA, son usage, la décision ou l'échéance qui motive le travail, et votre échéancier. Nous vous répondrons pour fixer un appel de cadrage gratuit. Voir [comment faire affaire avec nous](/services/how-to-buy/).
