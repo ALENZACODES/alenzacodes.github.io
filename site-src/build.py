@@ -401,22 +401,13 @@ def main():
             p["section"] = key
             allpages[p["url"]] = p
     apply_images(sections)
-    # Illustrations are kept only where people are the subject (careers). Analysis pieces get a
-    # figure drawn from their own data; reference pages carry no decorative imagery.
+    # Every section and page keeps its illustration. Analysis pieces without one fall back to a
+    # preview figure drawn from their own data.
     import figures
     figs = figures.write_figures(sections["blog"]["pages"], CHARTS, ROOT / "assets" / "blog" / "fig")
-    for key, sec in sections.items():
-        if key != "careers":
-            sec.pop("hero", None)
-        for p in sec["pages"]:
-            if key == "blog":
-                if p["url"] in figs:
-                    p["hero"] = (figs[p["url"]], "Chart preview: " + p["title"])
-                else:
-                    p.pop("hero", None)
-                p["fig_only"] = True
-            elif key != "careers":
-                p.pop("hero", None)
+    for p in sections["blog"]["pages"]:
+        if not p.get("hero") and p["url"] in figs:
+            p["hero"] = (figs[p["url"]], "Chart preview: " + p["title"])
     fsecs, fpages = load_fr()
     fpages.update(generated_fr())
     FR_URLS.update(fpages); FR_URLS.update(fsecs); FR_URLS.add("/")
