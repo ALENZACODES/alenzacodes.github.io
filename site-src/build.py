@@ -60,7 +60,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SITE}/assets/hero.jpg">
+<meta property="og:image" content="{SITE}/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 {extra}
@@ -159,11 +159,12 @@ def render_section(sec):
                 blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec) for p in ps) + "</div>"
     else:
         blocks = '<div class="grid">' + "".join(card(p, sec) for p in sec["pages"]) + "</div>"
+    hero = f'<img class="sechero" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], None)])}
 <header class="sechead"><p class="kicker">{len(sec["pages"])} {sec.get("count_label", "pages")} · reviewed {REVIEWED}</p><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
-<div class="prose wide">{intro}</div>
+{hero}<div class="prose wide">{intro}</div>
 {blocks}
 </main>"""
     return out + footer()

@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "healthcare", "title": "Healthcare AI compliance",
+    "key": "healthcare", "hero": ('/assets/healthcare-hero.jpg', 'Illustration: a stethoscope whose tube becomes circuit lines'), "title": "Healthcare AI compliance",
     "summary": "What applies when AI touches patients, clinicians and health data: device rules, privacy law, and practical checklists for Canada, the US and Europe.",
     "groups": ["Canada", "United States", "Europe and international", "Practice guides"],
     "disclaimer": "General information only, not legal, regulatory or medical advice. Medical device and health privacy obligations depend on specific facts; consult the regulator's current guidance and qualified advisers.",

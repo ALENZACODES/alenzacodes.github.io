@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "services", "title": "Services",
+    "key": "services", "hero": ('/assets/team-collab.jpg', 'Illustration: a team reviewing an assessment together at a laptop'), "title": "Services",
     "summary": "Independent AI assessments with evidence you can reproduce: three fixed-scope offers, specialist testing, and accessibility assurance.",
     "intro": """
 We help organisations **assess, document and monitor the AI systems they already use**, starting with one system, a fixed scope and a fixed price. Every engagement follows our published [open method](/method/), so you can see exactly how we reach each finding, and every finding comes with the test inputs and outputs that support it.
@@ -161,6 +161,8 @@ Accessibility is often an afterthought in AI governance. Our founder serves on a
 
 P("sample-report", "Sample assessment report (fictional organisation)", "A worked example of our single-system assessment, for a fictional municipality's resident chatbot.",
 """
+![Cover: AI Assessment Report, Example Township (fictional)](/assets/sample-report-cover.jpg){.cover}
+
 <p class="sample">SAMPLE ONLY. "Example Township" and its chatbot are fictional. Every finding below is illustrative and does not describe any real organisation or product.</p>
 
 ## 1. Scope

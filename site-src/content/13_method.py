@@ -1,5 +1,5 @@
 SECTION = {
-    "key": "method", "title": "Open assessment method",
+    "key": "method", "hero": ("/assets/method-diagram.png", "Diagram of the six-stage assessment loop: Scope, Context, Impact, Test, Findings, Retest"), "title": "Open assessment method",
     "summary": "The ALENZA Open AI Assessment Method: six stages, a public evidence standard, and a crosswalk to NIST, ISO/IEC 42001, the EU AI Act and Canada's Directive. Free to use under CC BY 4.0.",
     "intro": """
 Most AI assurance methods are proprietary. Ours is public. You can read exactly how we assess an AI system, reuse it in your own organisation, and hold us to it.
