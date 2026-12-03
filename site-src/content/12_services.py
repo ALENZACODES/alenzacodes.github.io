@@ -256,5 +256,5 @@ Many AI projects are led by systems integrators, consultancies, cybersecurity fi
 - Our [method](/method/) and [sample report](/services/sample-report/) so your bid team can describe our contribution accurately.
 
 Contact us with the opportunity, the role you need filled and the timeline. See our [capability statement](/capability-statement/).
-"""),
+""", hero=("/assets/remote-team.jpg", "Illustration: a six-person video call on a laptop in a cosy home office, with snow and a Canadian flag outside the window")),
 ]
