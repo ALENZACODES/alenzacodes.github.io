@@ -16,6 +16,35 @@ SITE = "https://alenza.dev"
 REVIEWED = "3 December 2026"
 REVIEWED_ISO = "2026-12-03"
 
+REVIEWED_FR = "3 décembre 2026"
+
+EN_UI = {
+    "skip": "Skip to content", "main": "Main", "menu": "Menu", "search": "Search", "nav": {},
+    "more": [("Researchers", "/researchers/"), ("Method", "/method/"), ("Glossary", "/glossary/"), ("Institutes", "/institutes/"),
+             ("Procurement", "/procurement/"), ("Risk briefs", "/risks/")],
+    "foot": [("Track", [("Blog", "/blog/"), ("Interactive tools", "/interactive/"), ("AI Watch", "/watch/"), ("Key dates", "/watch/calendar/"), ("World AI law", "/world/"), ("Frameworks", "/frameworks/")]),
+             ("Sectors", [("Healthcare AI", "/healthcare/"), ("Governance guides", "/guides/"), ("Glossary", "/glossary/"), ("Risk briefs", "/risks/"), ("Tool directory", "/tools/"), ("Sources we follow", "/sources/")]),
+             ("People", [("Researchers", "/researchers/"), ("Institutes", "/institutes/"), ("Founder's outlook", "/outlook/"), ("Careers", "/careers/")]),
+             ("Work with us", [("Services", "/services/"), ("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
+    "fine": f"Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed {REVIEWED}.",
+    "legal": "Disclaimer &amp; privacy", "sitemap": "Site map",
+    "company": "ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026",
+}
+FR_UI = {
+    "skip": "Passer au contenu", "main": "Navigation principale", "menu": "Menu", "search": "Recherche",
+    "nav": {"Blog": "Blogue", "Watch": "Veille", "World": "Monde", "Frameworks": "Cadres", "Healthcare": "Santé",
+            "Tools": "Outils", "Guides": "Guides", "Services": "Services", "Careers": "Carrières"},
+    "more": [("Chercheurs", "/researchers/"), ("Méthode", "/method/"), ("Glossaire", "/glossary/"), ("Instituts", "/institutes/"),
+             ("Approvisionnement", "/procurement/"), ("Fiches de risques", "/risks/")],
+    "foot": [("Suivre", [("Blogue", "/blog/"), ("Outils interactifs", "/interactive/"), ("Veille IA", "/watch/"), ("Dates clés", "/watch/calendar/"), ("Lois sur l'IA dans le monde", "/world/"), ("Cadres", "/frameworks/")]),
+             ("Secteurs", [("IA en santé", "/healthcare/"), ("Guides de gouvernance", "/guides/"), ("Glossaire", "/glossary/"), ("Fiches de risques", "/risks/"), ("Répertoire d'outils", "/tools/"), ("Nos sources", "/sources/")]),
+             ("Personnes", [("Chercheurs", "/researchers/"), ("Instituts", "/institutes/"), ("Vision du fondateur", "/outlook/"), ("Carrières", "/careers/")]),
+             ("Travailler avec nous", [("Services", "/services/"), ("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
+    "fine": f"L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier; vérifiez toujours auprès de la source officielle. Contenu révisé le {REVIEWED_FR}.",
+    "legal": "Avis et confidentialité", "sitemap": "Plan du site",
+    "company": "ALENZA CODES est un studio de 2846352 Ontario Inc., Toronto (Ontario), Canada. &copy; 2026",
+}
+
 ORDER = ["watch", "world", "frameworks", "healthcare", "researchers", "institutes",
          "guides", "glossary", "services", "method", "procurement", "work", "about-site"]
 
@@ -59,10 +88,29 @@ def load_sections():
 
 CSS = (SRC / "style.css").read_text()
 
-def head(title, desc, path, extra=""):
+FR_URLS = set()
+
+def lang_links(path, lang):
+    """hreflang alternates and the visible language switch for a page."""
+    en = path[3:] if lang == "fr" else path
+    has_fr = en in FR_URLS
+    alt = ""
+    if has_fr:
+        alt = (f'<link rel="alternate" hreflang="en-CA" href="{SITE}{en}">'
+               f'<link rel="alternate" hreflang="fr-CA" href="{SITE}/fr{en}">'
+               f'<link rel="alternate" hreflang="x-default" href="{SITE}{en}">')
+    if lang == "fr":
+        sw = f'<a class="lang" data-keep href="{en}" hreflang="en" lang="en">English</a>'
+    else:
+        sw = f'<a class="lang" data-keep href="/fr{en if has_fr else "/"}" hreflang="fr" lang="fr">Français</a>'
+    return alt, sw
+
+def head(title, desc, path, extra="", lang="en"):
     full = title if title.startswith("ALENZA") else f"{title} | ALENZA CODES"
+    alt, sw = lang_links(path, lang)
+    T = FR_UI if lang == "fr" else EN_UI
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{"fr-CA" if lang == "fr" else "en-CA"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -77,35 +125,33 @@ def head(title, desc, path, extra=""):
 <meta property="og:image" content="{SITE}/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
+{alt}
 {extra}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{T["skip"]}</a>
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
-  <nav class="primary" aria-label="Main">{''.join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{n}</a>' for n,u in NAV)}<a href="/search/" class="srch" aria-label="Search">Search</a></nav>
-  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/researchers/">Researchers</a><a href="/method/">Method</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+  <nav class="primary" aria-label="{T["main"]}">{''.join(f'<a href="{u}"{" aria-current=page" if path.removeprefix("/fr").startswith(u) else ""}>{T["nav"].get(n, n)}</a>' for n,u in NAV)}<a href="/search/" class="srch">{T["search"]}</a>{sw}</nav>
+  <details class="mnav"><summary>{T["menu"]}</summary><div>{''.join(f'<a href="{u}">{T["nav"].get(n, n)}</a>' for n,u in NAV)}{''.join(f'<a href="{u}">{n}</a>' for n,u in T["more"])}<a href="/search/">{T["search"]}</a>{sw}</div></details>
 </div></header>
 """
 
-def footer():
+def footer(lang="en"):
+    T = FR_UI if lang == "fr" else EN_UI
+    cols = "".join(f'<div><strong>{h}</strong>' + "".join(f'<a href="{u}">{n}</a>' for n, u in links) + '</div>' for h, links in T["foot"])
     return f"""
 <footer class="foot"><div class="wrap">
-  <div class="fcols">
-    <div><strong>Track</strong><a href="/blog/">Blog</a><a href="/interactive/">Interactive tools</a><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
-    <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
-    <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
-    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/contact/">Contact</a></div>
-  </div>
-  <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed {REVIEWED}. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
-  <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
+  <div class="fcols">{cols}</div>
+  <p class="fine">{T["fine"]} <a href="/legal/">{T["legal"]}</a> · <a href="/sitemap/">{T["sitemap"]}</a></p>
+  <p class="fine">{T["company"]}</p>
 </div></footer>
 </body>
 </html>
 """
 
-def crumbs(items):
-    parts = ['<a href="/">Home</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in items]
+def crumbs(items, lang="en"):
+    parts = [f'<a href="/">{"Accueil" if lang == "fr" else "Home"}</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in items]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">/</span> '.join(parts) + '</nav>'
 
 def words(text):
@@ -299,12 +345,16 @@ def main():
             p["section"] = key
             allpages[p["url"]] = p
     apply_images(sections)
+    fsecs, fpages = load_fr()
+    FR_URLS.update(fpages); FR_URLS.update(fsecs); FR_URLS.add("/")
     urls = []
     for key, sec in sections.items():
         if not sec.get("standalone"):
             write(sec["url"], render_section(sec)); urls.append(sec["url"])
         for p in sec["pages"]:
             write(p["url"], render_page(p, sec, allpages)); urls.append(p["url"])
+
+    build_fr(sections, allpages, urls)
 
     # home, search, sitemap, 404
     import home
@@ -323,6 +373,148 @@ def main():
     (ROOT / "assets" / "site.css").write_text(CSS)
     (ROOT / "assets" / "charts.js").write_text((SRC / "charts.js").read_text())
     print(f"Built {len(urls)} pages ({len(allpages)} articles in {len(sections)} sections).")
+
+
+# ---------- French edition ----------
+def load_fr():
+    import importlib.util
+    secs, pages = {}, {}
+    for f in sorted((SRC / "content_fr").glob("lot*.py")):
+        spec = importlib.util.spec_from_file_location(f.stem, f)
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        secs.update(getattr(m, "SECTIONS", {})); pages.update(m.PAGES)
+    return secs, pages
+
+HREF = re.compile(r'(<a\b[^>]*?)href="(/[^"#?]*)([^"]*)"')
+def localize(html):
+    """Point internal links at the French page when one exists; leave the rest in English."""
+    def sub(m):
+        pre, path, rest = m.groups()
+        if "data-keep" in pre or path.startswith(("/assets/", "/fr/")):
+            return m.group(0)
+        if path == "/" or path in FR_URLS:
+            return f'{pre}href="/fr{path}{rest}"'
+        return m.group(0)
+    html = HREF.sub(sub, html)
+    return html.replace(" data-keep", "")
+
+def en_marker(html):
+    """Mark links to pages that are only in English, for screen readers and sighted readers."""
+    def sub(m):
+        a = m.group(0)
+        path = re.search(r'href="(/[^"#?]*)', a)
+        if not path or path.group(1).startswith(("/fr/", "/assets/")) or "class=" in a:
+            return a
+        return a.replace("<a ", '<a hreflang="en" ', 1)
+    return re.sub(r'<a\b[^>]*>', sub, html)
+
+def fr_typo(t):
+    """French spacing: a non-breaking space before colons and inside guillemets."""
+    return t.replace(" : ", "\u00a0: ").replace(" :**", "\u00a0:**").replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+
+def render_page_fr(p, fp, sec, fsec):
+    fp = {k: fr_typo(v) if isinstance(v, str) else v for k, v in fp.items()}
+    body = md(fp["body"])
+    sources = p.get("sources") or []
+    src_html = ""
+    if sources:
+        src_html = '<section class="sources"><h2>Sources officielles et lectures complémentaires</h2><ul>' + "".join(
+            f'<li><a href="{esc(u)}" rel="noopener" hreflang="en">{esc(n)}</a></li>' for n, u in sources) + "</ul></section>"
+    sib = [q for q in sec["pages"] if q["url"] in FR_URLS]
+    side = ('<aside class="side"><strong><a href="' + sec["url"] + '">' + esc(fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"])) + '</a></strong><ul>' + "".join(
+        f'<li><a href="{q["url"]}"' + (' aria-current="page"' if q["url"] == p["url"] else "") + f'>{esc(FR_PAGES[q["url"]].get("short") or FR_PAGES[q["url"]]["title"])}</a></li>'
+        for q in sib) + "</ul></aside>")
+    rel = [q for q in sib if q["url"] != p["url"]][:3]
+    rel_html = ('<section class="related"><h2>À lire aussi</h2><div class="grid sm">' + "".join(
+        f'<a class="card" href="{q["url"]}"><span class="tag">{esc(fsec["title"] if fsec else "")}</span><h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
+        for q in rel) + "</div></section>") if rel else ""
+    mins = max(1, round(words(fp["body"]) / 200))
+    note = f'<p class="note">{esc(fp["disclaimer"])}</p>' if fp.get("disclaimer") else ""
+    hero = ""
+    if p.get("hero") and p.get("section") != "interactive":
+        hero = f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(fp.get("hero_alt") or p["hero"][1])}">'
+    kicker = fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"])
+    fr_url = "/fr" + p["url"]
+    out = head(fp["title"], fp["summary"], fr_url, lang="fr")
+    out += f"""<main id="main" class="wrap page">
+{crumbs([(fsec["title"] if fsec else FR_SECTION_NAMES.get(p["section"], sec["title"]), sec["url"]), (fp.get("short") or fp["title"], None)], "fr")}
+<div class="layout"><article class="prose">
+<p class="kicker">{esc(kicker)}</p>
+<h1>{esc(fp["title"])}</h1>
+<p class="deck">{esc(fp["summary"])}</p>
+<p class="meta">Révisé le {REVIEWED_FR} · {mins} min de lecture · <a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
+{hero}
+{note}
+{body}
+{src_html}
+<p class="trnote">Cette page est une traduction de la version anglaise. En cas d'écart, la version anglaise fait foi. Les liens marqués « en anglais » mènent à des pages qui ne sont pas encore traduites.</p>
+</article>{side}</div>
+{rel_html}
+</main>"""
+    out += footer("fr")
+    return en_marker(localize(out))
+
+def render_section_fr(sec, fsec):
+    cards = "".join(
+        f'<a class="card" href="{q["url"]}">' + (f'<img class="thumb" src="{q["hero"][0]}" alt="" loading="lazy">' if q.get("hero") else "") +
+        f'<span class="tag">{esc(fsec["title"])}</span><h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
+        for q in sec["pages"] if q["url"] in FR_URLS)
+    rest = [q for q in sec["pages"] if q["url"] not in FR_URLS]
+    more = ""
+    if rest:
+        more = '<h2 class="gh">En anglais pour le moment</h2><ul class="enlist">' + "".join(
+            f'<li><a href="{q["url"]}" lang="en">{esc(q["title"])}</a></li>' for q in rest) + "</ul>"
+    hero = f'<img class="sechero" src="{sec["hero"][0]}" alt="">' if sec.get("hero") else ""
+    out = head(fsec["title"], fsec["summary"], "/fr" + sec["url"], lang="fr")
+    out += f"""<main id="main" class="wrap page">
+{crumbs([(fsec["title"], None)], "fr")}
+<header class="sechead"><p class="kicker">Révisé le {REVIEWED_FR}</p><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
+{hero}<div class="prose wide">{md(fsec.get("intro", ""))}</div>
+<div class="grid">{cards}</div>
+{more}
+</main>"""
+    return en_marker(localize(out + footer("fr")))
+
+def render_home_fr(sections, allpages):
+    groups = {}
+    for u in FR_PAGES:
+        p = allpages[u]
+        groups.setdefault(p["section"], []).append(p)
+    blocks = ""
+    for key, ps in groups.items():
+        name = FR_SECTIONS.get(sections[key]["url"], {}).get("title") or FR_SECTION_NAMES.get(key, sections[key]["title"])
+        blocks += f'<h2 class="gh">{esc(name)}</h2><div class="grid">' + "".join(
+            f'<a class="card" href="{p["url"]}"><h3>{esc(FR_PAGES[p["url"]]["title"])}</h3><p>{esc(FR_PAGES[p["url"]]["summary"])}</p></a>' for p in ps) + "</div>"
+    out = head("ALENZA CODES : une IA responsable, à l'ère de l'information", "ALENZA CODES évalue et met à l'essai les systèmes d'IA, avec des preuves que chacun peut vérifier, et publie une veille ouverte sur la gouvernance de l'IA.", "/fr/", lang="fr")
+    out += f"""<main id="main" class="wrap page">
+<header class="sechead"><p class="kicker">Gouvernance de l'IA · Toronto, Canada</p>
+<h1>Une IA responsable, à l'ère de l'information.</h1>
+<p class="deck">ALENZA CODES évalue les systèmes d'IA avec des preuves que chacun peut vérifier, publie une méthode d'évaluation ouverte et suit la façon dont le monde encadre l'intelligence artificielle : lois, normes, conformité en santé et chercheurs du domaine.</p></header>
+<div class="prose wide">
+<p>Nous traduisons le site en français par étapes, en commençant par les pages les plus consultées. Les pages ci-dessous sont offertes en français; les autres sont pour le moment en anglais et sont signalées comme telles.</p>
+</div>
+{blocks}
+<div class="prose wide"><h2>Nous joindre</h2><p>Écrivez-nous à <a href="mailto:john@alenza.dev">john@alenza.dev</a>.</p></div>
+</main>"""
+    return en_marker(localize(out + footer("fr")))
+
+FR_SECTION_NAMES = {"healthcare": "Conformité de l'IA en santé", "studio": "Studio", "services": "Services"}
+FR_SECTIONS, FR_PAGES = {}, {}
+
+def build_fr(sections, allpages, urls):
+    FR_SECTIONS.update(load_fr()[0]); FR_PAGES.update(load_fr()[1])
+    missing = [u for u in FR_PAGES if u not in allpages]
+    if missing:
+        raise SystemExit(f"French pages with no English original: {missing}")
+    if (ROOT / "fr").exists():
+        shutil.rmtree(ROOT / "fr")
+    for u, fp in FR_PAGES.items():
+        p = allpages[u]; sec = sections[p["section"]]
+        write("/fr" + u, render_page_fr(p, fp, sec, FR_SECTIONS.get(sec["url"]))); urls.append("/fr" + u)
+    for su, fsec in FR_SECTIONS.items():
+        sec = next(s for s in sections.values() if s["url"] == su)
+        write("/fr" + su, render_section_fr(sec, fsec)); urls.append("/fr" + su)
+    write("/fr/", render_home_fr(sections, allpages)); urls.append("/fr/")
 
 if __name__ == "__main__":
     sys.path.insert(0, str(SRC))
