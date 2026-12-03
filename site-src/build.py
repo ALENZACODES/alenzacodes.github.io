@@ -32,6 +32,21 @@ def md(text):
 def esc(s):
     return html.escape(s, quote=True)
 
+SEC_IMG = {'watch': ('watch-hero.jpg', 'Illustration: a desk at dawn with a newspaper, a tablet showing line charts and a coffee cup'), 'world': ('world-hero.jpg', 'Illustration: a globe drawn in glowing lines with orange nodes across the continents'), 'frameworks': ('frameworks-hero.jpg', 'Illustration: interlocking navy and orange architectural blocks forming a stable structure'), 'researchers': ('researchers-hero.jpg', 'Illustration: a university library reading room with green lamps and stacked journals'), 'glossary': ('glossary-hero.jpg', 'Illustration: an open dictionary whose pages turn into glowing network diagrams'), 'risks': ('risks-hero.jpg', 'Illustration: a warning triangle cast as a shadow on a wall of circuit patterns'), 'tools': ('tools-hero.jpg', 'Illustration: a toolbox holding a magnifying glass, a gauge, a shield and a checklist'), 'sources': ('sources-hero.jpg', 'Illustration: documents, maps and photos spread around an open notebook'), 'procurement': ('procurement-hero.jpg', 'Illustration: a government building with document and handshake icons'), 'studio': ('studio-hero.jpg', 'Illustration: a studio desk with a laptop and notebooks, Toronto skyline at golden hour'), 'method': ('method-banner.jpg', 'Illustration: a winding mountain path with glowing waypoints at dawn')}
+PAGE_IMG = {'/healthcare/ai-scribes/': ('health-scribe.jpg', 'Illustration: a clinician and patient talking in an exam room, a tablet on the desk'), '/healthcare/health-canada-mlmd/': ('health-devices.jpg', 'Illustration: a medical device on a clean surface with a soft orange glow'), '/healthcare/fda-ai-enabled-devices/': ('health-devices.jpg', 'Illustration: a medical device on a clean surface with a soft orange glow'), '/healthcare/phipa-and-ai/': ('health-privacy.jpg', 'Illustration: a medical records folder secured with a glowing padlock'), '/healthcare/hipaa-and-ai/': ('health-privacy.jpg', 'Illustration: a medical records folder secured with a glowing padlock'), '/healthcare/clinical-validation/': ('health-validation.jpg', 'Illustration: a clinician reviewing performance charts on a screen in a hospital corridor'), '/healthcare/bias-and-health-equity/': ('health-equity.jpg', 'Illustration: hands of people of different ages and skin tones resting together on a table'), '/healthcare/mental-health-ai/': ('health-mental.jpg', 'Illustration: a calm room with plants and a phone showing a chat icon'), '/services/ai-exposure-review/': ('svc-exposure.jpg', 'Illustration: a magnifying glass over an office floor plan dotted with AI chip icons'), '/services/single-system-assessment/': ('svc-assessment.jpg', 'Illustration: a laptop showing a table of test results with green and orange rows'), '/services/ongoing-oversight/': ('svc-oversight.jpg', 'Illustration: a monitoring dashboard with a heartbeat-style line over time'), '/services/testing-specialties/': ('svc-testing.jpg', 'Illustration: a chess board whose pieces are chat bubbles, one tipped over'), '/services/how-to-buy/': ('svc-how-to-buy.jpg', 'Illustration: a handshake over a short document with a checklist'), '/services/why-alenza/': ('svc-why.jpg', 'Illustration: a glass box with visible gears inside, symbolising openness'), '/guides/ai-governance-in-90-days/': ('guide-90-days.jpg', 'Illustration: a three-month wall calendar with dates ticked off in orange'), '/guides/build-an-ai-inventory/': ('guide-inventory.jpg', 'Illustration: labelled boxes on shelves, each marked with a chip icon'), '/guides/risk-tiering/': ('guide-risk-tier.jpg', 'Illustration: three stacked tiers coloured green, amber and red for lower, medium and higher risk'), '/guides/ai-incident-response/': ('guide-incident.jpg', 'Illustration: a team responding calmly to an alert in a control room'), '/guides/board-oversight-questions/': ('guide-board.jpg', 'Illustration: a boardroom table with an agenda and a city view'), '/guides/ai-literacy-program/': ('guide-literacy.jpg', 'Illustration: an instructor presents an introduction to AI to a seated group'), '/careers/accessibility-research-lead/': ('careers-accessibility.jpg', 'Illustration: a person using a screen reader with headphones and a braille display'), '/careers/visiting-research-fellow/': ('careers-fellowship.jpg', 'Illustration: a speaker presenting to a small seminar group'), '/careers/research-co-op-students/': ('careers-mentoring.jpg', 'Illustration: a mentor and a student reviewing code together on a laptop'), '/careers/llm-red-team-specialist/': ('careers-redteam.jpg', 'Illustration: a focused person at two monitors of code in a dim room'), '/careers/ai-assurance-research-scientist/': ('careers-research.jpg', 'Illustration: a researcher writing charts on a whiteboard beside a world map')}
+REGION_IMG = {'North America': ('region-north-america.jpg', 'Illustration: a map of North America in points of light with Canada highlighted'), 'Europe': ('region-europe.jpg', 'Illustration: a map of Europe with glowing connecting lines'), 'Asia-Pacific': ('region-asia-pacific.jpg', 'Illustration: a map of the Asia-Pacific with glowing city nodes'), 'Latin America': ('region-latam.jpg', 'Illustration: a map of Latin America in navy with orange accents'), 'Middle East and Africa': ('region-africa-me.jpg', 'Illustration: a map of Africa and the Middle East beside people in conversation')}
+IMG = "/assets/img/"
+
+def apply_images(sections):
+    for k, s in sections.items():
+        if k in SEC_IMG:
+            s["hero"] = (IMG + SEC_IMG[k][0], SEC_IMG[k][1])
+        for p in s["pages"]:
+            if p["url"] in PAGE_IMG:
+                f, a = PAGE_IMG[p["url"]]; p["hero"] = (IMG + f, a)
+            elif k == "world" and p.get("group") in REGION_IMG:
+                f, a = REGION_IMG[p["group"]]; p["hero"] = (IMG + f, a); p["thumb"] = False
+
 def load_sections():
     sections = {}
     for f in sorted((SRC / "content").glob("*.py")):
@@ -70,7 +85,7 @@ def head(title, desc, path, extra=""):
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
   <nav class="primary" aria-label="Main">{''.join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{n}</a>' for n,u in NAV)}<a href="/search/" class="srch" aria-label="Search">Search</a></nav>
-  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/work/">Work</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
 </div></header>
 """
 
@@ -81,7 +96,7 @@ def footer():
     <div><strong>Track</strong><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
     <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
     <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
-    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/work/">Open tools</a><a href="/contact/">Contact</a></div>
+    <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/contact/">Contact</a></div>
   </div>
   <p class="fine">Information on this site is general and educational. It is not legal, medical, regulatory or financial advice; always confirm against the official source. Content reviewed {REVIEWED}. <a href="/legal/">Disclaimer &amp; privacy</a> · <a href="/sitemap/">Site map</a></p>
   <p class="fine">ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026</p>
@@ -97,9 +112,10 @@ def crumbs(items):
 def words(text):
     return len(re.findall(r"\w+", text))
 
-def card(p, sec):
+def card(p, sec, thumbs=False):
     tag = p.get("tag") or ""
-    return (f'<a class="card" href="{p["url"]}">' + (f'<span class="tag">{esc(tag)}</span>' if tag else "") +
+    th = f'<img class="thumb" src="{p["hero"][0]}" alt="" loading="lazy">' if thumbs and p.get("hero") else ""
+    return (f'<a class="card" href="{p["url"]}">' + th + (f'<span class="tag">{esc(tag)}</span>' if tag else "") +
             f'<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>')
 
 def render_page(p, sec, allpages):
@@ -157,9 +173,11 @@ def render_section(sec):
         for g in groups:
             ps = [p for p in sec["pages"] if p.get("group") == g]
             if ps:
-                blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec) for p in ps) + "</div>"
+                t = all(p.get("hero") and p.get("thumb", True) for p in ps)
+                blocks += f'<h2 class="gh">{esc(g)}</h2><div class="grid">' + "".join(card(p, sec, t) for p in ps) + "</div>"
     else:
-        blocks = '<div class="grid">' + "".join(card(p, sec) for p in sec["pages"]) + "</div>"
+        t = all(p.get("hero") and p.get("thumb", True) for p in sec["pages"])
+        blocks = '<div class="grid">' + "".join(card(p, sec, t) for p in sec["pages"]) + "</div>"
     hero = f'<img class="sechero{" whole" if "whiteboard" in sec["hero"][0] or sec["hero"][0].endswith(".png") else ""}" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
@@ -256,6 +274,7 @@ def main():
             p["url"] = p.get("url") or f'{sec["url"]}{p["slug"]}/'
             p["section"] = key
             allpages[p["url"]] = p
+    apply_images(sections)
     urls = []
     for key, sec in sections.items():
         if not sec.get("standalone"):

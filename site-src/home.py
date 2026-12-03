@@ -20,17 +20,19 @@ def render(sections, head, footer, md, esc, card, reviewed):
         ("Researchers", "/researchers/", f'{counts["researchers"]} profiles', "The people whose work shaped modern AI, and AI accountability."),
         ("Governance guides", "/guides/", f'{counts["guides"]} playbooks', "Practical steps: inventories, risk tiers, incident response, board questions."),
         ("Glossary", "/glossary/", f'{counts["glossary"]} terms', "Clear definitions of the words regulators and engineers use."),
+        ("AI risk briefs", "/risks/", f'{counts["risks"]} real incidents', "What went wrong in documented AI failures, and the controls that prevent them."),
+        ("Assurance tool directory", "/tools/", f'{counts["tools"]} open-source tools', "Tools for testing, evaluating and monitoring AI, with data-handling notes."),
     ]
     dates = "".join(f'<li><b>{esc(d)}</b><span>{esc(t)} <a href="{u}" style="color:#f3c3a8">Details</a></span></li>' for d, t, u in KEY_DATES)
-    org = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ALENZA CODES","legalName":"2846352 Ontario Inc.","url":"https://alenza.dev/","logo":"https://alenza.dev/assets/logo.png","email":"john@alenza.dev","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://github.com/ALENZACODES"]}</script>"""
-    out = head("ALENZA CODES — AI governance research, open methods and tools", "Independent Canadian research and open tools on AI governance: world AI law, standards, healthcare AI compliance, researchers and practical guides, kept current.", "/", org)
+    org = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ALENZA CODES","legalName":"2846352 Ontario Inc.","url":"https://alenza.dev/","logo":"https://alenza.dev/assets/logo.png","email":"john@alenza.dev","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"}}</script>"""
+    out = head("ALENZA CODES — Independent AI governance research and assessment", "Independent Canadian research and assessment on AI governance: world AI law, standards, healthcare AI compliance, researchers and practical guides, kept current.", "/", org)
     out += f"""<main id="main">
 <section class="hero" aria-label="Introduction">
   <div class="photo" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
   <div class="wrap copy">
     <p class="eyebrow">AI governance · Toronto, Canada</p>
     <h1>Keeping AI accountable in the information age.</h1>
-    <p>ALENZA CODES tracks how the world governs artificial intelligence, publishes an open method for assessing AI systems, and builds tools anyone can check. Laws, standards, healthcare compliance and the researchers behind the field, kept current and sourced.</p>
+    <p>ALENZA CODES tracks how the world governs artificial intelligence, publishes an open method for assessing AI systems, and tests AI systems with evidence anyone can check. Laws, standards, healthcare compliance and the researchers behind the field, kept current and sourced.</p>
     <a class="btn" href="/watch/">What changed this month</a><a class="btn ghost" href="/method/">See the open method</a>
   </div>
 </section>
@@ -40,7 +42,7 @@ def render(sections, head, footer, md, esc, card, reviewed):
     <div class="stat"><b>{total}</b><span>pages of sourced guidance</span></div>
     <div class="stat"><b>{counts["world"]}</b><span>jurisdictions tracked</span></div>
     <div class="stat"><b>{counts["healthcare"]}</b><span>healthcare compliance guides</span></div>
-    <div class="stat"><b>{counts["work"]}</b><span>open-source tools shipped</span></div>
+    <div class="stat"><b>{counts["careers"]}</b><span>open positions</span></div>
     <div class="stat"><b>0</b><span>trackers or ads on this site</span></div>
   </div>
 </div></section>
@@ -60,7 +62,7 @@ def render(sections, head, footer, md, esc, card, reviewed):
 <section class="band"><div class="wrap">
   <h2>Explore the library</h2>
   <p class="lede">Every page states when it was reviewed and links to the official source, so you can check us.</p>
-  <div class="grid">{"".join(f'<a class="card" href="{u}"><span class="tag">{esc(c)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></a>' for t,u,c,d in explore)}</div>
+  <div class="grid">{"".join(f'<a class="card" href="{u}"><img class="thumb" src="{sections[u.strip("/")]["hero"][0]}" alt=""><span class="tag">{esc(c)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></a>' for t,u,c,d in explore)}</div>
 </div></section>
 
 <section class="band alt"><div class="wrap two">
@@ -73,16 +75,16 @@ def render(sections, head, footer, md, esc, card, reviewed):
   <div>
     <p class="kicker">Work with us</p>
     <h3 style="font-size:24px;margin:0 0 8px">AI governance that you can verify</h3>
-    <p>Assessments, AI inventories, compliance mapping, accessibility review of AI systems, and open tooling. Every engagement uses our published method, so nothing about how we reach a finding is secret.</p>
+    <p>Assessments, AI inventories, compliance mapping, and accessibility review of AI systems. Every engagement uses our published method, so nothing about how we reach a finding is secret.</p>
     <a class="btn" href="/services/">Services</a><a class="btn line" href="/capability-statement/">Capability statement</a>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>Open tools, shipped</h2>
-  <p class="lede">Our track record is public: working software for accessibility, housing, transit and personal finance. Most tools run in your browser and send nothing anywhere.</p>
-  <div class="grid">{"".join(card(p, None) for p in sections["work"]["pages"][:6])}</div>
-  <a class="btn line" href="/work/">All projects</a>
+<section class="band"><div class="wrap two">
+  <div><img class="sechero" src="/assets/team-workshop.jpg" alt="Illustration: a diverse team, including a colleague who uses a wheelchair, working together in a Toronto studio"></div>
+  <div><p class="kicker">Careers</p><h2>We're hiring</h2>
+  <p class="lede">{counts["careers"]} open positions in AI research, assurance, accessibility, engineering and public-sector partnerships. Remote across Canada, Toronto-based. A person reads every application.</p>
+  <a class="btn" href="/careers/">See open positions</a></div>
 </div></section>
 </main>"""
     return out + footer()

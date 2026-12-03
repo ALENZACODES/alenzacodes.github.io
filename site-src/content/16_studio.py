@@ -21,7 +21,7 @@ The information age was built on a simple bargain. Information became abundant, 
 
 ## What that means in practice
 
-It is why this site publishes its sources and review dates on every page; why our [assessment method](/method/) is open; why our [findings come with reproducible evidence](/method/evidence-standard/); and why our own [tools](/work/) state their limits.
+It is why this site publishes its sources and review dates on every page; why our [assessment method](/method/) is open; why our [findings come with reproducible evidence](/method/evidence-standard/).
 
 We expect the next decade of AI to be decided less by what models can do than by whether people can trust what they do. We intend to help make that trust earned.
 """, sources=[]),
@@ -30,8 +30,6 @@ dict(url="/contact/", slug="contact", hero=("/assets/toronto-skyline.jpg", "Illu
 summary="Talk to ALENZA CODES about an assessment, a partnership, a correction or a question.",
 body="""
 **Email:** [john@alenza.dev](mailto:john@alenza.dev)
-
-**GitHub:** [github.com/ALENZACODES](https://github.com/ALENZACODES)
 
 **Based in:** Toronto, Ontario, Canada
 
@@ -45,7 +43,7 @@ We do not use contact forms or tracking on this site; email is the simplest and 
 """, sources=[]),
 
 dict(url="/capability-statement/", slug="capability-statement", hero=("/assets/toronto-skyline.jpg", "Illustration: the Toronto skyline and CN Tower at dawn across Lake Ontario"), title="Capability statement", tag="Capability statement",
-summary="ALENZA CODES at a glance for procurement and partners: core capabilities, differentiators, track record and company details.",
+summary="ALENZA CODES at a glance for procurement and partners: core capabilities, differentiators and company details.",
 body="""
 | | |
 |---|---|
@@ -63,7 +61,6 @@ body="""
 - **Accessibility assurance for AI** systems and interfaces.
 - **Healthcare AI compliance mapping:** Health Canada MLMD and PCCP, PHIPA, FDA, EU AI Act and MDR.
 - **AI governance research and public intelligence:** this site's library, [AI Watch](/watch/) and [Tender Watch](/procurement/tender-watch/).
-- **Open-source software development** in data, finance, accessibility and civic technology.
 
 ## Differentiators
 
@@ -73,9 +70,9 @@ body="""
 4. Vendor-independent: no governance platform to sell.
 5. Founder-led delivery with full hand-over of test sets and scripts.
 
-## Track record
+## See our work
 
-Nine public, open-source tools, verifiable on GitHub: see [open tools](/work/). A public [sample assessment report](/services/sample-report/).
+A public [sample assessment report](/services/sample-report/), our open [assessment method](/method/), and this site's library of sourced guidance.
 
 ## Company documents
 
