@@ -26,7 +26,7 @@ It is why this site publishes its sources and review dates on every page; why ou
 We expect the next decade of AI to be decided less by what models can do than by whether people can trust what they do. We intend to help make that trust earned.
 """, sources=[]),
 
-dict(url="/contact/", slug="contact", title="Contact", tag="Contact",
+dict(url="/contact/", slug="contact", hero=("/assets/toronto-skyline.jpg", "Illustration: the Toronto skyline and CN Tower at dawn across Lake Ontario"), title="Contact", tag="Contact",
 summary="Talk to ALENZA CODES about an assessment, a partnership, a correction or a question.",
 body="""
 **Email:** [john@alenza.dev](mailto:john@alenza.dev)
@@ -44,7 +44,7 @@ body="""
 We do not use contact forms or tracking on this site; email is the simplest and most private route.
 """, sources=[]),
 
-dict(url="/capability-statement/", slug="capability-statement", title="Capability statement", tag="Capability statement",
+dict(url="/capability-statement/", slug="capability-statement", hero=("/assets/toronto-skyline.jpg", "Illustration: the Toronto skyline and CN Tower at dawn across Lake Ontario"), title="Capability statement", tag="Capability statement",
 summary="ALENZA CODES at a glance for procurement and partners: core capabilities, differentiators, track record and company details.",
 body="""
 | | |
