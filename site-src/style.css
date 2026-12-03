@@ -135,3 +135,12 @@ h1{font-size:clamp(32px,4.2vw,48px);margin:0 0 14px;letter-spacing:-.01em}
 .chart-src .tbl{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent-d);text-decoration:underline;cursor:pointer;padding:0}
 .chart-table{max-height:340px;overflow:auto;margin-top:8px}
 .chart-table table{font-size:13px}
+
+/* French edition */
+.primary .lang{margin-left:6px;padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:.88rem}
+.primary .lang:hover{border-color:#fff}
+.mnav .lang{font-weight:600}
+.trnote{margin-top:2rem;padding-top:1rem;border-top:1px solid #e3e7ec;font-size:.88rem;color:#5b6876}
+.enlist{columns:2;column-gap:2rem;padding-left:1.1rem}
+.enlist li{margin:.3rem 0}
+@media (max-width:700px){.enlist{columns:1}}

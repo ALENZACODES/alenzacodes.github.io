@@ -33,6 +33,8 @@ body="""
 
 **Based in:** Toronto, Ontario, Canada
 
+We reply in English or French.
+
 ## What to include
 
 - **For an assessment:** the AI system, what it is used for, the decision or deadline driving the work, and your timeline. We will reply to arrange a free scoping call. See [how to buy](/services/how-to-buy/).

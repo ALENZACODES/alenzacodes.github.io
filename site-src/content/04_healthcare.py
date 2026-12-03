@@ -1,7 +1,7 @@
 SECTION = {
     "key": "healthcare", "hero": ('/assets/healthcare-hero.jpg', 'Illustration: a stethoscope whose tube becomes circuit lines'), "title": "Healthcare AI compliance",
     "summary": "What applies when AI touches patients, clinicians and health data: device rules, privacy law, and practical checklists for Canada, the US and Europe.",
-    "groups": ["Canada", "United States", "Europe and international", "Practice guides"],
+    "groups": ["Accessibility", "Canada", "United States", "Europe and international", "Practice guides"],
     "disclaimer": "General information only, not legal, regulatory or medical advice. Medical device and health privacy obligations depend on specific facts; consult the regulator's current guidance and qualified advisers.",
     "intro": """
 Healthcare is where AI governance is most mature and the stakes are highest. Three questions decide what applies:
@@ -350,31 +350,31 @@ Use this checklist whether or not the tool is a regulated device.
 
 ## Intended use
 
-- [ ] Is the intended use written down precisely: population, setting, user, decision supported?
-- [ ] Is it clear what the tool must **not** be used for?
+- Is the intended use written down precisely: population, setting, user, decision supported?
+- Is it clear what the tool must **not** be used for?
 
 ## Data
 
-- [ ] Do training and test data represent **your** patients (age, sex, gender, ethnicity, language, comorbidities, devices and sites)?
-- [ ] Is the test set independent of training data, ideally from different sites and time periods?
-- [ ] How were labels created, by whom, and how reliable are they?
+- Do training and test data represent **your** patients (age, sex, gender, ethnicity, language, comorbidities, devices and sites)?
+- Is the test set independent of training data, ideally from different sites and time periods?
+- How were labels created, by whom, and how reliable are they?
 
 ## Performance
 
-- [ ] Are metrics clinically meaningful (sensitivity, specificity, positive predictive value at your prevalence, calibration), not just AUC?
-- [ ] Is performance reported **by sub-group**, with confidence intervals?
-- [ ] Has it been validated **externally**, on data the developer did not touch?
-- [ ] Has the **human-AI team** been tested, including automation bias and alert fatigue?
+- Are metrics clinically meaningful (sensitivity, specificity, positive predictive value at your prevalence, calibration), not just AUC?
+- Is performance reported **by sub-group**, with confidence intervals?
+- Has it been validated **externally**, on data the developer did not touch?
+- Has the **human-AI team** been tested, including automation bias and alert fatigue?
 
 ## Workflow and safety
 
-- [ ] Has a **silent pilot** (running in the background without affecting care) compared predictions with outcomes locally?
-- [ ] Who acts on the output, how fast, and what happens when the tool is unavailable?
-- [ ] Is there a clear route to report problems?
+- Has a **silent pilot** (running in the background without affecting care) compared predictions with outcomes locally?
+- Who acts on the output, how fast, and what happens when the tool is unavailable?
+- Is there a clear route to report problems?
 
 ## After go-live
 
-- [ ] Is there a [monitoring plan](/healthcare/post-market-monitoring/) with thresholds that trigger review?
+- Is there a [monitoring plan](/healthcare/post-market-monitoring/) with thresholds that trigger review?
 
 The [Epic sepsis model](/risks/epic-sepsis-model/) case shows what goes wrong when local validation is skipped.
 """, [("Health Canada: GMLP guiding principles","https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/good-machine-learning-practice-medical-device-development.html")], keywords=["clinical validation","checklist","external validation","silent pilot"]),
@@ -535,4 +535,123 @@ H("generative-ai-in-clinics", "Generative AI in clinics: a practical policy", "P
 
 Adapt our general [generative AI acceptable use policy](/guides/genai-acceptable-use-policy/) for your setting.
 """, [("Canadian Medical Protective Association: AI","https://www.cmpa-acpm.ca/en/")], keywords=["generative AI","clinic policy","acceptable use"]),
+H("accessibility-ai-software-and-hardware", "Accessibility AI in healthcare: software and hardware", "Accessibility",
+"AI is now inside hearing aids, screen readers, exoskeletons and brain implants. What each kind of tool does, which rules apply in Canada, the US and the EU, the dates to watch, and a checklist for building or buying it.",
+"""
+AI touches accessibility in health care in two ways, and both need governing:
+
+1. **AI as assistive technology.** Software and devices that help a person see, hear, speak, move or manage information: an app that describes a room, earbuds that work as a hearing aid, an exoskeleton that helps someone stand, an implant that turns intent into a cursor.
+2. **AI inside health services that must be accessible.** Patient portals, booking chatbots, AI scribes, symptom checkers and kiosks. If a blind patient cannot use the chatbot that now books every appointment, the AI has created a barrier.
+
+Disabled people are the first users of the first kind and often the first excluded by the second. This page covers both.
+
+## Part 1: what assistive AI does today
+
+### Software
+
+| Need | What AI does | Examples in use | Usually a medical device? |
+|---|---|---|---|
+| **Vision** | Describes scenes, reads printed text and labels, identifies objects and colours | Microsoft Seeing AI (free); Be My AI inside the Be My Eyes app, built on a GPT-4 vision model | No, when it is general assistance. Yes, if it claims to diagnose or treat. |
+| **Hearing** | Live captions, speech-to-text, sound amplification tuned to a hearing test | Live captioning in phones and meeting tools; Apple's Hearing Aid Feature for compatible AirPods Pro | Captions: no. Hearing aid software: **yes** (FDA authorised it as an OTC hearing aid in September 2024). |
+| **Speech and communication** | Recognises atypical speech, predicts words, generates a personal synthetic voice for people losing speech | AAC apps with word prediction, voice banking | Often no; some AAC devices are funded as communication aids. |
+| **Cognition and memory** | Reminders, plain-language rewriting, step-by-step prompts, medication schedules | Plain-language tools, prompting apps | Usually no, unless it manages a condition or doses. |
+| **Mobility control** | Eye-gaze and head-tracking control, voice control of devices and environments | Eye trackers, switch and voice control | Depends on intended use and claims. |
+
+**The test that decides the rules is the claim, not the technology.** The same image-description model is a consumer app when it reads a menu and a medical device when it claims to detect diabetic retinopathy. See [is my software a device?](/healthcare/health-canada-mlmd/) and the FDA's [clinical decision support](/healthcare/fda-cds-software/) page.
+
+### Hardware
+
+| Device | Where AI sits | Regulatory status (as of 3 December 2026) |
+|---|---|---|
+| **Hearing aids and hearing-capable earbuds** | Noise reduction, speech enhancement, fitting from an in-app hearing test | US: the FDA authorised the first over-the-counter hearing aid **software** in September 2024 through the De Novo pathway, after a study of 118 adults with mild to moderate hearing loss. Canada: see the Ontario section below. |
+| **Powered exoskeletons** | Sensors and controllers that time joint movement to the user's posture and intent | US: a powered lower-extremity exoskeleton is a **Class II prescription device** (21 CFR 890.3480). Special controls require software verification and hazard analysis, clinical testing, and a **training program** for clinician, user and companion. |
+| **Powered and "smart" wheelchairs** | Obstacle detection, assisted navigation, alternative controls | US: powered wheelchairs are regulated under 21 CFR 890.3860. Added autonomy or navigation features may change the evidence a regulator expects. |
+| **Brain-computer interfaces (BCIs)** | Decoders that translate neural signals into cursor, text or device commands | **Still investigational.** In November 2026 Neuralink said the FDA approved its LINK pivotal study for people with ALS. Approval to run a trial is not approval to sell. Synchron's endovascular Stentrode has FDA breakthrough-device designation (2020) and is in clinical trials. |
+| **Prosthetics and orthotics** | Pattern recognition of muscle signals to choose grips or gait modes | Regulated as devices; check the specific classification. |
+
+## Part 2: the rules that apply
+
+### Canada
+
+- **Medical devices.** If assistive software or hardware is a medical device, Health Canada's licensing rules and its [machine-learning guidance](/healthcare/health-canada-mlmd/) apply, including [predetermined change control plans](/healthcare/health-canada-pccp/) for model updates.
+- **CAN-ASC-6.2:2025, *Accessible and Equitable Artificial Intelligence Systems*.** Accessibility Standards Canada published it in December 2025 as a National Standard of Canada and described it as the world's first standard on accessible AI. It was written by a committee made up mostly of people with disabilities. It covers:
+  - accessible AI tools and outputs, with reference to the CAN-ASC-EN 301 549:2024 accessibility standard;
+  - disabled people's participation across the AI lifecycle;
+  - notice that AI is being used, with accessible ways to respond;
+  - checking data for bias and misrepresentation;
+  - buying and customising AI systems.
+- **Is CAN-ASC-6.2 mandatory?** It is voluntary unless a regulation adopts it. It is written for federally regulated organisations, and it is the clearest Canadian benchmark for anyone buying or building health AI.
+- **Accessible Canada Act** for federally regulated organisations, and provincial laws such as Ontario's **AODA** for customer service, information and communications.
+- **Ontario: over-the-counter hearing aids.** Ontario requires a prescription from a regulated health professional for every hearing aid, so earbuds with built-in hearing-aid functions cannot switch those features on in the province. After a consultation that opened on 28 April 2026, Ontario said on 20 October 2026 that it will make legislative and regulatory changes to allow Health Canada-approved over-the-counter hearing aids. As of 3 December 2026 no start date has been set. British Columbia already lets adults with mild to moderate hearing loss buy them without a prescription.
+- **Ontario Assistive Devices Program (ADP).** Helps Ontario residents with long-term physical disabilities pay for devices bought from registered vendors. For prescribed hearing aids it covers up to 75% of the cost, to a maximum of $500 per aid. Over-the-counter aids are not covered.
+
+### United States
+
+- **FDA device rules.** These apply to assistive devices that make medical claims. See [AI-enabled devices](/healthcare/fda-ai-enabled-devices/) and [PCCPs](/healthcare/fda-pccp/). The FDA's own [list](/blog/fda-ai-medical-devices/) shows how few authorised AI devices are assistive rather than diagnostic.
+- **Section 504 of the Rehabilitation Act (HHS rule, 2024).** Health providers, plans and other recipients of HHS funding must make websites, mobile apps and kiosks meet **WCAG 2.1 Level AA**. An interim final rule in May 2026 moved the date for recipients with 15 or more employees from 11 May 2026 to **11 May 2027**. Smaller recipients have a later date. The underlying duty not to discriminate did not move.
+- **ADA Title II.** Public hospitals and state and local health departments must also meet WCAG 2.1 AA. In April 2026 the Department of Justice moved the deadline to **26 April 2027** for entities serving 50,000 people or more, and to **26 April 2028** for smaller ones.
+- **What this means for AI.** A chatbot, an AI-driven booking flow or a portal summary counts as web or app content like any other. If it is not accessible, the provider is exposed.
+
+### European Union
+
+- **European Accessibility Act.** It has applied since **28 June 2025** to listed consumer products and services, such as computers, smartphones, e-readers, self-service terminals, e-commerce and consumer banking. Check whether your product or service is on the list. A health app sold through an online shop can bring the shop into scope even when the app itself is not a listed product.
+- **Medical Device Regulation plus the AI Act.** AI that is a safety component of a regulated medical device becomes **high-risk** under the AI Act. The obligations for such systems apply from **2 August 2028**, as amended by the 2026 AI Omnibus. See the [EU AI Act and MDR](/healthcare/eu-ai-act-and-mdr/) and our [deadline explorer](/interactive/eu-ai-act-deadline-explorer/).
+
+## Key dates
+
+| Date | What happens |
+|---|---|
+| 28 June 2025 | European Accessibility Act applies |
+| December 2025 | CAN-ASC-6.2 published in Canada |
+| 26 April 2027 | ADA Title II web and app deadline (US entities serving 50,000 or more) |
+| 11 May 2027 | Section 504 web and app deadline (HHS recipients with 15 or more employees) |
+| 2 August 2028 | EU AI Act high-risk obligations for AI in regulated products, including many medical devices |
+| Not yet set | Ontario start date for over-the-counter hearing aids |
+
+## Checklist: building or buying assistive or patient-facing AI
+
+**Design and evidence**
+
+- Involve disabled people from the start, and pay them. CAN-ASC-6.2 expects participation, not only consultation.
+- Write down the intended use and claims. Then confirm whether the product is a medical device in each market.
+- Check the training and test data. Disabled people, atypical speech, assistive-device users and older adults are often under-represented. Report performance for those groups separately. See [bias and health equity](/healthcare/bias-and-health-equity/).
+- Measure what matters to users, such as task completion and independence, not only model accuracy. Test the human and the device together.
+
+**Accessibility of the AI itself**
+
+- Meet **WCAG 2.2 AA**, which goes beyond the WCAG 2.1 AA legal floor. Test with screen readers, voice control, switch access, magnification and captions.
+- Make AI outputs accessible: summaries in plain language, alternatives to images and charts, and no timeouts that trap people.
+- Always offer a **human alternative** that is just as good, such as phone, in-person or text support.
+- Make it easy and accessible to tell people AI is in use and to report a problem.
+
+**Hardware safety**
+
+- Define failure modes and safe states. What happens when the battery, sensor, connection or model fails mid-task?
+- Provide a manual override and test it. Provide training for users, clinicians and companions.
+- Plan updates. A model change in a device that moves a body needs change control, not a silent push.
+
+**Privacy and contracts**
+
+- Treat disability, health, voice, video and neural data as sensitive. Collect as little as possible and keep it in a known place. See [PHIPA](/healthcare/phipa-and-ai/) and [HIPAA](/healthcare/hipaa-and-ai/).
+- Put accessibility in the contract: the standard to meet, test evidence, fixes on a deadline, and the right to audit. Use our [procurement checklist](/healthcare/procurement-checklist/).
+
+## How we can help
+
+We test patient-facing AI and assistive software against WCAG, EN 301 549 and CAN-ASC-6.2, with assistive-technology users. See [accessibility assurance](/services/accessibility-assurance/).
+""", [
+("Accessibility Standards Canada: CAN-ASC-6.2:2025 Accessible and Equitable AI Systems","https://accessible.canada.ca/creating-accessibility-standards/asc-62-accessible-equitable-artificial-intelligence-systems"),
+("Accessibility Standards Canada: news release, 3 December 2025","https://www.canada.ca/en/accessibility-standards-canada/news/2025/12/canada-releases-worlds-first-standard-on-accessible-and-equitable-ai.html"),
+("Federal Register: HHS Section 504 web and app compliance date extension, 11 May 2026","https://www.federalregister.gov/documents/2026/05/11/2026-09266/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web"),
+("ADA.gov: Title II web and mobile app rule, with the April 2026 extension","https://www.ada.gov/title-ii-web-rule/"),
+("FDA: first over-the-counter hearing aid software authorised","https://www.fda.gov/news-events/press-announcements/fda-authorizes-first-over-counter-hearing-aid-software"),
+("eCFR / Cornell LII: 21 CFR 890.3480 powered lower extremity exoskeleton","https://www.law.cornell.edu/cfr/text/21/890.3480"),
+("Council of the EU: European Accessibility Act","https://www.consilium.europa.eu/en/policies/accessibility-goods-services/"),
+("Ontario: Assistive Devices Program","https://www.ontario.ca/page/assistive-devices-program"),
+("Ontario Ministry of Health: enabling access to over-the-counter hearing aids, 20 October 2026 (via thehealthline.ca)","https://torontocentralhealthline.ca/displayArticle.aspx?id=40228"),
+("BC Government: over-the-counter hearing aids","https://news.gov.bc.ca/releases/2026HLTH0059-000716"),
+("MobiHealthNews: Neuralink receives FDA approval for pivotal BCI trial","https://www.mobihealthnews.com/news/neuralink-receives-fda-approval-launch-pivotal-brain-implant-trial-als"),
+("Microsoft: Seeing AI","https://www.microsoft.com/garage/wall-of-fame/seeing-ai"),
+("Be My Eyes: Be My AI","https://www.bemyeyes.com/blog/introducing-microsofts-ai-powered-disability-answer-desk-on-be-my-eyes"),
+], hero=('/assets/accessibility-demo.jpg','Illustration: a person using assistive technology at a laptop'),
+keywords=["accessibility","assistive technology","hearing aids","exoskeleton","brain-computer interface","CAN-ASC-6.2","WCAG","Section 504","AODA","disability"]),
 ]
