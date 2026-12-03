@@ -54,6 +54,19 @@ def render(sections, head, footer, md, esc, card, reviewed):
   <a class="btn line" href="/watch/">All briefings</a>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <h2>From the blog</h2>
+  <p class="lede">Data-driven writing on AI governance, built on open data you can download. Every chart is interactive.</p>
+  <div class="grid">{"".join(card(p, None, True) for p in sections["blog"]["pages"][:4])}</div>
+  <a class="btn line" href="/blog/">All 25 posts</a>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Interactive tools</h2>
+  <p class="lede">Free tools that run in your browser. Nothing you enter leaves the page.</p>
+  <div class="grid">{"".join(card(p, None, True) for p in sections["interactive"]["pages"])}</div>
+</div></section>
+
 <section class="band dark"><div class="wrap two">
   <div><h2>Key dates ahead</h2><p class="lede">The compliance clock does not stop. These dates are fixed in law today.</p><a class="btn" href="/watch/calendar/">Full calendar</a></div>
   <ul class="dates">{dates}</ul>

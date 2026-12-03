@@ -19,9 +19,8 @@ REVIEWED_ISO = "2026-12-03"
 ORDER = ["watch", "world", "frameworks", "healthcare", "researchers", "institutes",
          "guides", "glossary", "services", "method", "procurement", "work", "about-site"]
 
-NAV = [("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
-       ("Healthcare", "/healthcare/"), ("Researchers", "/researchers/"),
-       ("Guides", "/guides/"), ("Services", "/services/"), ("Method", "/method/"), ("Careers", "/careers/")]
+NAV = [("Blog", "/blog/"), ("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
+       ("Healthcare", "/healthcare/"), ("Tools", "/interactive/"), ("Guides", "/guides/"), ("Services", "/services/"), ("Careers", "/careers/")]
 
 MD = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list"])
 
@@ -85,7 +84,7 @@ def head(title, desc, path, extra=""):
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="53" height="18">ALENZA CODES</a>
   <nav class="primary" aria-label="Main">{''.join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{n}</a>' for n,u in NAV)}<a href="/search/" class="srch" aria-label="Search">Search</a></nav>
-  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
+  <details class="mnav"><summary aria-label="Menu">Menu</summary><div>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}<a href="/researchers/">Researchers</a><a href="/method/">Method</a><a href="/glossary/">Glossary</a><a href="/institutes/">Institutes</a><a href="/procurement/">Procurement</a><a href="/risks/">Risk briefs</a><a href="/search/">Search</a></div></details>
 </div></header>
 """
 
@@ -93,7 +92,7 @@ def footer():
     return f"""
 <footer class="foot"><div class="wrap">
   <div class="fcols">
-    <div><strong>Track</strong><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
+    <div><strong>Track</strong><a href="/blog/">Blog</a><a href="/interactive/">Interactive tools</a><a href="/watch/">AI Watch</a><a href="/watch/calendar/">Key dates</a><a href="/world/">World AI law</a><a href="/frameworks/">Frameworks</a></div>
     <div><strong>Sectors</strong><a href="/healthcare/">Healthcare AI</a><a href="/guides/">Governance guides</a><a href="/glossary/">Glossary</a><a href="/risks/">Risk briefs</a><a href="/tools/">Tool directory</a><a href="/sources/">Sources we follow</a></div>
     <div><strong>People</strong><a href="/researchers/">Researchers</a><a href="/institutes/">Institutes</a><a href="/outlook/">Founder's outlook</a><a href="/careers/">Careers</a></div>
     <div><strong>Work with us</strong><a href="/services/">Services</a><a href="/method/">Open method</a><a href="/capability-statement/">Capability statement</a><a href="/procurement/">Procurement</a><a href="/contact/">Contact</a></div>
@@ -118,8 +117,28 @@ def card(p, sec, thumbs=False):
     return (f'<a class="card" href="{p["url"]}">' + th + (f'<span class="tag">{esc(tag)}</span>' if tag else "") +
             f'<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></a>')
 
+CHARTS = {}
+def chart_html(cid):
+    c = CHARTS.get(cid)
+    if not c:
+        raise SystemExit(f"missing chart {cid}")
+    note = f'<p class="chart-note">{esc(c["note"])}</p>' if c.get("note") else ""
+    dl = f' · <a href="{c["csv"]}" download>Download data (CSV)</a>' if c.get("csv") else ""
+    data = json.dumps({k: c[k] for k in ("type", "title", "x", "series")}, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<figure class="chart"><figcaption><strong>{esc(c["title"])}</strong></figcaption>'
+            f'<div class="chart-legend"></div><div class="chart-canvas"></div><div class="chart-tip" role="status"></div>'
+            f'<script type="application/json" class="chart-data">{data}</script>{note}'
+            f'<p class="chart-src">Source: {esc(c["source"])}{dl} · <button type="button" class="tbl">Show data table</button></p>'
+            f'<div class="chart-table" hidden></div></figure>')
+
 def render_page(p, sec, allpages):
     body = md(p["body"])
+    body = re.sub(r"<p>\[\[chart:([\w-]+)\]\]</p>", lambda m: chart_html(m.group(1)), body)
+    if p.get("html"):
+        body += p["html"]
+    has_chart = "class=\"chart\"" in body
+    if p.get("covers"):
+        p.setdefault("_meta_extra", f'Covers {p["covers"]} · ')
     sources = p.get("sources") or []
     src_html = ""
     if sources:
@@ -154,14 +173,16 @@ def render_page(p, sec, allpages):
 <p class="kicker">{esc(p.get("tag") or sec["title"])}</p>
 <h1>{esc(p["title"])}</h1>
 <p class="deck">{esc(p["summary"])}</p>
-<p class="meta">Reviewed {REVIEWED} · {mins} min read</p>
-{f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") else ""}
+<p class="meta">{p.get("_meta_extra","")}{"Published" if p.get("covers") else "Reviewed"} {REVIEWED} · {mins} min read</p>
+{f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") and p.get("section") != "interactive" else ""}
 {note}
 {body}
 {src_html}
 </article>{side}</div>
 {rel_html}
 </main>"""
+    if has_chart:
+        out += '<script src="/assets/charts.js" defer></script>'
     out += footer()
     return out
 
@@ -258,6 +279,9 @@ We scan every open tender notice published on CanadaBuys each week and list the 
 """))
 
 def main():
+    cf = SRC / "blogdata" / "charts.json"
+    if cf.exists():
+        CHARTS.update(json.loads(cf.read_text()))
     sections = load_sections()
     add_generated(sections)
     for key, sec in sections.items():
@@ -297,6 +321,7 @@ def main():
     (ROOT / "sitemap.xml").write_text(sm)
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (ROOT / "assets" / "site.css").write_text(CSS)
+    (ROOT / "assets" / "charts.js").write_text((SRC / "charts.js").read_text())
     print(f"Built {len(urls)} pages ({len(allpages)} articles in {len(sections)} sections).")
 
 if __name__ == "__main__":
