@@ -535,7 +535,7 @@ H("generative-ai-in-clinics", "Generative AI in clinics: a practical policy", "P
 
 Adapt our general [generative AI acceptable use policy](/guides/genai-acceptable-use-policy/) for your setting.
 """, [("Canadian Medical Protective Association: AI","https://www.cmpa-acpm.ca/en/")], keywords=["generative AI","clinic policy","acceptable use"]),
-H("accessibility-ai-software-and-hardware", "Accessibility AI in healthcare: software and hardware", "Accessibility",
+H("accessibility-ai-software-and-hardware", "Assistive AI in health care: software and hardware", "Accessibility",
 "AI is now inside hearing aids, screen readers, exoskeletons and brain implants. What each kind of tool does, which rules apply in Canada, the US and the EU, the dates to watch, and a checklist for building or buying it.",
 """
 AI touches accessibility in health care in two ways, and both need governing:

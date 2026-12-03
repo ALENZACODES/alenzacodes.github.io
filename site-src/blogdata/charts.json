@@ -1,1 +1,1940 @@
-{"fr_monthly": {"type": "bar", "title": "US Federal Register documents mentioning \"artificial intelligence\", by month", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "series": [{"name": "2025", "values": [32, 6, 5, 13, 13, 19, 16, 7, 18, 13, 13, 19]}, {"name": "2026 (Dec to date)", "values": [19, 18, 14, 38, 38, 19, 39, 33, 29, 31, 22, 1]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_monthly.csv"}, "fr_agency": {"type": "hbar", "title": "Which US agencies published most about AI in 2026", "x": ["Health and Human Services Department", "Securities and Exchange Commission", "Commerce Department", "Centers for Medicare & Medicaid Services", "Education Department", "Energy Department", "National Science Foundation", "Executive Office of the President", "Treasury Department", "Office of the Secretary", "Transportation Department", "Labor Department"], "series": [{"name": "Documents", "values": [46, 35, 26, 18, 18, 17, 13, 12, 12, 11, 11, 10]}], "y": "Documents (2026 to date)", "source": "Federal Register API, retrieved 3 Dec 2026; a document can list more than one agency", "csv": "/assets/blog/data/fr_agency.csv"}, "fr_type": {"type": "hbar", "title": "2026 AI documents by type", "x": ["Notice", "Proposed Rule", "Rule", "Presidential Document"], "series": [{"name": "Documents", "values": [184, 56, 49, 12]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_type.csv"}, "fr_m1": {"type": "hbar", "title": "January 2026: agencies publishing on AI", "x": ["Environmental Protection Agency", "Commerce Department", "Health and Human Services Department", "Executive Office of the President", "Defense Department", "Engineers Corps"], "series": [{"name": "Documents", "values": [3, 3, 3, 2, 1, 1]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m1.csv"}, "fr_m2": {"type": "hbar", "title": "February 2026: agencies publishing on AI", "x": ["Health and Human Services Department", "Transportation Department", "Centers for Medicare & Medicaid Services", "Office of the Secretary", "Defense Department", "Food and Drug Administration"], "series": [{"name": "Documents", "values": [4, 2, 2, 2, 2, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m2.csv"}, "fr_m3": {"type": "hbar", "title": "March 2026: agencies publishing on AI", "x": ["Health and Human Services Department", "Energy Department", "Federal Energy Regulatory Commission", "Executive Office of the President", "General Services Administration", "Energy Information Administration"], "series": [{"name": "Documents", "values": [4, 3, 2, 2, 1, 1]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m3.csv"}, "fr_m4": {"type": "hbar", "title": "April 2026: agencies publishing on AI", "x": ["Securities and Exchange Commission", "Treasury Department", "Health and Human Services Department", "Financial Crimes Enforcement Network", "Education Department", "Transportation Department"], "series": [{"name": "Documents", "values": [9, 5, 5, 3, 3, 3]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m4.csv"}, "fr_m5": {"type": "hbar", "title": "May 2026: agencies publishing on AI", "x": ["National Science Foundation", "Education Department", "Health and Human Services Department", "Defense Department", "Office of the Secretary", "Commerce Department"], "series": [{"name": "Documents", "values": [12, 6, 5, 4, 3, 3]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m5.csv"}, "fr_m6": {"type": "hbar", "title": "June 2026: agencies publishing on AI", "x": ["Transportation Department", "Commerce Department", "Education Department", "Securities and Exchange Commission", "Health and Human Services Department", "Transportation Statistics Bureau"], "series": [{"name": "Documents", "values": [2, 2, 2, 2, 2, 1]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m6.csv"}, "fr_m7": {"type": "hbar", "title": "July 2026: agencies publishing on AI", "x": ["Health and Human Services Department", "Energy Department", "Centers for Medicare & Medicaid Services", "Securities and Exchange Commission", "Commerce Department", "Children and Families Administration"], "series": [{"name": "Documents", "values": [8, 6, 4, 3, 3, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m7.csv"}, "fr_m8": {"type": "hbar", "title": "August 2026: agencies publishing on AI", "x": ["Commerce Department", "Health and Human Services Department", "Commodity Futures Trading Commission", "Federal Communications Commission", "Nuclear Regulatory Commission", "Centers for Medicare & Medicaid Services"], "series": [{"name": "Documents", "values": [5, 4, 3, 3, 2, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m8.csv"}, "fr_m9": {"type": "hbar", "title": "September 2026: agencies publishing on AI", "x": ["Securities and Exchange Commission", "Commerce Department", "Federal Communications Commission", "Health and Human Services Department", "Energy Department", "Environmental Protection Agency"], "series": [{"name": "Documents", "values": [7, 4, 3, 3, 2, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m9.csv"}, "fr_m10": {"type": "hbar", "title": "October 2026: agencies publishing on AI", "x": ["Securities and Exchange Commission", "Health and Human Services Department", "Treasury Department", "Library of Congress", "Copyright Office, Library of Congress", "Agriculture Department"], "series": [{"name": "Documents", "values": [4, 4, 3, 2, 2, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m10.csv"}, "fr_m11": {"type": "hbar", "title": "November 2026: agencies publishing on AI", "x": ["Securities and Exchange Commission", "Health and Human Services Department", "Labor Department", "Centers for Medicare & Medicaid Services", "Education Department", "Commerce Department"], "series": [{"name": "Documents", "values": [6, 4, 4, 3, 2, 2]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m11.csv"}, "fr_m12": {"type": "hbar", "title": "December 2026: agencies publishing on AI", "x": ["Federal Deposit Insurance Corporation"], "series": [{"name": "Documents", "values": [1]}], "y": "Documents", "source": "Federal Register API, retrieved 3 Dec 2026", "csv": "/assets/blog/data/fr_m12.csv"}, "fda_year": {"type": "bar", "title": "FDA-authorised AI-enabled medical devices, by year of decision", "x": ["1995", "1997", "1998", "2001", "2002", "2004", "2005", "2006", "2008", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "series": [{"name": "Devices", "values": [2, 1, 2, 2, 1, 1, 1, 1, 5, 2, 3, 5, 4, 6, 6, 18, 27, 65, 80, 114, 129, 162, 226, 235, 335, 181]}], "y": "Devices", "source": "FDA AI-Enabled Medical Devices list (through decisions dated 29 Jun 2026)", "note": "2026 is a partial year.", "csv": "/assets/blog/data/fda_year.csv"}, "fda_panel": {"type": "hbar", "title": "AI-enabled devices by review panel (all years)", "x": ["Radiology", "Cardiovascular", "Neurology", "Anesthesiology", "Gastroenterology-Urology", "Hematology", "Pathology", "Ophthalmic", "General and Plastic Surgery", "Clinical Chemistry"], "series": [{"name": "Devices", "values": [1230, 154, 73, 30, 27, 22, 10, 10, 9, 9]}], "y": "Devices", "source": "FDA AI-Enabled Medical Devices list", "csv": "/assets/blog/data/fda_panel.csv"}, "fda_company": {"type": "hbar", "title": "Companies with the most AI-enabled device authorisations", "x": ["Siemens Medical Solutions USA, Inc.", "Canon Medical Systems Corporation", "Aidoc Medical, Ltd.", "Shanghai United Imaging Healthcare Co., Ltd.", "Philips Ultrasound LLC", "Siemens Healthcare GmbH", "GE Medical Systems Ultrasound and Primary Care Diagnostics", "Samsung Medison Co., Ltd.", "GE Medical Systems, LLC", "Clarius Mobile Health Corp."], "series": [{"name": "Devices", "values": [56, 42, 30, 29, 14, 13, 13, 13, 13, 12]}], "y": "Devices", "source": "FDA AI-Enabled Medical Devices list", "csv": "/assets/blog/data/fda_company.csv"}, "cb_buyer": {"type": "hbar", "title": "Open CanadaBuys notices mentioning AI, by buyer", "x": ["Department of Public Works and Government Services (PSPC)", "Department of Foreign Affairs, Trade and Development (GAC)", "Farm Credit Canada (FCC)", "Shared Services Canada", "Office of the Superintendent of Financial Institutions (OSFI)", "Shared Services Canada (SSC)", "Department of Employment and Social Development (ESDC)", "Department of National Defence (DND)", "Canada Revenue Agency (CRA)", "National Research Council of Canada (NRC)"], "series": [{"name": "Open notices", "values": [3, 2, 1, 1, 1, 1, 1, 1, 1, 1]}], "y": "Open notices", "source": "CanadaBuys open tender notices, retrieved 3 Dec 2026 (Open Government Licence – Canada); keyword match", "csv": "/assets/blog/data/cb_buyer.csv"}, "cb_type": {"type": "hbar", "title": "Open AI-related notices by type", "x": ["Request for Proposal", "Invitation to Qualify", "Request for Information", "Unknown"], "series": [{"name": "Open notices", "values": [8, 2, 2, 1]}], "y": "Open notices", "source": "CanadaBuys, retrieved 3 Dec 2026", "csv": "/assets/blog/data/cb_type.csv"}, "arena_gap": {"type": "line", "title": "Top Arena rating: best proprietary vs best open-licence model (text)", "x": ["2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07"], "series": [{"name": "Best proprietary", "values": [1059.0, 1038.0, 1019.0, 1015.0, 1008.0, 1002.0, 991.0, 1129.0, 1189.0, 1254.0, 1254.0, 1257.0, 1282.0, 1287.0, 1286.0, 1316.0, 1339.0, 1335.0, 1334.0, 1359.0, 1351.0, 1359.0, 1406.0, 1418.0, 1409.0, 1477.0, 1474.0, 1466.0, 1467.0, 1465.0, 1488.0, 1484.0, 1481.0, 1502.0, 1501.0, 1501.0, 1499.0, 1500.0, 1501.0]}, {"name": "Best open licence", "values": [1075.0, 1065.0, 1096.0, 1096.0, 1097.0, 1099.0, 1093.0, 1059.0, 1123.0, 1147.0, 1148.0, 1207.0, 1202.0, 1214.0, 1262.0, 1266.0, 1266.0, 1271.0, 1274.0, 1315.0, 1358.0, 1363.0, 1370.0, 1373.0, 1368.0, 1424.0, 1426.0, 1429.0, 1428.0, 1438.0, 1442.0, 1440.0, 1446.0, 1452.0, 1449.0, 1468.0, 1469.0, 1468.0, 1467.0]}], "y": "Arena rating", "source": "AI Model Arena Rankings 2023–2026 by riyagarg0314 on Kaggle (CC BY-SA 4.0), compiled from the public Arena leaderboard", "note": "Ratings are relative within each leaderboard snapshot; compare shapes and gaps, not absolute levels across years.", "csv": "/assets/blog/data/arena_gap.csv"}, "arena_orgs": {"type": "hbar", "title": "Whose model held the #1 spot, by number of leaderboard snapshots", "x": ["openai", "anthropic", "google", "deepseek", "xai", "LMSYS", "microsoft", "UW"], "series": [{"name": "Snapshots at #1", "values": [91, 58, 47, 11, 7, 5, 3, 1]}], "y": "Leaderboard snapshots", "source": "AI Model Arena Rankings 2023–2026 (CC BY-SA 4.0)", "csv": "/assets/blog/data/arena_orgs.csv"}, "sal_exp": {"type": "line", "title": "Median salary (USD) by experience level, data and AI roles", "x": ["2021", "2022", "2023", "2024", "2025"], "series": [{"name": "Entry", "values": [61915, 65000, 80000, 90000, 82278]}, {"name": "Mid", "values": [75000, 99100, 115000, 135000, 130000]}, {"name": "Senior", "values": [120000, 142127, 157550, 165000, 160000]}, {"name": "Executive", "values": [151833, 182160, 185000, 195000, 185000]}], "y": "Median salary (USD)", "source": "Data Science Job Salaries 2020–2025 by saurabhbadole on Kaggle (CC0), data from ai-jobs.net", "csv": "/assets/blog/data/sal_exp.csv"}, "sal_titles": {"type": "hbar", "title": "2025 median salary by job title (USD, titles with 30+ responses)", "x": ["Data Analyst", "Data Engineer", "Data Scientist", "AI Engineer", "Research Scientist", "Machine Learning Engineer", "Applied Scientist"], "series": [{"name": "Median salary", "values": [94000, 140000, 145000, 175800, 177000, 184500, 195700]}], "y": "USD", "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net", "csv": "/assets/blog/data/sal_titles.csv"}, "sal_country": {"type": "hbar", "title": "2025 median salary by company location (USD, 40+ responses)", "x": ["SK", "FR", "AT", "LT", "NL", "GB", "DE", "CA", "AU", "US"], "series": [{"name": "Median salary", "values": [31578, 47368, 48353, 50652, 71684, 78605, 78947, 113490, 117000, 150000]}], "y": "USD", "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net; ISO country codes", "csv": "/assets/blog/data/sal_country.csv"}, "sal_remote": {"type": "line", "title": "Share of fully remote roles", "x": ["2021", "2022", "2023", "2024", "2025"], "series": [{"name": "% fully remote", "values": [53.2, 53.4, 31.4, 19.1, 20.9]}], "y": "% of responses", "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net", "csv": "/assets/blog/data/sal_remote.csv"}, "synthetic_audit": {"type": "hbar", "title": "Share of numeric column pairs with near-zero correlation (|r| < 0.05)", "x": ["Impact of AI on Students (laveshjadon)", "AI Usage & Student Academic Performance (ranaghulamnabi)", "Global AI Job Market & Salary Trends 2025 (bismasajjad)", "AI Impact on Jobs 2030 (khushikyad001)", "AI Workforce Displacement 2020–2026 (alitaqishah)", "Data Science Job Salaries 2020–2025 (saurabhbadole)"], "series": [{"name": "% of pairs", "values": [54.0, 54.0, 90.0, 100.0, 37.0, 50.0]}], "y": "%", "source": "ALENZA CODES analysis of public Kaggle datasets, 3 Dec 2026", "csv": "/assets/blog/data/synthetic_audit.csv", "note": "Real-world variables are usually correlated with each other to some degree. A very high share of near-zero correlations is one warning sign of independently generated columns. It is a signal to investigate, not proof."}, "students_hist": {"type": "bar", "title": "Weekly generative-AI hours in the 'AI Impact on Students' dataset (50,000 rows)", "x": ["0–4", "4–8", "8–12", "12–16", "16–20", "20–24", "24–28", "28–32", "32–36", "36–40"], "series": [{"name": "Students", "values": [18998, 11746, 7143, 4454, 2650, 1844, 1153, 705, 524, 783]}], "y": "Students", "source": "Impact of AI on Students by laveshjadon on Kaggle (CC0)", "note": "Hours fall away steadily and then jump in the final bar, a pattern that suggests values were capped at a maximum. Hours and end-of-semester GPA are almost uncorrelated (r = -0.02).", "csv": "/assets/blog/data/students_hist.csv"}, "vac_rate": {"type": "line", "title": "Job vacancy rate in Canada (%), seasonally adjusted", "x": ["2015-05", "2015-06", "2015-07", "2015-08", "2015-09", "2015-10", "2015-11", "2015-12", "2016-01", "2016-02", "2016-03", "2016-04", "2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10", "2016-11", "2016-12", "2017-01", "2017-02", "2017-03", "2017-04", "2017-05", "2017-06", "2017-07", "2017-08", "2017-09", "2017-10", "2017-11", "2017-12", "2018-01", "2018-02", "2018-03", "2018-04", "2018-05", "2018-06", "2018-07", "2018-08", "2018-09", "2018-10", "2018-11", "2018-12", "2019-01", "2019-02", "2019-03", "2019-04", "2019-05", "2019-06", "2019-07", "2019-08", "2019-09", "2019-10", "2019-11", "2019-12", "2020-01", "2020-02", "2020-03", "2020-10", "2020-11", "2020-12", "2021-01", "2021-02", "2021-03", "2021-04", "2021-05", "2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"], "series": [{"name": "All industries", "values": [2.6, 2.6, 2.4, 2.4, 2.6, 2.3, 2.4, 2.3, 2.4, 2.3, 2.3, 2.2, 2.3, 2.4, 2.4, 2.5, 2.3, 2.4, 2.4, 2.6, 2.6, 2.7, 2.8, 2.7, 2.7, 2.7, 2.7, 2.7, 2.9, 2.9, 3.1, 3.0, 3.0, 3.1, 3.1, 3.1, 3.1, 3.2, 3.2, 3.1, 3.3, 3.5, 3.4, 3.3, 3.3, 3.2, 3.3, 3.3, 3.3, 3.2, 3.2, 3.2, 3.2, 3.2, 3.1, 3.1, 3.4, 3.4, 3.1, 3.7, 3.6, 3.6, 3.5, 3.9, 4.0, 4.0, 4.1, 4.8, 5.0, 5.3, 5.6, 5.5, 5.3, 5.7, 5.3, 5.3, 5.7, 5.6, 5.6, 5.6, 5.6, 5.4, 5.4, 5.1, 4.9, 4.8, 4.7, 4.6, 4.4, 4.4, 4.3, 4.2, 4.1, 4.0, 3.7, 3.8, 3.8, 3.5, 3.7, 3.6, 3.3, 3.3, 3.2, 3.1, 3.1, 3.1, 3.0, 3.0, 3.0, 3.0, 2.9, 2.9, 2.9, 2.8, 2.8, 2.8, 2.8, 2.7, 2.8, 2.7, 2.7, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8]}, {"name": "Professional, scientific & technical", "values": [2.6, 2.5, 2.6, 2.3, 2.6, 2.6, 2.6, 2.7, 2.6, 2.3, 2.6, 2.7, 2.3, 2.6, 3.0, 2.7, 3.1, 2.6, 2.6, 2.8, 2.8, 2.9, 2.8, 2.7, 3.4, 2.8, 2.8, 3.4, 2.9, 3.0, 3.6, 3.2, 2.9, 3.1, 3.8, 3.3, 3.4, 3.7, 3.6, 3.6, 3.9, 3.9, 3.7, 4.0, 4.1, 4.2, 3.8, 3.7, 4.1, 3.9, 3.7, 3.8, 3.5, 3.8, 3.8, 3.4, 4.2, 3.8, 3.8, 3.8, 3.9, 4.0, 4.2, 4.6, 4.5, 4.7, 4.5, 4.8, 5.3, 5.6, 5.8, 5.7, 5.9, 5.9, 5.9, 5.5, 5.7, 6.1, 5.9, 5.9, 5.6, 5.1, 5.1, 5.1, 4.3, 4.6, 4.1, 4.0, 4.0, 3.6, 3.9, 3.8, 3.4, 3.4, 3.3, 3.5, 3.4, 3.0, 3.7, 3.3, 3.1, 3.2, 3.1, 2.9, 3.1, 3.2, 3.1, 3.0, 3.1, 2.8, 2.8, 2.9, 3.1, 3.0, 2.9, 2.8, 3.0, 2.9, 2.9, 2.9, 2.9, 2.9, 2.8, 2.9, 2.8, 2.7, 3.0, 3.1, 2.9, 3.0]}, {"name": "Information & cultural", "values": [2.8, 3.0, 2.8, 2.2, 1.7, 3.1, 2.8, 1.8, 2.7, 2.0, 2.7, 2.2, 2.5, 2.5, 2.3, 2.5, 3.1, 2.3, 2.5, 2.8, 2.4, 2.3, 2.4, 3.2, 2.9, 2.8, 2.3, 3.1, 3.1, 3.4, 3.0, 3.8, 2.6, 3.5, 3.9, 3.0, 3.7, 3.2, 3.3, 3.3, 3.8, 3.6, 4.4, 4.4, 3.2, 3.5, 3.8, 3.4, 3.8, 3.6, 3.4, 4.2, 3.4, 4.0, 4.1, 3.1, 3.1, 3.7, 3.8, 2.6, 3.1, 3.0, 2.5, 3.2, 3.5, 3.3, 3.9, 4.2, 4.2, 6.1, 5.2, 4.2, 5.2, 4.8, 3.8, 5.1, 5.0, 4.8, 4.7, 5.0, 4.8, 5.0, 4.1, 4.4, 3.3, 3.0, 3.6, 3.0, 3.0, 2.8, 3.1, 3.0, 2.7, 1.7, 2.4, 2.8, 1.2, 2.3, 2.4, 1.6, 2.1, 2.2, 1.6, 2.0, 2.2, 1.7, 2.4, 2.4, 1.5, 2.2, 2.0, 1.3, 2.2, 2.2, 1.6, 2.4, 2.4, 1.9, 2.2, 1.8, 1.6, 2.1, 2.0, 1.6, 2.1, 2.2, 1.4, 2.1, 2.2, 1.8]}], "y": "Vacancy rate (%)", "source": "Canada job vacancies by industry by johnnykhan1 on Kaggle, from Statistics Canada table 14-10-0406-01 (Statistics Canada Open Licence)", "csv": "/assets/blog/data/vac_rate.csv"}, "wages": {"type": "line", "title": "Average weekly wage, Canada (current dollars)", "x": ["1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "series": [{"name": "All industries", "values": [573.0, 582.0, 597.0, 616.0, 636.0, 650.0, 663.0, 680.0, 703.0, 744.0, 773.0, 803.0, 826.0, 842.0, 863.0, 888.0, 908.0, 924.0, 948.0, 965.0, 980.0, 1007.0, 1034.0, 1101.0, 1124.0, 1176.0, 1233.0, 1290.0, 1330.0]}, {"name": "Professional, scientific & technical", "values": [703.0, 707.0, 766.0, 806.0, 836.0, 856.0, 864.0, 887.0, 933.0, 999.0, 1047.0, 1086.0, 1105.0, 1103.0, 1150.0, 1201.0, 1218.0, 1222.0, 1259.0, 1304.0, 1302.0, 1329.0, 1384.0, 1444.0, 1462.0, 1589.0, 1696.0, 1826.0, 1859.0]}], "y": "$ per week", "source": "Canada employee wages by industry by johnnykhan1 on Kaggle, from Statistics Canada table 14-10-0064-01", "csv": "/assets/blog/data/wages.csv"}, "edu_income": {"type": "bar", "title": "Median employment income (2020) by highest qualification, ages 25–64", "x": ["High school", "College / CEGEP", "Bachelor's", "Master's", "Doctorate"], "series": [{"name": "Canada", "values": [38000, 46800, 60000, 70000, 90000]}, {"name": "Toronto", "values": [35600, 45600, 60000, 70000, 88000]}, {"name": "Montréal", "values": [36400, 45600, 57600, 66000, 83000]}, {"name": "Vancouver", "values": [39200, 47600, 54800, 63600, 86000]}, {"name": "Ottawa - Gatineau", "values": [42800, 54800, 71500, 85000, 101000]}, {"name": "Calgary", "values": [41200, 50800, 63200, 72500, 89000]}], "y": "$ (2020)", "source": "Canada education and employment income by johnnykhan1 on Kaggle, from the 2021 Census of Population (Statistics Canada)", "csv": "/assets/blog/data/edu_income.csv"}, "toronto_neither": {"type": "hbar", "title": "Toronto neighbourhoods where the most residents speak neither English nor French (%)", "x": ["Milliken", "Steeles", "Agincourt North", "East L'Amoreaux", "Agincourt South-Malvern West", "Kensington-Chinatown", "L'Amoreaux West", "Trinity-Bellwoods", "Keelesdale-Eglinton West", "Hillcrest Village", "Glenfield-Jane Heights", "Tam O'Shanter-Sullivan"], "series": [{"name": "% neither official language", "values": [25.5, 21.5, 19.3, 14.0, 13.6, 11.1, 10.2, 10.0, 9.0, 9.0, 8.9, 8.7]}], "y": "% of residents in private households", "source": "Toronto Neighbourhood Profiles (Census 2021) by johnnykhan1 on Kaggle, from City of Toronto Open Data (Open Government Licence – Toronto)", "csv": "/assets/blog/data/toronto_neither.csv", "note": "Citywide figure: 4.4%."}, "toronto_langs": {"type": "hbar", "title": "Most widely known non-official languages in Toronto", "x": ["Mandarin", "Spanish", "Tagalog (Pilipino, Filipino)", "Yue (Cantonese)", "Hindi", "Italian", "Portuguese", "Tamil", "Urdu", "Arabic", "Russian", "Iranian Persian"], "series": [{"name": "Residents who can converse in it", "values": [162985, 138810, 135625, 134790, 107190, 84365, 80135, 77765, 65030, 59705, 52820, 42720]}], "y": "Residents", "source": "Toronto Neighbourhood Profiles (Census 2021), knowledge of languages, summed across 158 neighbourhoods", "csv": "/assets/blog/data/toronto_langs.csv"}, "openalex": {"type": "bar", "title": "Scholarly works mentioning each phrase in the title or abstract, by publication year", "x": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "series": [{"name": "\"AI governance\"", "values": [15, 55, 68, 96, 167, 332, 866, 3502, 12520]}, {"name": "\"AI regulation\"", "values": [11, 20, 27, 74, 90, 242, 473, 947, 1360]}, {"name": "\"AI safety\"", "values": [28, 32, 43, 48, 39, 141, 298, 947, 3329]}], "y": "Works", "source": "OpenAlex (CC0), queried 3 Dec 2026", "csv": "/assets/blog/data/openalex_governance.csv", "note": "2026 counts are to early December and still growing as indexing catches up. Phrase matches only; related wording is not counted."}}
+{
+ "fr_monthly": {
+  "type": "bar",
+  "title": "US Federal Register documents mentioning \"artificial intelligence\", by month",
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "series": [
+   {
+    "name": "2025",
+    "values": [
+     32,
+     6,
+     5,
+     13,
+     13,
+     19,
+     16,
+     7,
+     18,
+     13,
+     13,
+     19
+    ]
+   },
+   {
+    "name": "2026 (Dec to date)",
+    "values": [
+     19,
+     18,
+     14,
+     38,
+     38,
+     19,
+     39,
+     33,
+     29,
+     31,
+     22,
+     1
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_monthly.csv",
+  "colors": [
+   "#aab6c1",
+   "#0b6e75"
+  ]
+ },
+ "fr_agency": {
+  "type": "hbar",
+  "title": "Which US agencies published most about AI in 2026",
+  "x": [
+   "Health and Human Services Department",
+   "Securities and Exchange Commission",
+   "Commerce Department",
+   "Centers for Medicare & Medicaid Services",
+   "Education Department",
+   "Energy Department",
+   "National Science Foundation",
+   "Executive Office of the President",
+   "Treasury Department",
+   "Office of the Secretary",
+   "Transportation Department",
+   "Labor Department"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     46,
+     35,
+     26,
+     18,
+     18,
+     17,
+     13,
+     12,
+     12,
+     11,
+     11,
+     10
+    ]
+   }
+  ],
+  "y": "Documents (2026 to date)",
+  "source": "Federal Register API, retrieved 3 Dec 2026; a document can list more than one agency",
+  "csv": "/assets/blog/data/fr_agency.csv"
+ },
+ "fr_type": {
+  "type": "hbar",
+  "title": "2026 AI documents by type",
+  "x": [
+   "Notice",
+   "Proposed Rule",
+   "Rule",
+   "Presidential Document"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     184,
+     56,
+     49,
+     12
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_type.csv"
+ },
+ "fr_m1": {
+  "type": "hbar",
+  "title": "January 2026: agencies publishing on AI",
+  "x": [
+   "Environmental Protection Agency",
+   "Commerce Department",
+   "Health and Human Services Department",
+   "Executive Office of the President",
+   "Defense Department",
+   "Engineers Corps"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     3,
+     3,
+     3,
+     2,
+     1,
+     1
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m1.csv"
+ },
+ "fr_m2": {
+  "type": "hbar",
+  "title": "February 2026: agencies publishing on AI",
+  "x": [
+   "Health and Human Services Department",
+   "Transportation Department",
+   "Centers for Medicare & Medicaid Services",
+   "Office of the Secretary",
+   "Defense Department",
+   "Food and Drug Administration"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     4,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m2.csv"
+ },
+ "fr_m3": {
+  "type": "hbar",
+  "title": "March 2026: agencies publishing on AI",
+  "x": [
+   "Health and Human Services Department",
+   "Energy Department",
+   "Federal Energy Regulatory Commission",
+   "Executive Office of the President",
+   "General Services Administration",
+   "Energy Information Administration"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     4,
+     3,
+     2,
+     2,
+     1,
+     1
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m3.csv"
+ },
+ "fr_m4": {
+  "type": "hbar",
+  "title": "April 2026: agencies publishing on AI",
+  "x": [
+   "Securities and Exchange Commission",
+   "Treasury Department",
+   "Health and Human Services Department",
+   "Financial Crimes Enforcement Network",
+   "Education Department",
+   "Transportation Department"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     9,
+     5,
+     5,
+     3,
+     3,
+     3
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m4.csv"
+ },
+ "fr_m5": {
+  "type": "hbar",
+  "title": "May 2026: agencies publishing on AI",
+  "x": [
+   "National Science Foundation",
+   "Education Department",
+   "Health and Human Services Department",
+   "Defense Department",
+   "Office of the Secretary",
+   "Commerce Department"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     12,
+     6,
+     5,
+     4,
+     3,
+     3
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m5.csv"
+ },
+ "fr_m6": {
+  "type": "hbar",
+  "title": "June 2026: agencies publishing on AI",
+  "x": [
+   "Transportation Department",
+   "Commerce Department",
+   "Education Department",
+   "Securities and Exchange Commission",
+   "Health and Human Services Department",
+   "Transportation Statistics Bureau"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m6.csv"
+ },
+ "fr_m7": {
+  "type": "hbar",
+  "title": "July 2026: agencies publishing on AI",
+  "x": [
+   "Health and Human Services Department",
+   "Energy Department",
+   "Centers for Medicare & Medicaid Services",
+   "Securities and Exchange Commission",
+   "Commerce Department",
+   "Children and Families Administration"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     8,
+     6,
+     4,
+     3,
+     3,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m7.csv"
+ },
+ "fr_m8": {
+  "type": "hbar",
+  "title": "August 2026: agencies publishing on AI",
+  "x": [
+   "Commerce Department",
+   "Health and Human Services Department",
+   "Commodity Futures Trading Commission",
+   "Federal Communications Commission",
+   "Nuclear Regulatory Commission",
+   "Centers for Medicare & Medicaid Services"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     5,
+     4,
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m8.csv"
+ },
+ "fr_m9": {
+  "type": "hbar",
+  "title": "September 2026: agencies publishing on AI",
+  "x": [
+   "Securities and Exchange Commission",
+   "Commerce Department",
+   "Federal Communications Commission",
+   "Health and Human Services Department",
+   "Energy Department",
+   "Environmental Protection Agency"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     7,
+     4,
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m9.csv"
+ },
+ "fr_m10": {
+  "type": "hbar",
+  "title": "October 2026: agencies publishing on AI",
+  "x": [
+   "Securities and Exchange Commission",
+   "Health and Human Services Department",
+   "Treasury Department",
+   "Library of Congress",
+   "Copyright Office, Library of Congress",
+   "Agriculture Department"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     4,
+     4,
+     3,
+     2,
+     2,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m10.csv"
+ },
+ "fr_m11": {
+  "type": "hbar",
+  "title": "November 2026: agencies publishing on AI",
+  "x": [
+   "Securities and Exchange Commission",
+   "Health and Human Services Department",
+   "Labor Department",
+   "Centers for Medicare & Medicaid Services",
+   "Education Department",
+   "Commerce Department"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     6,
+     4,
+     4,
+     3,
+     2,
+     2
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m11.csv"
+ },
+ "fr_m12": {
+  "type": "hbar",
+  "title": "December 2026: agencies publishing on AI",
+  "x": [
+   "Federal Deposit Insurance Corporation"
+  ],
+  "series": [
+   {
+    "name": "Documents",
+    "values": [
+     1
+    ]
+   }
+  ],
+  "y": "Documents",
+  "source": "Federal Register API, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/fr_m12.csv"
+ },
+ "fda_year": {
+  "type": "bar",
+  "title": "FDA-authorised AI-enabled medical devices, by year of decision",
+  "x": [
+   "1995",
+   "1997",
+   "1998",
+   "2001",
+   "2002",
+   "2004",
+   "2005",
+   "2006",
+   "2008",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "series": [
+   {
+    "name": "Devices",
+    "values": [
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     5,
+     2,
+     3,
+     5,
+     4,
+     6,
+     6,
+     18,
+     27,
+     65,
+     80,
+     114,
+     129,
+     162,
+     226,
+     235,
+     335,
+     181
+    ]
+   }
+  ],
+  "y": "Devices",
+  "source": "FDA AI-Enabled Medical Devices list (through decisions dated 29 Jun 2026)",
+  "note": "2026 is a partial year.",
+  "csv": "/assets/blog/data/fda_year.csv"
+ },
+ "fda_panel": {
+  "type": "hbar",
+  "title": "AI-enabled devices by review panel (all years)",
+  "x": [
+   "Radiology",
+   "Cardiovascular",
+   "Neurology",
+   "Anesthesiology",
+   "Gastroenterology-Urology",
+   "Hematology",
+   "Pathology",
+   "Ophthalmic",
+   "General and Plastic Surgery",
+   "Clinical Chemistry"
+  ],
+  "series": [
+   {
+    "name": "Devices",
+    "values": [
+     1230,
+     154,
+     73,
+     30,
+     27,
+     22,
+     10,
+     10,
+     9,
+     9
+    ]
+   }
+  ],
+  "y": "Devices",
+  "source": "FDA AI-Enabled Medical Devices list",
+  "csv": "/assets/blog/data/fda_panel.csv"
+ },
+ "fda_company": {
+  "type": "hbar",
+  "title": "Companies with the most AI-enabled device authorisations",
+  "x": [
+   "Siemens Medical Solutions USA, Inc.",
+   "Canon Medical Systems Corporation",
+   "Aidoc Medical, Ltd.",
+   "Shanghai United Imaging Healthcare Co., Ltd.",
+   "Philips Ultrasound LLC",
+   "Siemens Healthcare GmbH",
+   "GE Medical Systems Ultrasound and Primary Care Diagnostics",
+   "Samsung Medison Co., Ltd.",
+   "GE Medical Systems, LLC",
+   "Clarius Mobile Health Corp."
+  ],
+  "series": [
+   {
+    "name": "Devices",
+    "values": [
+     56,
+     42,
+     30,
+     29,
+     14,
+     13,
+     13,
+     13,
+     13,
+     12
+    ]
+   }
+  ],
+  "y": "Devices",
+  "source": "FDA AI-Enabled Medical Devices list",
+  "csv": "/assets/blog/data/fda_company.csv"
+ },
+ "cb_buyer": {
+  "type": "hbar",
+  "title": "Open CanadaBuys notices mentioning AI, by buyer",
+  "x": [
+   "Department of Public Works and Government Services (PSPC)",
+   "Department of Foreign Affairs, Trade and Development (GAC)",
+   "Farm Credit Canada (FCC)",
+   "Shared Services Canada",
+   "Office of the Superintendent of Financial Institutions (OSFI)",
+   "Shared Services Canada (SSC)",
+   "Department of Employment and Social Development (ESDC)",
+   "Department of National Defence (DND)",
+   "Canada Revenue Agency (CRA)",
+   "National Research Council of Canada (NRC)"
+  ],
+  "series": [
+   {
+    "name": "Open notices",
+    "values": [
+     3,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "y": "Open notices",
+  "source": "CanadaBuys open tender notices, retrieved 3 Dec 2026 (Open Government Licence – Canada); keyword match",
+  "csv": "/assets/blog/data/cb_buyer.csv"
+ },
+ "cb_type": {
+  "type": "hbar",
+  "title": "Open AI-related notices by type",
+  "x": [
+   "Request for Proposal",
+   "Invitation to Qualify",
+   "Request for Information",
+   "Unknown"
+  ],
+  "series": [
+   {
+    "name": "Open notices",
+    "values": [
+     8,
+     2,
+     2,
+     1
+    ]
+   }
+  ],
+  "y": "Open notices",
+  "source": "CanadaBuys, retrieved 3 Dec 2026",
+  "csv": "/assets/blog/data/cb_type.csv"
+ },
+ "arena_gap": {
+  "type": "line",
+  "title": "Top Arena rating: best proprietary vs best open-licence model (text)",
+  "x": [
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07"
+  ],
+  "series": [
+   {
+    "name": "Best proprietary",
+    "values": [
+     1059.0,
+     1038.0,
+     1019.0,
+     1015.0,
+     1008.0,
+     1002.0,
+     991.0,
+     1129.0,
+     1189.0,
+     1254.0,
+     1254.0,
+     1257.0,
+     1282.0,
+     1287.0,
+     1286.0,
+     1316.0,
+     1339.0,
+     1335.0,
+     1334.0,
+     1359.0,
+     1351.0,
+     1359.0,
+     1406.0,
+     1418.0,
+     1409.0,
+     1477.0,
+     1474.0,
+     1466.0,
+     1467.0,
+     1465.0,
+     1488.0,
+     1484.0,
+     1481.0,
+     1502.0,
+     1501.0,
+     1501.0,
+     1499.0,
+     1500.0,
+     1501.0
+    ]
+   },
+   {
+    "name": "Best open licence",
+    "values": [
+     1075.0,
+     1065.0,
+     1096.0,
+     1096.0,
+     1097.0,
+     1099.0,
+     1093.0,
+     1059.0,
+     1123.0,
+     1147.0,
+     1148.0,
+     1207.0,
+     1202.0,
+     1214.0,
+     1262.0,
+     1266.0,
+     1266.0,
+     1271.0,
+     1274.0,
+     1315.0,
+     1358.0,
+     1363.0,
+     1370.0,
+     1373.0,
+     1368.0,
+     1424.0,
+     1426.0,
+     1429.0,
+     1428.0,
+     1438.0,
+     1442.0,
+     1440.0,
+     1446.0,
+     1452.0,
+     1449.0,
+     1468.0,
+     1469.0,
+     1468.0,
+     1467.0
+    ]
+   }
+  ],
+  "y": "Arena rating",
+  "source": "AI Model Arena Rankings 2023–2026 by riyagarg0314 on Kaggle (CC BY-SA 4.0), compiled from the public Arena leaderboard",
+  "note": "Ratings are relative within each leaderboard snapshot; compare shapes and gaps, not absolute levels across years.",
+  "csv": "/assets/blog/data/arena_gap.csv"
+ },
+ "arena_orgs": {
+  "type": "hbar",
+  "title": "Whose model held the #1 spot, by number of leaderboard snapshots",
+  "x": [
+   "openai",
+   "anthropic",
+   "google",
+   "deepseek",
+   "xai",
+   "LMSYS",
+   "microsoft",
+   "UW"
+  ],
+  "series": [
+   {
+    "name": "Snapshots at #1",
+    "values": [
+     91,
+     58,
+     47,
+     11,
+     7,
+     5,
+     3,
+     1
+    ]
+   }
+  ],
+  "y": "Leaderboard snapshots",
+  "source": "AI Model Arena Rankings 2023–2026 (CC BY-SA 4.0)",
+  "csv": "/assets/blog/data/arena_orgs.csv"
+ },
+ "sal_exp": {
+  "type": "line",
+  "title": "Median salary (USD) by experience level, data and AI roles",
+  "x": [
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "series": [
+   {
+    "name": "Entry",
+    "values": [
+     61915,
+     65000,
+     80000,
+     90000,
+     82278
+    ]
+   },
+   {
+    "name": "Mid",
+    "values": [
+     75000,
+     99100,
+     115000,
+     135000,
+     130000
+    ]
+   },
+   {
+    "name": "Senior",
+    "values": [
+     120000,
+     142127,
+     157550,
+     165000,
+     160000
+    ]
+   },
+   {
+    "name": "Executive",
+    "values": [
+     151833,
+     182160,
+     185000,
+     195000,
+     185000
+    ]
+   }
+  ],
+  "y": "Median salary (USD)",
+  "source": "Data Science Job Salaries 2020–2025 by saurabhbadole on Kaggle (CC0), data from ai-jobs.net",
+  "csv": "/assets/blog/data/sal_exp.csv"
+ },
+ "sal_titles": {
+  "type": "hbar",
+  "title": "2025 median salary by job title (USD, titles with 30+ responses)",
+  "x": [
+   "Data Analyst",
+   "Data Engineer",
+   "Data Scientist",
+   "AI Engineer",
+   "Research Scientist",
+   "Machine Learning Engineer",
+   "Applied Scientist"
+  ],
+  "series": [
+   {
+    "name": "Median salary",
+    "values": [
+     94000,
+     140000,
+     145000,
+     175800,
+     177000,
+     184500,
+     195700
+    ]
+   }
+  ],
+  "y": "USD",
+  "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net",
+  "csv": "/assets/blog/data/sal_titles.csv"
+ },
+ "sal_country": {
+  "type": "hbar",
+  "title": "2025 median salary by company location (USD, 40+ responses)",
+  "x": [
+   "SK",
+   "FR",
+   "AT",
+   "LT",
+   "NL",
+   "GB",
+   "DE",
+   "CA",
+   "AU",
+   "US"
+  ],
+  "series": [
+   {
+    "name": "Median salary",
+    "values": [
+     31578,
+     47368,
+     48353,
+     50652,
+     71684,
+     78605,
+     78947,
+     113490,
+     117000,
+     150000
+    ]
+   }
+  ],
+  "y": "USD",
+  "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net; ISO country codes",
+  "csv": "/assets/blog/data/sal_country.csv"
+ },
+ "sal_remote": {
+  "type": "line",
+  "title": "Share of fully remote roles",
+  "x": [
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "series": [
+   {
+    "name": "% fully remote",
+    "values": [
+     53.2,
+     53.4,
+     31.4,
+     19.1,
+     20.9
+    ]
+   }
+  ],
+  "y": "% of responses",
+  "source": "Data Science Job Salaries 2020–2025 (CC0), ai-jobs.net",
+  "csv": "/assets/blog/data/sal_remote.csv"
+ },
+ "synthetic_audit": {
+  "type": "hbar",
+  "title": "Share of numeric column pairs with near-zero correlation (|r| < 0.05)",
+  "x": [
+   "Impact of AI on Students (laveshjadon)",
+   "AI Usage & Student Academic Performance (ranaghulamnabi)",
+   "Global AI Job Market & Salary Trends 2025 (bismasajjad)",
+   "AI Impact on Jobs 2030 (khushikyad001)",
+   "AI Workforce Displacement 2020–2026 (alitaqishah)",
+   "Data Science Job Salaries 2020–2025 (saurabhbadole)"
+  ],
+  "series": [
+   {
+    "name": "% of pairs",
+    "values": [
+     54.0,
+     54.0,
+     90.0,
+     100.0,
+     37.0,
+     50.0
+    ]
+   }
+  ],
+  "y": "%",
+  "source": "ALENZA CODES analysis of public Kaggle datasets, 3 Dec 2026",
+  "csv": "/assets/blog/data/synthetic_audit.csv",
+  "note": "Real-world variables are usually correlated with each other to some degree. A very high share of near-zero correlations is one warning sign of independently generated columns. It is a signal to investigate, not proof."
+ },
+ "students_hist": {
+  "type": "bar",
+  "title": "Weekly generative-AI hours in the 'AI Impact on Students' dataset (50,000 rows)",
+  "x": [
+   "0–4",
+   "4–8",
+   "8–12",
+   "12–16",
+   "16–20",
+   "20–24",
+   "24–28",
+   "28–32",
+   "32–36",
+   "36–40"
+  ],
+  "series": [
+   {
+    "name": "Students",
+    "values": [
+     18998,
+     11746,
+     7143,
+     4454,
+     2650,
+     1844,
+     1153,
+     705,
+     524,
+     783
+    ]
+   }
+  ],
+  "y": "Students",
+  "source": "Impact of AI on Students by laveshjadon on Kaggle (CC0)",
+  "note": "Hours fall away steadily and then jump in the final bar, a pattern that suggests values were capped at a maximum. Hours and end-of-semester GPA are almost uncorrelated (r = -0.02).",
+  "csv": "/assets/blog/data/students_hist.csv"
+ },
+ "vac_rate": {
+  "type": "line",
+  "title": "Job vacancy rate in Canada (%), seasonally adjusted",
+  "x": [
+   "2015-05",
+   "2015-06",
+   "2015-07",
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2015-12",
+   "2016-01",
+   "2016-02",
+   "2016-03",
+   "2016-04",
+   "2016-05",
+   "2016-06",
+   "2016-07",
+   "2016-08",
+   "2016-09",
+   "2016-10",
+   "2016-11",
+   "2016-12",
+   "2017-01",
+   "2017-02",
+   "2017-03",
+   "2017-04",
+   "2017-05",
+   "2017-06",
+   "2017-07",
+   "2017-08",
+   "2017-09",
+   "2017-10",
+   "2017-11",
+   "2017-12",
+   "2018-01",
+   "2018-02",
+   "2018-03",
+   "2018-04",
+   "2018-05",
+   "2018-06",
+   "2018-07",
+   "2018-08",
+   "2018-09",
+   "2018-10",
+   "2018-11",
+   "2018-12",
+   "2019-01",
+   "2019-02",
+   "2019-03",
+   "2019-04",
+   "2019-05",
+   "2019-06",
+   "2019-07",
+   "2019-08",
+   "2019-09",
+   "2019-10",
+   "2019-11",
+   "2019-12",
+   "2020-01",
+   "2020-02",
+   "2020-03",
+   "2020-10",
+   "2020-11",
+   "2020-12",
+   "2021-01",
+   "2021-02",
+   "2021-03",
+   "2021-04",
+   "2021-05",
+   "2021-06",
+   "2021-07",
+   "2021-08",
+   "2021-09",
+   "2021-10",
+   "2021-11",
+   "2021-12",
+   "2022-01",
+   "2022-02",
+   "2022-03",
+   "2022-04",
+   "2022-05",
+   "2022-06",
+   "2022-07",
+   "2022-08",
+   "2022-09",
+   "2022-10",
+   "2022-11",
+   "2022-12",
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "series": [
+   {
+    "name": "All industries",
+    "values": [
+     2.6,
+     2.6,
+     2.4,
+     2.4,
+     2.6,
+     2.3,
+     2.4,
+     2.3,
+     2.4,
+     2.3,
+     2.3,
+     2.2,
+     2.3,
+     2.4,
+     2.4,
+     2.5,
+     2.3,
+     2.4,
+     2.4,
+     2.6,
+     2.6,
+     2.7,
+     2.8,
+     2.7,
+     2.7,
+     2.7,
+     2.7,
+     2.7,
+     2.9,
+     2.9,
+     3.1,
+     3.0,
+     3.0,
+     3.1,
+     3.1,
+     3.1,
+     3.1,
+     3.2,
+     3.2,
+     3.1,
+     3.3,
+     3.5,
+     3.4,
+     3.3,
+     3.3,
+     3.2,
+     3.3,
+     3.3,
+     3.3,
+     3.2,
+     3.2,
+     3.2,
+     3.2,
+     3.2,
+     3.1,
+     3.1,
+     3.4,
+     3.4,
+     3.1,
+     3.7,
+     3.6,
+     3.6,
+     3.5,
+     3.9,
+     4.0,
+     4.0,
+     4.1,
+     4.8,
+     5.0,
+     5.3,
+     5.6,
+     5.5,
+     5.3,
+     5.7,
+     5.3,
+     5.3,
+     5.7,
+     5.6,
+     5.6,
+     5.6,
+     5.6,
+     5.4,
+     5.4,
+     5.1,
+     4.9,
+     4.8,
+     4.7,
+     4.6,
+     4.4,
+     4.4,
+     4.3,
+     4.2,
+     4.1,
+     4.0,
+     3.7,
+     3.8,
+     3.8,
+     3.5,
+     3.7,
+     3.6,
+     3.3,
+     3.3,
+     3.2,
+     3.1,
+     3.1,
+     3.1,
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     2.9,
+     2.9,
+     2.9,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.7,
+     2.8,
+     2.7,
+     2.7,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.8,
+     2.8
+    ]
+   },
+   {
+    "name": "Professional, scientific & technical",
+    "values": [
+     2.6,
+     2.5,
+     2.6,
+     2.3,
+     2.6,
+     2.6,
+     2.6,
+     2.7,
+     2.6,
+     2.3,
+     2.6,
+     2.7,
+     2.3,
+     2.6,
+     3.0,
+     2.7,
+     3.1,
+     2.6,
+     2.6,
+     2.8,
+     2.8,
+     2.9,
+     2.8,
+     2.7,
+     3.4,
+     2.8,
+     2.8,
+     3.4,
+     2.9,
+     3.0,
+     3.6,
+     3.2,
+     2.9,
+     3.1,
+     3.8,
+     3.3,
+     3.4,
+     3.7,
+     3.6,
+     3.6,
+     3.9,
+     3.9,
+     3.7,
+     4.0,
+     4.1,
+     4.2,
+     3.8,
+     3.7,
+     4.1,
+     3.9,
+     3.7,
+     3.8,
+     3.5,
+     3.8,
+     3.8,
+     3.4,
+     4.2,
+     3.8,
+     3.8,
+     3.8,
+     3.9,
+     4.0,
+     4.2,
+     4.6,
+     4.5,
+     4.7,
+     4.5,
+     4.8,
+     5.3,
+     5.6,
+     5.8,
+     5.7,
+     5.9,
+     5.9,
+     5.9,
+     5.5,
+     5.7,
+     6.1,
+     5.9,
+     5.9,
+     5.6,
+     5.1,
+     5.1,
+     5.1,
+     4.3,
+     4.6,
+     4.1,
+     4.0,
+     4.0,
+     3.6,
+     3.9,
+     3.8,
+     3.4,
+     3.4,
+     3.3,
+     3.5,
+     3.4,
+     3.0,
+     3.7,
+     3.3,
+     3.1,
+     3.2,
+     3.1,
+     2.9,
+     3.1,
+     3.2,
+     3.1,
+     3.0,
+     3.1,
+     2.8,
+     2.8,
+     2.9,
+     3.1,
+     3.0,
+     2.9,
+     2.8,
+     3.0,
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.8,
+     2.9,
+     2.8,
+     2.7,
+     3.0,
+     3.1,
+     2.9,
+     3.0
+    ]
+   },
+   {
+    "name": "Information & cultural",
+    "values": [
+     2.8,
+     3.0,
+     2.8,
+     2.2,
+     1.7,
+     3.1,
+     2.8,
+     1.8,
+     2.7,
+     2.0,
+     2.7,
+     2.2,
+     2.5,
+     2.5,
+     2.3,
+     2.5,
+     3.1,
+     2.3,
+     2.5,
+     2.8,
+     2.4,
+     2.3,
+     2.4,
+     3.2,
+     2.9,
+     2.8,
+     2.3,
+     3.1,
+     3.1,
+     3.4,
+     3.0,
+     3.8,
+     2.6,
+     3.5,
+     3.9,
+     3.0,
+     3.7,
+     3.2,
+     3.3,
+     3.3,
+     3.8,
+     3.6,
+     4.4,
+     4.4,
+     3.2,
+     3.5,
+     3.8,
+     3.4,
+     3.8,
+     3.6,
+     3.4,
+     4.2,
+     3.4,
+     4.0,
+     4.1,
+     3.1,
+     3.1,
+     3.7,
+     3.8,
+     2.6,
+     3.1,
+     3.0,
+     2.5,
+     3.2,
+     3.5,
+     3.3,
+     3.9,
+     4.2,
+     4.2,
+     6.1,
+     5.2,
+     4.2,
+     5.2,
+     4.8,
+     3.8,
+     5.1,
+     5.0,
+     4.8,
+     4.7,
+     5.0,
+     4.8,
+     5.0,
+     4.1,
+     4.4,
+     3.3,
+     3.0,
+     3.6,
+     3.0,
+     3.0,
+     2.8,
+     3.1,
+     3.0,
+     2.7,
+     1.7,
+     2.4,
+     2.8,
+     1.2,
+     2.3,
+     2.4,
+     1.6,
+     2.1,
+     2.2,
+     1.6,
+     2.0,
+     2.2,
+     1.7,
+     2.4,
+     2.4,
+     1.5,
+     2.2,
+     2.0,
+     1.3,
+     2.2,
+     2.2,
+     1.6,
+     2.4,
+     2.4,
+     1.9,
+     2.2,
+     1.8,
+     1.6,
+     2.1,
+     2.0,
+     1.6,
+     2.1,
+     2.2,
+     1.4,
+     2.1,
+     2.2,
+     1.8
+    ]
+   }
+  ],
+  "y": "Vacancy rate (%)",
+  "source": "Canada job vacancies by industry by johnnykhan1 on Kaggle, from Statistics Canada table 14-10-0406-01 (Statistics Canada Open Licence)",
+  "csv": "/assets/blog/data/vac_rate.csv"
+ },
+ "wages": {
+  "type": "line",
+  "title": "Average weekly wage, Canada (current dollars)",
+  "x": [
+   "1997",
+   "1998",
+   "1999",
+   "2000",
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "series": [
+   {
+    "name": "All industries",
+    "values": [
+     573.0,
+     582.0,
+     597.0,
+     616.0,
+     636.0,
+     650.0,
+     663.0,
+     680.0,
+     703.0,
+     744.0,
+     773.0,
+     803.0,
+     826.0,
+     842.0,
+     863.0,
+     888.0,
+     908.0,
+     924.0,
+     948.0,
+     965.0,
+     980.0,
+     1007.0,
+     1034.0,
+     1101.0,
+     1124.0,
+     1176.0,
+     1233.0,
+     1290.0,
+     1330.0
+    ]
+   },
+   {
+    "name": "Professional, scientific & technical",
+    "values": [
+     703.0,
+     707.0,
+     766.0,
+     806.0,
+     836.0,
+     856.0,
+     864.0,
+     887.0,
+     933.0,
+     999.0,
+     1047.0,
+     1086.0,
+     1105.0,
+     1103.0,
+     1150.0,
+     1201.0,
+     1218.0,
+     1222.0,
+     1259.0,
+     1304.0,
+     1302.0,
+     1329.0,
+     1384.0,
+     1444.0,
+     1462.0,
+     1589.0,
+     1696.0,
+     1826.0,
+     1859.0
+    ]
+   }
+  ],
+  "y": "$ per week",
+  "source": "Canada employee wages by industry by johnnykhan1 on Kaggle, from Statistics Canada table 14-10-0064-01",
+  "csv": "/assets/blog/data/wages.csv"
+ },
+ "edu_income": {
+  "type": "bar",
+  "title": "Median employment income (2020) by highest qualification, ages 25–64",
+  "x": [
+   "High school",
+   "College / CEGEP",
+   "Bachelor's",
+   "Master's",
+   "Doctorate"
+  ],
+  "series": [
+   {
+    "name": "Canada",
+    "values": [
+     38000,
+     46800,
+     60000,
+     70000,
+     90000
+    ]
+   },
+   {
+    "name": "Toronto",
+    "values": [
+     35600,
+     45600,
+     60000,
+     70000,
+     88000
+    ]
+   },
+   {
+    "name": "Montréal",
+    "values": [
+     36400,
+     45600,
+     57600,
+     66000,
+     83000
+    ]
+   },
+   {
+    "name": "Vancouver",
+    "values": [
+     39200,
+     47600,
+     54800,
+     63600,
+     86000
+    ]
+   },
+   {
+    "name": "Ottawa - Gatineau",
+    "values": [
+     42800,
+     54800,
+     71500,
+     85000,
+     101000
+    ]
+   },
+   {
+    "name": "Calgary",
+    "values": [
+     41200,
+     50800,
+     63200,
+     72500,
+     89000
+    ]
+   }
+  ],
+  "y": "$ (2020)",
+  "source": "Canada education and employment income by johnnykhan1 on Kaggle, from the 2021 Census of Population (Statistics Canada)",
+  "csv": "/assets/blog/data/edu_income.csv"
+ },
+ "toronto_neither": {
+  "type": "hbar",
+  "title": "Toronto neighbourhoods where the most residents speak neither English nor French (%)",
+  "x": [
+   "Milliken",
+   "Steeles",
+   "Agincourt North",
+   "East L'Amoreaux",
+   "Agincourt South-Malvern West",
+   "Kensington-Chinatown",
+   "L'Amoreaux West",
+   "Trinity-Bellwoods",
+   "Keelesdale-Eglinton West",
+   "Hillcrest Village",
+   "Glenfield-Jane Heights",
+   "Tam O'Shanter-Sullivan"
+  ],
+  "series": [
+   {
+    "name": "% neither official language",
+    "values": [
+     25.5,
+     21.5,
+     19.3,
+     14.0,
+     13.6,
+     11.1,
+     10.2,
+     10.0,
+     9.0,
+     9.0,
+     8.9,
+     8.7
+    ]
+   }
+  ],
+  "y": "% of residents in private households",
+  "source": "Toronto Neighbourhood Profiles (Census 2021) by johnnykhan1 on Kaggle, from City of Toronto Open Data (Open Government Licence – Toronto)",
+  "csv": "/assets/blog/data/toronto_neither.csv",
+  "note": "Citywide figure: 4.4%."
+ },
+ "toronto_langs": {
+  "type": "hbar",
+  "title": "Most widely known non-official languages in Toronto",
+  "x": [
+   "Mandarin",
+   "Spanish",
+   "Tagalog (Pilipino, Filipino)",
+   "Yue (Cantonese)",
+   "Hindi",
+   "Italian",
+   "Portuguese",
+   "Tamil",
+   "Urdu",
+   "Arabic",
+   "Russian",
+   "Iranian Persian"
+  ],
+  "series": [
+   {
+    "name": "Residents who can converse in it",
+    "values": [
+     162985,
+     138810,
+     135625,
+     134790,
+     107190,
+     84365,
+     80135,
+     77765,
+     65030,
+     59705,
+     52820,
+     42720
+    ]
+   }
+  ],
+  "y": "Residents",
+  "source": "Toronto Neighbourhood Profiles (Census 2021), knowledge of languages, summed across 158 neighbourhoods",
+  "csv": "/assets/blog/data/toronto_langs.csv"
+ },
+ "openalex": {
+  "type": "bar",
+  "title": "Scholarly works mentioning each phrase in the title or abstract, by publication year",
+  "x": [
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "series": [
+   {
+    "name": "\"AI governance\"",
+    "values": [
+     15,
+     55,
+     68,
+     96,
+     167,
+     332,
+     866,
+     3502,
+     12520
+    ]
+   },
+   {
+    "name": "\"AI regulation\"",
+    "values": [
+     11,
+     20,
+     27,
+     74,
+     90,
+     242,
+     473,
+     947,
+     1360
+    ]
+   },
+   {
+    "name": "\"AI safety\"",
+    "values": [
+     28,
+     32,
+     43,
+     48,
+     39,
+     141,
+     298,
+     947,
+     3329
+    ]
+   }
+  ],
+  "y": "Works",
+  "source": "OpenAlex (CC0), queried 3 Dec 2026",
+  "csv": "/assets/blog/data/openalex_governance.csv",
+  "note": "2026 counts are to early December and still growing as indexing catches up. Phrase matches only; related wording is not counted."
+ },
+ "law_approach": {
+  "type": "hbar",
+  "title": "How the 31 jurisdictions we track govern AI",
+  "x": [
+   "Comprehensive AI law",
+   "Framework or promotion law",
+   "Targeted AI rules",
+   "Existing law and guidance",
+   "Comprehensive bill pending"
+  ],
+  "series": [
+   {
+    "name": "Jurisdictions",
+    "values": [
+     7,
+     2,
+     9,
+     12,
+     1
+    ]
+   }
+  ],
+  "y": "Jurisdictions",
+  "source": "ALENZA CODES World library, 3 Dec 2026",
+  "csv": "/assets/blog/data/law_approach.csv",
+  "note": "EU member states are counted under comprehensive law because the EU AI Act applies to them directly."
+ }
+}

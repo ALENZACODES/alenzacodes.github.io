@@ -12,7 +12,7 @@ def P(slug, title, summary, body, **kw):
     return dict(slug=slug, title=title, tag=kw.pop("tag", "Service"), summary=summary, body=body, sources=kw.pop("sources", []), **kw)
 
 PAGES = [
-P("why-alenza", "Why ALENZA CODES", "Six reasons buyers choose an independent, open, evidence-first assessor.",
+P("why-alenza", "Why ALENZA CODES", "Six things that set an independent, open, evidence-first assessor apart.",
 """
 Regulatory mapping, Canadian policy alignment, dashboards and continuous monitoring are now standard features of AI governance software. We are not a software platform. Here is what we offer instead.
 
