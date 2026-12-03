@@ -24,7 +24,7 @@ PAGES = [
 D(25, "where-ai-laws-stand", "ai-laws-map", "Where AI laws stand: 31 jurisdictions, one view",
 "We sorted every jurisdiction in our World library by how it governs AI. Most still rely on existing law. Use the interactive tracker to explore.",
 """
-When people ask "what does the law say about AI?", the honest answer is usually "which law, where?". We track 31 jurisdictions on this site, and they fall into a handful of patterns.
+When people ask "what does the law say about AI?", the honest answer is usually "which law, where?". We track 31 jurisdictions on this site, and they fall into four patterns, with one comprehensive bill still pending (Brazil).
 
 ## Four ways to govern AI
 
@@ -33,7 +33,9 @@ When people ask "what does the law say about AI?", the honest answer is usually 
 - **Targeted statutes.** Many US states and Canadian provinces regulate one slice: hiring tools, frontier models, public-sector AI, deepfakes.
 - **Existing law plus guidance.** Canada federally, the United Kingdom, India, Australia and others apply privacy, consumer, human rights and sector rules to AI, adding guidance and voluntary codes.
 
-The last group is still the largest. For a business, that means compliance work is mostly about mapping old obligations onto new systems, not waiting for an "AI Act" to arrive.
+[[chart:law_approach]]
+
+The last group is still the largest: twelve of the 31. For a business, that means compliance work is mostly about mapping old obligations onto new systems, not waiting for an "AI Act" to arrive.
 
 ## Explore it yourself
 

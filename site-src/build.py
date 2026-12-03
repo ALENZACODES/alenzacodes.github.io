@@ -205,6 +205,27 @@ def chart_html(cid):
             f'<p class="chart-src">Source: {esc(c["source"])}{dl} · <button type="button" class="tbl">Show data table</button></p>'
             f'<div class="chart-table" hidden></div></figure>')
 
+def about_analysis(p, body):
+    """Method, data, code, citation and corrections for an analysis piece."""
+    import methods
+    method = methods.METHODS.get(p["slug"]) or (methods.MONTHLY if p["slug"].startswith("2026-") else "")
+    ids = re.findall(r'class="chart-data">', body)
+    data = []
+    for cid in re.findall(r"\[\[chart:([\w-]+)\]\]", p["body"]):
+        c = CHARTS.get(cid, {})
+        if c.get("csv"):
+            data.append(f'<li>{esc(c["title"])}. {esc(c["source"])}. <a href="{c["csv"]}" download>CSV</a></li>')
+    cite = (f'ALENZA CODES. ({REVIEWED_ISO[:4]}, December 3). <cite>{esc(p["title"])}</cite>. '
+            f'https://alenza.dev{p["url"]}')
+    return f"""<section class="about"><h2>About this analysis</h2>
+<dl>
+{f'<dt>Method</dt><dd>{esc(method)}</dd>' if method else ''}
+{f'<dt>Data</dt><dd><ul>{"".join(data)}</ul></dd>' if data else ''}
+<dt>Reproduce</dt><dd>Every chart's data can be downloaded above. The code that produced them is published as <a href="/assets/blog/code/alenza-analysis-2026-12.py">alenza-analysis-2026-12.py</a> (CC BY 4.0).</dd>
+<dt>Cite</dt><dd>{cite}</dd>
+<dt>Corrections</dt><dd>If you find an error, email <a href="mailto:john@alenza.dev">john@alenza.dev</a> with the source. We correct promptly and note substantive changes at the end of the piece.</dd>
+</dl></section>"""
+
 def render_page(p, sec, allpages):
     body = md(p["body"])
     body = re.sub(r"<p>\[\[chart:([\w-]+)\]\]</p>", lambda m: chart_html(m.group(1)), body)
@@ -216,6 +237,8 @@ def render_page(p, sec, allpages):
     if sources:
         src_html = '<section class="sources"><h2>Sources</h2><ol>' + "".join(
             f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in sources) + "</ol></section>"
+    if p.get("section") == "blog":
+        src_html = about_analysis(p, body) + src_html
     rel = []
     for r in p.get("related") or []:
         if r in allpages:
@@ -245,7 +268,7 @@ def render_page(p, sec, allpages):
 <h1>{esc(p["title"])}</h1>
 <p class="deck">{esc(p["summary"])}</p>
 {f'<p class="meta">Published {REVIEWED}. {mins}-minute read.</p>' if p.get("section") == "blog" else ""}
-{f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") and p.get("section") != "interactive" else ""}
+{f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") and not p.get("fig_only") and p.get("section") != "interactive" else ""}
 {note}
 {body}
 {src_html}
@@ -273,11 +296,16 @@ def render_section(sec):
         t = all(p.get("hero") and p.get("thumb", True) for p in sec["pages"])
         blocks = f'<div class="tiles">{"".join(tile(p) for p in sec["pages"])}</div>' if t else f'<div class="rows">{"".join(row(p) for p in sec["pages"])}</div>'
     hero = f'<img class="sechero{" whole" if "whiteboard" in sec["hero"][0] or sec["hero"][0].endswith(".png") else ""}" src="{sec["hero"][0]}" alt="{esc(sec["hero"][1])}" loading="eager">' if sec.get("hero") else ""
+    import glance
+    if sec["url"] == "/world/":
+        hero += glance.world_matrix(sec)
+    elif sec["url"] == "/frameworks/":
+        hero += glance.frameworks_table()
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], None)])}
 <header class="sechead"><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
-{hero}<div class="prose wide secintro">{intro}</div>
+<div class="prose wide secintro">{intro}</div>{hero}
 {blocks}
 </main>"""
     return out + footer()
@@ -372,6 +400,22 @@ def main():
             p["section"] = key
             allpages[p["url"]] = p
     apply_images(sections)
+    # Illustrations are kept only where people are the subject (careers). Analysis pieces get a
+    # figure drawn from their own data; reference pages carry no decorative imagery.
+    import figures
+    figs = figures.write_figures(sections["blog"]["pages"], CHARTS, ROOT / "assets" / "blog" / "fig")
+    for key, sec in sections.items():
+        if key != "careers":
+            sec.pop("hero", None)
+        for p in sec["pages"]:
+            if key == "blog":
+                if p["url"] in figs:
+                    p["hero"] = (figs[p["url"]], "Chart preview: " + p["title"])
+                else:
+                    p.pop("hero", None)
+                p["fig_only"] = True
+            elif key != "careers":
+                p.pop("hero", None)
     fsecs, fpages = load_fr()
     FR_URLS.update(fpages); FR_URLS.update(fsecs); FR_URLS.add("/")
     urls = []

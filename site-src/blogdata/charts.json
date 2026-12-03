@@ -1909,5 +1909,32 @@
   "source": "OpenAlex (CC0), queried 3 Dec 2026",
   "csv": "/assets/blog/data/openalex_governance.csv",
   "note": "2026 counts are to early December and still growing as indexing catches up. Phrase matches only; related wording is not counted."
+ },
+ "law_approach": {
+  "type": "hbar",
+  "title": "How the 31 jurisdictions we track govern AI",
+  "x": [
+   "Comprehensive AI law",
+   "Framework or promotion law",
+   "Targeted AI rules",
+   "Existing law and guidance",
+   "Comprehensive bill pending"
+  ],
+  "series": [
+   {
+    "name": "Jurisdictions",
+    "values": [
+     7,
+     2,
+     9,
+     12,
+     1
+    ]
+   }
+  ],
+  "y": "Jurisdictions",
+  "source": "ALENZA CODES World library, 3 Dec 2026",
+  "csv": "/assets/blog/data/law_approach.csv",
+  "note": "EU member states are counted under comprehensive law because the EU AI Act applies to them directly."
  }
 }
