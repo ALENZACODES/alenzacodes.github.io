@@ -525,10 +525,25 @@ def render_page_fr(p, fp, sec, fsec):
     return en_marker(localize(out))
 
 def render_section_fr(sec, fsec):
-    cards = "".join(
-        f'<a class="tile" href="{q["url"]}">' + (f'<img src="{q["hero"][0]}" alt="" loading="lazy">' if q.get("hero") else "") +
-        f'<h3>{esc(FR_PAGES[q["url"]]["title"])}</h3><p>{esc(FR_PAGES[q["url"]]["summary"])}</p></a>'
-        for q in sec["pages"] if q["url"] in FR_URLS)
+    def item(q):
+        f = FR_PAGES[q["url"]]
+        img = f'<img src="{q["hero"][0]}" alt="" loading="lazy">' if q.get("hero") else ""
+        return f'<a class="{"tile" if img else "row"}" href="{q["url"]}">{img}<h3>{esc(f["title"])}</h3><p>{esc(f["summary"])}</p></a>'
+    def block(ps):
+        if not ps:
+            return ""
+        t = len(ps) > 1 and all(q.get("hero") for q in ps)
+        return f'<div class="{"tiles" if t else "rows"}">' + "".join(item(q) for q in ps) + "</div>"
+    done = [q for q in sec["pages"] if q["url"] in FR_URLS]
+    gmap = fsec.get("groups") or {}
+    blocks = ""
+    if gmap and sec.get("groups"):
+        for g in sec["groups"]:
+            ps = [q for q in done if q.get("group") == g]
+            if ps:
+                blocks += f'<h2 class="gh">{esc(gmap.get(g, g))}</h2>' + block(ps)
+    else:
+        blocks = block(done)
     rest = [q for q in sec["pages"] if q["url"] not in FR_URLS]
     more = ""
     if rest:
@@ -539,8 +554,8 @@ def render_section_fr(sec, fsec):
     out += f"""<main id="main" class="wrap page">
 {crumbs([(fsec["title"], None)], "fr")}
 <header class="sechead"><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
-{hero}<div class="prose wide">{md(fsec.get("intro", ""))}</div>
-<div class="tiles">{cards}</div>
+{hero}<div class="prose wide secintro">{md(fr_typo(fsec.get("intro", "")))}</div>
+{blocks}
 {more}
 </main>"""
     return en_marker(localize(out + footer("fr")))
@@ -567,7 +582,7 @@ def render_home_fr(sections, allpages):
 </main>"""
     return en_marker(localize(out + footer("fr")))
 
-FR_SECTION_NAMES = {"healthcare": "Conformité de l'IA en santé", "studio": "Studio", "services": "Services"}
+FR_SECTION_NAMES = {"healthcare": "Conformité de l'IA en santé", "studio": "Studio", "services": "Services", "careers": "Carrières", "method": "Méthode ouverte", "watch": "Veille IA", "world": "Lois sur l'IA dans le monde", "frameworks": "Cadres et normes", "guides": "Guides de gouvernance", "glossary": "Glossaire", "risks": "Fiches de risques", "tools": "Répertoire d'outils", "researchers": "Chercheurs", "institutes": "Instituts", "procurement": "Approvisionnement", "sources": "Nos sources", "interactive": "Outils interactifs", "blog": "Analyses"}
 FR_SECTIONS, FR_PAGES = {}, {}
 
 def build_fr(sections, allpages, urls):

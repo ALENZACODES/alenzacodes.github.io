@@ -53,8 +53,13 @@ body="""
 | **Location** | Toronto, Ontario, Canada |
 | **Ownership** | Canadian-owned small business |
 | **Founded** | 2024 |
+| **Founder** | John Khan |
 | **Contact** | [john@alenza.dev](mailto:john@alenza.dev) |
 | **Relevant NAICS codes** | 541512 (Computer systems design services); 541690 (Other scientific and technical consulting services); 541715 (Research and development in the physical, engineering and life sciences) |
+
+## Founder
+
+ALENZA CODES is led by its founder, John Khan, who takes part in every engagement. He brings graduate training in data science and artificial intelligence, a long career in business and finance, and years of service on accessibility and disability boards in Ontario. He holds the CIM designation and the AMD ROCm Certified Associate credential.
 
 ## Core capabilities
 

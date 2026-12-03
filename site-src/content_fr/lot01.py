@@ -201,8 +201,13 @@ body="""
 | **Emplacement** | Toronto (Ontario), Canada |
 | **Propriété** | Petite entreprise de propriété canadienne |
 | **Fondation** | 2024 |
+| **Fondateur** | John Khan |
 | **Contact** | [john@alenza.dev](mailto:john@alenza.dev) |
 | **Codes SCIAN pertinents** | 541512 (Conception de systèmes informatiques et services connexes); 541690 (Autres services de conseils scientifiques et techniques); 541715 (Recherche et développement en sciences physiques, en génie et en sciences de la vie) |
+
+## Fondateur
+
+ALENZA CODES est dirigée par son fondateur, John Khan, qui participe à chaque mandat. Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario. Il détient le titre CIM et le titre AMD ROCm Certified Associate.
 
 ## Capacités principales
 
