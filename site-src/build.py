@@ -55,7 +55,8 @@ MD = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list"])
 
 def md(text):
     MD.reset()
-    return MD.convert(text.strip())
+    # Tables scroll sideways on narrow screens, so keyboard users must be able to focus them.
+    return MD.convert(text.strip()).replace("<table>", '<table tabindex="0">')
 
 def esc(s):
     return html.escape(s, quote=True)
