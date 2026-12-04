@@ -27,7 +27,7 @@ EN_UI = {
              ("People", [("Researchers", "/researchers/"), ("Institutes", "/institutes/"), ("Founder's outlook", "/outlook/"), ("Careers", "/careers/")]),
              ("Work with us", [("Services", "/services/"), ("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
     "fine": "Information on this site is general and educational. It is not legal, medical, regulatory or financial advice. Every page links to its official sources; confirm against them before relying on it.",
-    "legal": "Disclaimer &amp; privacy", "a11y": "Accessibility", "sitemap": "Site map",
+    "legal": "Disclaimer &amp; privacy", "a11y": "Accessibility", "corr": "Corrections", "sitemap": "Site map",
     "company": "ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026",
 }
 FR_UI = {
@@ -41,7 +41,7 @@ FR_UI = {
              ("Personnes", [("Chercheurs", "/researchers/"), ("Instituts", "/institutes/"), ("Vision du fondateur", "/outlook/"), ("Carrières", "/careers/")]),
              ("Travailler avec nous", [("Services", "/services/"), ("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
     "fine": "L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier. Chaque page renvoie à ses sources officielles; vérifiez-les avant de vous y fier.",
-    "legal": "Avis et confidentialité", "a11y": "Accessibilité", "sitemap": "Plan du site",
+    "legal": "Avis et confidentialité", "a11y": "Accessibilité", "corr": "Corrections", "sitemap": "Plan du site",
     "company": "ALENZA CODES est un studio de 2846352 Ontario Inc., Toronto (Ontario), Canada. &copy; 2026",
 }
 
@@ -144,7 +144,7 @@ def footer(lang="en"):
     return f"""
 <footer class="foot"><div class="wrap">
   <div class="fcols">{cols}</div>
-  <p class="fine">{T["fine"]} <a href="/legal/">{T["legal"]}</a> · <a href="/accessibility/">{T["a11y"]}</a> · <a href="/sitemap/">{T["sitemap"]}</a></p>
+  <p class="fine">{T["fine"]} <a href="/legal/">{T["legal"]}</a> · <a href="/accessibility/">{T["a11y"]}</a> · <a href="/corrections/">{T["corr"]}</a> · <a href="/sitemap/">{T["sitemap"]}</a></p>
   <p class="fine">{T["company"]}</p>
 </div></footer>
 </body>
@@ -182,7 +182,7 @@ def render_blog(sec):
     out = head(sec["title"], sec["summary"], sec["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], None)])}
-<header class="sechead"><h1>Analysis and commentary</h1><p class="deck">Original analysis of AI governance, built on public records and open data. Every chart can be explored, and its data downloaded.</p></header>
+<header class="sechead"><h1>Analysis and commentary</h1><p class="deck">Original analysis of AI governance, built on public records and open data, written by John Khan, founder of ALENZA CODES. Every chart can be explored, and its data downloaded.</p></header>
 <a class="lead" href="{lead["url"]}"><img src="{lead["hero"][0]}" alt="{esc(lead["hero"][1])}"><div><h3>{esc(lead["title"])}</h3><p>{esc(lead["summary"])}</p></div></a>
 <h2 class="gh">Analysis</h2>
 <div class="tiles">{"".join(tile(p) for p in rest)}</div>
@@ -205,6 +205,15 @@ def chart_html(cid):
             f'<script type="application/json" class="chart-data">{data}</script>{note}'
             f'<p class="chart-src">Source: {esc(c["source"])}{dl} · <button type="button" class="tbl">Show data table</button></p>'
             f'<div class="chart-table" hidden></div></figure>')
+
+AUTHOR_EN = ('<aside class="author"><p><strong>John Khan</strong> founded ALENZA CODES in 2024 and writes its analysis. '
+             'He brings graduate training in data science and artificial intelligence, a long career in business and finance, '
+             'and years of service on accessibility and disability boards in Ontario. '
+             '<a href="/capability-statement/#founder">More about the founder</a> · <a href="mailto:john@alenza.dev">john@alenza.dev</a></p></aside>')
+AUTHOR_FR = ('<aside class="author"><p><strong>John Khan</strong> a fondé ALENZA CODES en 2024 et rédige ses analyses. '
+             "Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, "
+             "et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario. "
+             '<a href="/capability-statement/#fondateur">En savoir plus sur le fondateur</a> · <a href="mailto:john@alenza.dev">john@alenza.dev</a></p></aside>')
 
 def about_analysis(p, body):
     """Method, data, code, citation and corrections for an analysis piece."""
@@ -239,7 +248,7 @@ def render_page(p, sec, allpages):
         src_html = '<section class="sources"><h2>Sources</h2><ol>' + "".join(
             f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a></li>' for n, u in sources) + "</ol></section>"
     if p.get("section") == "blog":
-        src_html = about_analysis(p, body) + src_html
+        src_html = AUTHOR_EN + about_analysis(p, body) + src_html
     rel = []
     for r in p.get("related") or []:
         if r in allpages:
@@ -268,7 +277,7 @@ def render_page(p, sec, allpages):
 <div class="layout"><article class="prose{" app" if p.get("section") == "interactive" else ""}">
 <h1>{esc(p["title"])}</h1>
 <p class="deck">{esc(p["summary"])}</p>
-{f'<p class="meta">Published {REVIEWED}. {mins}-minute read.</p>' if p.get("section") == "blog" else ""}
+{f'<p class="meta">By <a href="/capability-statement/#founder">John Khan</a>. Published {REVIEWED}. {mins}-minute read.</p>' if p.get("section") == "blog" else ""}
 {f'<img class="sechero" src="{p["hero"][0]}" alt="{esc(p["hero"][1])}">' if p.get("hero") and not p.get("fig_only") and p.get("section") != "interactive" else ""}
 {note}
 {body}
@@ -308,6 +317,7 @@ def render_section(sec):
 <header class="sechead"><h1>{esc(sec["title"])}</h1><p class="deck">{esc(sec["summary"])}</p></header>
 <div class="prose wide secintro">{intro}</div>{hero}
 {blocks}
+{f'<div class="prose wide secoutro">{md(sec["outro"])}</div>' if sec.get("outro") else ""}
 </main>"""
     return out + footer()
 
@@ -408,6 +418,7 @@ def main():
     for p in sections["blog"]["pages"]:
         if not p.get("hero") and p["url"] in figs:
             p["hero"] = (figs[p["url"]], "Chart preview: " + p["title"])
+    write_ics(sections)
     fsecs, fpages = load_fr()
     fpages.update(generated_fr())
     FR_URLS.update(fpages); FR_URLS.update(fsecs); FR_URLS.add("/")
@@ -507,6 +518,39 @@ Chaque semaine, nous parcourons tous les avis d'appel d'offres ouverts publiés 
 """)
     return out
 
+def write_ics(sections):
+    """Subscribable feed of the dated rows in the compliance calendar."""
+    from datetime import datetime, timedelta
+    cal = next(p for p in sections["watch"]["pages"] if p.get("slug") == "calendar")
+    ev = []
+    for line in cal["body"].splitlines():
+        m = re.match(r"\|\s*(\d{1,2} \w{3} \d{4})\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$", line)
+        if not m:
+            continue
+        d = datetime.strptime(m.group(1), "%d %b %Y").date()
+        link = re.search(r"\]\((/[^)]+)\)", m.group(3))
+        text = re.sub(r"\s*\[Details\]\([^)]+\)", "", m.group(3)).replace("*", "")
+        url = "https://alenza.dev" + (link.group(1) if link else "/watch/calendar/")
+        esc_ = lambda t: t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+        uid = f"{d:%Y%m%d}-{re.sub(r'[^a-z0-9]+', '-', m.group(2).lower()).strip('-')}@alenza.dev"
+        ev.append("\r\n".join([
+            "BEGIN:VEVENT", f"UID:{uid}", "DTSTAMP:20261204T000000Z",
+            f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
+            f"SUMMARY:{esc_(m.group(2) + ': ' + text)[:220]}", f"DESCRIPTION:{esc_(text)} Details: {url}", f"URL:{url}",
+            "TRANSP:TRANSPARENT", "END:VEVENT"]))
+    body = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ALENZA CODES//AI compliance calendar//EN",
+                         "CALSCALE:GREGORIAN", "X-WR-CALNAME:AI compliance dates (ALENZA CODES)", *ev, "END:VCALENDAR"]) + "\r\n"
+    def fold(line):  # RFC 5545: lines longer than 75 octets continue with a leading space
+        out, cur = [], ""
+        for ch in line:
+            if len((cur + ch).encode()) > 74:
+                out.append(cur); cur = " "
+            cur += ch
+        return "\r\n".join(out + [cur])
+    body = "\r\n".join(fold(l) for l in body.split("\r\n"))
+    (ROOT / "assets" / "alenza-ai-deadlines.ics").write_text(body, newline="")
+    return len(ev)
+
 def load_fr():
     import importlib.util
     secs, pages = {}, {}
@@ -582,10 +626,11 @@ def render_page_fr(p, fp, sec, fsec):
 <div class="layout"><article class="prose{" app" if p.get("section") == "interactive" else ""}">
 <h1>{esc(fp["title"])}</h1>
 <p class="deck">{esc(fp["summary"])}</p>
-<p class="meta"><a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
+<p class="meta">{'Par <a href="/capability-statement/#fondateur">John Khan</a>. Publié le 3 déc. 2026. ' + str(mins) + ' minutes de lecture. ' if p.get("section") == "blog" else ""}<a href="{p["url"]}" data-keep hreflang="en" lang="en">English version</a></p>
 {hero}
 {note}
 {body}
+{AUTHOR_FR if p.get("section") == "blog" else ""}
 {src_html}
 <p class="trnote">Cette page est une traduction de la version anglaise. En cas d'écart, la version anglaise fait foi. Les liens marqués « en anglais » mènent à des pages qui ne sont pas encore traduites.</p>
 </article>{side}</div>
@@ -634,6 +679,7 @@ def render_section_fr(sec, fsec):
 <header class="sechead"><h1>{esc(fsec["title"])}</h1><p class="deck">{esc(fsec["summary"])}</p></header>
 {hero}<div class="prose wide secintro">{md(fr_typo(fsec.get("intro", "")))}</div>{glance_fr}
 {blocks}
+{f'<div class="prose wide secoutro">{md(fr_typo(fsec["outro"]))}</div>' if fsec.get("outro") else ""}
 {more}
 </main>"""
     return en_marker(localize(out + footer("fr")))

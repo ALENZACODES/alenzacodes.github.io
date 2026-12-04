@@ -264,7 +264,7 @@ p{text-wrap:pretty}
 .enlist li{margin:.35em 0}
 @media (max-width:700px){.enlist{columns:1}}
 
-@media print{.bar,.side,.foot,.related,.mnav{display:none}.prose{font-size:12pt}}
+@media print{.sechero,.bar,.side,.foot,.related,.mnav,.crumbs,.skip,.trnote,.pdfdl,.meta{display:none!important}.prose{font-size:10pt;max-width:none}.prose p,.prose li{line-height:1.45}.layout{display:block}.wrap{padding:0;max-width:none}h1{font-size:22pt;margin-top:0}.prose h2{break-after:avoid;margin-top:16pt}.prose table{font-size:9.5pt}.prose tr{break-inside:avoid}a{color:inherit}}
 .figure .chart{border-top:0;padding-top:0}
 .figure .chart figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -317,3 +317,19 @@ p{text-wrap:pretty}
 .worked .cos li{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;font-weight:600;color:var(--ink);font-variation-settings:"opsz" 36;white-space:nowrap}
 .worked p{color:var(--ink-3);margin:18px auto 0;font-size:.95rem}
 @media (max-width:640px){.worked .cos{gap:10px 24px}.worked .cos li{font-size:1.15rem}}
+
+/* Start-here doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0}
+.doors a{display:block;padding:20px 22px 22px 0;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule);margin-right:22px}
+.doors a:last-child{border-right:0;margin-right:0}
+.doors strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.2rem;font-weight:600;margin-bottom:4px}
+.doors span{color:var(--ink-2);font-size:.95rem}
+.doors a:hover strong,.doors a:focus-visible strong{color:var(--signal-2,#07535a);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.doors{grid-template-columns:1fr}.doors a{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding:16px 0}}
+.sig{margin:22px 0 6px;font-size:1.05rem}
+/* Author note on analysis */
+.author{border-top:1px solid var(--rule);margin:40px 0 0;padding-top:18px;color:var(--ink-2);font-size:.97rem}
+.author strong{color:var(--ink)}
+/* Section closing material */
+.secoutro{margin-top:48px}
+.secoutro table td{vertical-align:top}

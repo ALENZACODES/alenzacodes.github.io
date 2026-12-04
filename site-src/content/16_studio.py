@@ -57,7 +57,9 @@ body="""
 | **Contact** | [john@alenza.dev](mailto:john@alenza.dev) |
 | **Relevant NAICS codes** | 541512 (Computer systems design services); 541690 (Other scientific and technical consulting services); 541715 (Research and development in the physical, engineering and life sciences) |
 
-## Founder
+<p class="pdfdl"><a href="/assets/alenza-capability-statement.pdf" download>Download this capability statement (PDF)</a></p>
+
+## Founder {#founder}
 
 ALENZA CODES is led by its founder, John Khan, who takes part in every engagement. He brings graduate training in data science and artificial intelligence, a long career in business and finance, and years of service on accessibility and disability boards in Ontario. He holds the CIM designation and the AMD ROCm Certified Associate credential.
 
@@ -98,6 +100,22 @@ A public [sample assessment report](/services/sample-report/), our open [assessm
 ## Company documents
 
 Registration numbers, insurance certificates and other procurement documents are available on request.
+""", sources=[]),
+
+dict(url="/corrections/", slug="corrections", title="Corrections log", short="Corrections", tag="Studio",
+summary="Every material correction to our analysis, briefings and reference pages, with the date and what changed.",
+body="""
+When we get something wrong, we fix it in the open. A material correction is one that changes a fact, a number, a date, a legal status or a conclusion. Each one is listed here and noted at the end of the page it affects. We do not count spelling, wording or layout changes.
+
+We started this public log on 4 December 2026.
+
+| Date | Page | What changed |
+|---|---|---|
+| | | No material corrections yet. |
+
+## Report an error
+
+Email [john@alenza.dev](mailto:john@alenza.dev) with the page, the error and, if you have it, the source that shows the correct information. We reply to every report and correct confirmed errors promptly.
 """, sources=[]),
 
 dict(url="/accessibility/", slug="accessibility", title="Accessibility statement", short="Accessibility", tag="Studio",

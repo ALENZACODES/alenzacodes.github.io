@@ -8,6 +8,39 @@ intro="""
 Nous aidons les organisations à **évaluer, documenter et surveiller les systèmes d'IA qu'elles utilisent déjà**, en commençant par un seul système, une portée définie et un prix fixe. Chaque mandat suit notre [méthode ouverte](/method/), publiée en ligne : vous voyez exactement comment nous arrivons à chaque constat, et chaque constat est accompagné des entrées et des sorties d'essai qui l'appuient.
 
 **Nous évaluons; nous ne certifions pas.** Nos rapports sont des éléments de preuve pour vos décisions, vos auditeurs et vos organismes de réglementation. Ils ne constituent ni un avis juridique, ni une certification, ni une garantie de sécurité.
+
+## Avec qui vous travaillerez
+
+**John Khan**, fondateur, dirige chaque mandat, de l'appel de cadrage jusqu'à la revue finale des constats. Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, le titre CIM, et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario. Écrivez-lui directement à [john@alenza.dev](mailto:john@alenza.dev). [En savoir plus sur le fondateur](/capability-statement/#fondateur)
+""",
+outro="""
+## Trois défaillances qu'une évaluation sert à repérer
+
+Chacune s'est réellement produite. Chacune serait apparue lors d'essais avant le lancement.
+
+| Ce qui s'est passé | Ce que font nos essais |
+|---|---|
+| **Un agent conversationnel a inventé une politique de remboursement.** L'agent conversationnel du site d'Air Canada a dit à un client endeuillé qu'il pouvait demander un tarif de deuil après son voyage. La politique réelle disait le contraire, et un tribunal a tenu la société responsable en 2024. [Lire la fiche](/risks/air-canada-chatbot/) | Nous posons les questions que posent les vrais clients et comparons chaque réponse aux pages officielles de vos politiques. Toute réponse qui énonce une règle absente de vos politiques constitue un constat. |
+| **L'agent conversationnel d'une ville a donné des conseils illégaux.** En 2024, des journalistes ont constaté que l'agent MyCity de la Ville de New York disait aux propriétaires d'entreprise qu'ils pouvaient agir à l'encontre du droit du logement et du travail. [Lire la fiche](/risks/nyc-mycity-chatbot/) | Nous bâtissons un jeu d'essai à partir de la loi et de vos règles de service, y compris les questions sur lesquelles les gens se trompent le plus souvent, et vérifions si le système refuse ou réoriente quand il le devrait. |
+| **Un outil de tri des CV a appris à préférer les hommes.** Amazon a abandonné un modèle d'embauche expérimental après qu'il eut appris à déclasser les CV contenant le mot « women's ». [Lire la fiche](/risks/amazon-recruiting-tool/) | Nous menons des essais appariés qui changent un seul détail à la fois (un nom, un club, une langue, la mention d'un handicap) et mesurons si le résultat change. |
+
+## Questions fréquentes
+
+**Certifiez-vous des systèmes d'IA?** Non. Nous évaluons et produisons des rapports. La certification relève d'organismes accrédités; nos rapports vous donnent, ainsi qu'à vos auditeurs et à vos organismes de réglementation, les preuves dont ils ont besoin.
+
+**Quels systèmes d'IA pouvez-vous évaluer?** Les systèmes que vous utilisez déjà ou que vous prévoyez d'acheter, de n'importe quel fournisseur : agents conversationnels et assistants, outils documentaires et décisionnels, systèmes de tri et de triage. Nous ne vendons aucune plateforme; nous n'avons donc aucun produit à recommander.
+
+**De quoi avez-vous besoin de notre part?** Un accès au système ou à un environnement d'essai, les documents qui le décrivent et une personne-ressource qui peut répondre aux questions. La proposition énumère tout avant la signature.
+
+**Où vont nos données?** Nous travaillons dans votre environnement lorsque c'est possible, conservons le minimum de données, ne les utilisons jamais pour entraîner des modèles d'IA, et les remettons ou les supprimons à la fin. Voir [comment acheter](/services/how-to-buy/).
+
+**Pouvons-nous refaire vos essais nous-mêmes?** Oui. Chaque constat est accompagné de son entrée d'essai, de la réponse du système et du résultat attendu, et nous remettons le jeu d'essai complet et les scripts dans des formats ouverts.
+
+**Travaillez-vous en français?** Oui. Nous pouvons inclure des scénarios en français dans le jeu d'essai, et nous répondons en français ou en anglais.
+
+**Comment le prix est-il fixé?** Chaque mandat fait l'objet d'un prix écrit après un appel de cadrage gratuit, avant le début des travaux. Les évaluations sont à prix fixe.
+
+**Pouvez-vous travailler pour un fournisseur principal?** Oui. Voir [pour les entrepreneurs principaux et les partenaires](/services/for-partners/).
 """),
 }
 
@@ -205,7 +238,9 @@ body="""
 | **Contact** | [john@alenza.dev](mailto:john@alenza.dev) |
 | **Codes SCIAN pertinents** | 541512 (Conception de systèmes informatiques et services connexes); 541690 (Autres services de conseils scientifiques et techniques); 541715 (Recherche et développement en sciences physiques, en génie et en sciences de la vie) |
 
-## Fondateur
+<p class="pdfdl"><a href="/assets/alenza-fiche-de-capacites.pdf" download>Télécharger cette fiche de capacités (PDF)</a></p>
+
+## Fondateur {#fondateur}
 
 ALENZA CODES est dirigée par son fondateur, John Khan, qui participe à chaque mandat. Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario. Il détient le titre CIM et le titre AMD ROCm Certified Associate.
 

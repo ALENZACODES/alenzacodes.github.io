@@ -28,6 +28,8 @@ Ces dates figurent dans des lois ou des orientations officielles en date de notr
 | 2 août 2028 | Union européenne | Les obligations du haut risque s'appliquent à l'IA intégrée à des produits réglementés (annexe I), dont de nombreux dispositifs médicaux. [Détails](/healthcare/eu-ai-act-and-mdr/) |
 | 2 août 2030 | Union européenne | Les systèmes d'IA à haut risque utilisés par les autorités publiques doivent être conformes. [Détails](/frameworks/eu-ai-act-timeline/) |
 
+**Ajoutez ces dates à votre propre calendrier :** [téléchargez le fichier de calendrier (.ics)](/assets/alenza-ai-deadlines.ics). Il fonctionne avec Outlook, Google Agenda et Calendrier d'Apple; chaque événement renvoie à sa page sur ce site. Les intitulés des événements sont en anglais.
+
 ## Comment utiliser ce calendrier
 
 - **Partez de la date et remontez le temps.** Un système à haut risque exige de la documentation, des essais et un système qualité des mois avant l'échéance, pas le jour même.
