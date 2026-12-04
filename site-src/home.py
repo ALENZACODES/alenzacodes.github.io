@@ -52,6 +52,12 @@ def render(sections, head, footer, md, esc, card, reviewed, chart_html=None, cha
   </div>
 </section>
 
+<section class="sec worked" aria-labelledby="worked-h">
+  <h2 id="worked-h">Where our team has worked</h2>
+  <ul class="cos"><li>Google</li><li>Intel</li><li>Boeing</li><li>Disney</li><li>Meta</li><li>Siemens</li><li>Accenture</li><li>Tesla</li><li>IBM</li><li>Johnson &amp; Johnson</li></ul>
+  <p>Our people bring experience from engineering, health and technology companies.</p>
+</section>
+
 <section class="sec">
   <div class="sechd"><div><h2>What changed</h2><p>Recent legal and policy changes, each linked to the official text.</p></div><a class="more" href="/watch/">All briefings</a></div>
   <ul class="ledger">{ledger}</ul>
@@ -174,6 +180,12 @@ def render_fr(sections, fr_pages, head, footer, esc, chart_html, charts, fr_typo
     {chart_html("fr_monthly")}
     <p class="label" style="margin-top:6px">Graphique en anglais pour le moment.</p>
   </div>
+</section>
+
+<section class="sec worked" aria-labelledby="worked-h">
+  <h2 id="worked-h">Là où notre équipe a travaillé</h2>
+  <ul class="cos"><li>Google</li><li>Intel</li><li>Boeing</li><li>Disney</li><li>Meta</li><li>Siemens</li><li>Accenture</li><li>Tesla</li><li>IBM</li><li>Johnson &amp; Johnson</li></ul>
+  <p>Notre équipe apporte une expérience acquise dans des entreprises d'ingénierie, de santé et de technologie.</p>
 </section>
 
 <section class="sec">

@@ -309,3 +309,11 @@ p{text-wrap:pretty}
 .about cite{font-style:italic}
 @media (max-width:640px){.about dl{grid-template-columns:1fr;gap:2px}.about dd{margin-bottom:12px}}
 .about + .sources{margin-top:28px}
+
+/* Where our team has worked */
+.worked{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 0 30px;text-align:center}
+.worked h2{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.95rem;font-weight:600;color:var(--ink-2);margin:0 0 18px;letter-spacing:0}
+.worked .cos{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;max-width:1140px}
+.worked .cos li{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;font-weight:600;color:var(--ink);font-variation-settings:"opsz" 36;white-space:nowrap}
+.worked p{color:var(--ink-3);margin:18px auto 0;font-size:.95rem}
+@media (max-width:640px){.worked .cos{gap:10px 24px}.worked .cos li{font-size:1.15rem}}
