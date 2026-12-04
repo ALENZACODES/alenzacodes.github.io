@@ -10,7 +10,7 @@ Chaque article repose sur des **données réelles et citables** : les registres 
 
 La série mensuelle revient sur 2026. Chaque article indique le mois qu'il couvre et sa date de publication.
 
-Les graphiques et le code d'analyse sont pour le moment en anglais.
+Les analyses sont rédigées par John Khan, fondateur d'ALENZA CODES. Les graphiques et le code d'analyse sont pour le moment en anglais.
 """),
 }
 

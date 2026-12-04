@@ -1,0 +1,95 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ALENZA CODES//AI compliance calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:AI compliance dates (ALENZA CODES)
+BEGIN:VEVENT
+UID:20270101-colorado-usa@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Colorado\, USA: SB 26-189 (automated decision-making technology) t
+ akes effect\, replacing the 2024 Colorado AI Act.
+DESCRIPTION:SB 26-189 (automated decision-making technology) takes effect\
+ , replacing the 2024 Colorado AI Act. Details: https://alenza.dev/world/c
+ olorado/
+URL:https://alenza.dev/world/colorado/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-new-york-usa@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:New York\, USA: The RAISE Act's frontier-model transparency duties
+  take effect.
+DESCRIPTION:The RAISE Act's frontier-model transparency duties take effect
+ . Details: https://alenza.dev/watch/new-york-raise-act-final/
+URL:https://alenza.dev/watch/new-york-raise-act-final/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-california-usa@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:California\, USA: Automated decision-making technology (ADMT) requ
+ irements under the CCPA regulations begin to apply.
+DESCRIPTION:Automated decision-making technology (ADMT) requirements under
+  the CCPA regulations begin to apply. Details: https://alenza.dev/world/c
+ alifornia/
+URL:https://alenza.dev/world/california/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270802-european-union@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:European Union: General-purpose AI models placed on the market bef
+ ore 2 August 2025 must comply with the AI Act.
+DESCRIPTION:General-purpose AI models placed on the market before 2 August
+  2025 must comply with the AI Act. Details: https://alenza.dev/frameworks
+ /eu-ai-act-gpai/
+URL:https://alenza.dev/frameworks/eu-ai-act-gpai/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271202-european-union@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:European Union: High-risk obligations apply to stand-alone (Annex 
+ III) AI systems such as hiring\, credit and education tools.
+DESCRIPTION:High-risk obligations apply to stand-alone (Annex III) AI syst
+ ems such as hiring\, credit and education tools. Details: https://alenza.
+ dev/frameworks/eu-ai-act-high-risk/
+URL:https://alenza.dev/frameworks/eu-ai-act-high-risk/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280802-european-union@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20280802
+DTEND;VALUE=DATE:20280803
+SUMMARY:European Union: High-risk obligations apply to AI in regulated pro
+ ducts (Annex I)\, including many medical devices.
+DESCRIPTION:High-risk obligations apply to AI in regulated products (Annex
+  I)\, including many medical devices. Details: https://alenza.dev/healthc
+ are/eu-ai-act-and-mdr/
+URL:https://alenza.dev/healthcare/eu-ai-act-and-mdr/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300802-european-union@alenza.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20300802
+DTEND;VALUE=DATE:20300803
+SUMMARY:European Union: High-risk AI systems used by public authorities mu
+ st be in compliance.
+DESCRIPTION:High-risk AI systems used by public authorities must be in com
+ pliance. Details: https://alenza.dev/frameworks/eu-ai-act-timeline/
+URL:https://alenza.dev/frameworks/eu-ai-act-timeline/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

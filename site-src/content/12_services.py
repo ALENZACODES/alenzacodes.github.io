@@ -5,6 +5,39 @@ SECTION = {
 We help organisations **assess, document and monitor the AI systems they already use**, starting with one system, a fixed scope and a fixed price. Every engagement follows our published [open method](/method/), so you can see exactly how we reach each finding, and every finding comes with the test inputs and outputs that support it.
 
 **We assess; we do not certify.** Our reports are evidence for your decisions, your auditors and your regulators. They are not a legal opinion, a certification or a guarantee of safety.
+
+## Who you will work with
+
+**John Khan**, founder, leads every engagement from the scoping call to the final findings review. He brings graduate training in data science and artificial intelligence, a long career in business and finance, the CIM designation, and years on accessibility and disability boards in Ontario. Write to him directly at [john@alenza.dev](mailto:john@alenza.dev). [More about the founder](/capability-statement/#founder)
+""",
+    "outro": """
+## Three failures an assessment is built to catch
+
+Each of these happened. Each would have shown up in testing before launch.
+
+| What happened | What our testing does about it |
+|---|---|
+| **A chatbot invented a refund policy.** Air Canada's website chatbot told a grieving customer he could claim a bereavement fare after travel. The real policy said otherwise, and a tribunal held the airline liable in 2024. [Read the brief](/risks/air-canada-chatbot/) | We ask the questions real customers ask and score every answer against your official policy pages. Any answer that states a rule your policies do not contain is a finding. |
+| **A city chatbot gave unlawful advice.** In 2024, reporters found that New York City's MyCity chatbot told business owners they could do things that break housing and labour law. [Read the brief](/risks/nyc-mycity-chatbot/) | We build a test set from the law and your service rules, include the questions people get wrong most often, and check whether the system refuses or refers when it should. |
+| **A résumé screener learned to prefer men.** Amazon dropped an experimental hiring model after it learned to downgrade résumés containing the word "women's". [Read the brief](/risks/amazon-recruiting-tool/) | We run paired tests that change one detail at a time (a name, a club, a language, a disability disclosure) and measure whether the outcome moves. |
+
+## Common questions
+
+**Do you certify AI systems?** No. We assess and report. Certification is done by accredited bodies; our reports give you, your auditors and your regulators the evidence they need.
+
+**Which AI systems can you assess?** Systems you already use or plan to buy, from any vendor: chatbots and assistants, document and decision tools, screening and triage systems. We do not sell a platform, so we have no product to recommend.
+
+**What do you need from us?** Access to the system or a test environment, the documents that describe it, and a contact who can answer questions. The proposal lists everything before you sign.
+
+**Where does our data go?** We work in your environment where possible, keep the minimum data, never use it to train AI models, and return or delete it at the end. See [how to buy](/services/how-to-buy/).
+
+**Can we rerun your tests ourselves?** Yes. Every finding comes with its test input, the system's output and the expected result, and we hand over the full test set and scripts in open formats.
+
+**Do you work in French?** Yes. We can include French-language scenarios in the test set, and we reply in English or French.
+
+**How is the price set?** Each engagement is priced in writing after a free scoping call, before any work starts. Assessments are fixed price.
+
+**Can you work under a larger supplier?** Yes. See [for prime contractors and partners](/services/for-partners/).
 """,
 }
 
@@ -238,7 +271,19 @@ P("how-to-buy", "How to buy", "Scope, responsibilities, data handling, completio
 ## Insurance, security and paperwork
 
 Ask us during scoping about insurance, security screening and vendor registration requirements for your organisation. See our [capability statement](/capability-statement/).
-"""),
+
+## For federal government buyers
+
+- **Where contracts are posted.** CanadaBuys is the official source for Government of Canada tender and award notices. Notices and solicitation documents are free and can be read without registering.
+- **Small purchases.** Procurement Assistance Canada notes that for low dollar value purchases, below $25,000 for goods and $40,000 for services, suppliers may approach departments and agencies directly. Check your own organisation's rules.
+- **Before a contract is awarded.** The government asks suppliers for a CRA business number and a SAP Business Network account. Some departments, such as Shared Services Canada, add their own registration step.
+- **Free help for everyone.** Procurement Assistance Canada offers free seminars and personalised help; its National InfoLine is 1-800-811-1148.
+
+Tell us which route applies to your purchase, and we will confirm in writing, before any agreement, that we meet its requirements.
+""", sources=[("PSPC: Electronic procurement (CanadaBuys)","https://www.canada.ca/en/public-services-procurement/services/acquisitions/support-for-businesses/electronic-procurement-transition.html"),
+              ("Procurement Assistance Canada: How the government buys what you sell (seminar notes)","https://www.canada.ca/content/dam/pspc-spac/documents/pac/pac-seminar-notes-how-the-government-buys.docx"),
+              ("Shared Services Canada: Vendor relations","https://www.canada.ca/en/shared-services/services/procurement/vendor-relations.html"),
+              ("Procurement Assistance Canada: Get assistance with procurement","https://www.canada.ca/en/public-services-procurement/services/acquisitions/support-for-businesses/get-assistance.html")]),
 
 P("for-partners", "For prime contractors and partners", "Specialist assessment and testing capacity for larger suppliers, consultancies and advisers.",
 """

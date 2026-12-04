@@ -26,6 +26,8 @@ These dates are written into law or official guidance as of our last review. Dat
 | 2 Aug 2028 | European Union | High-risk obligations apply to AI in regulated products (Annex I), including many medical devices. [Details](/healthcare/eu-ai-act-and-mdr/) |
 | 2 Aug 2030 | European Union | High-risk AI systems used by public authorities must be in compliance. [Details](/frameworks/eu-ai-act-timeline/) |
 
+**Add these dates to your own calendar:** [download the calendar file (.ics)](/assets/alenza-ai-deadlines.ics). It works with Outlook, Google Calendar and Apple Calendar; each event links back to its page here.
+
 ## How to use this calendar
 
 - **Work backwards.** A high-risk system needs documentation, testing and a quality system months before its date, not on it.

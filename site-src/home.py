@@ -52,6 +52,12 @@ def render(sections, head, footer, md, esc, card, reviewed, chart_html=None, cha
   </div>
 </section>
 
+<nav class="doors" aria-label="Start here">
+  <a href="/services/"><strong>I run an AI system</strong><span>Independent testing and assessment, at a fixed price.</span></a>
+  <a href="/procurement/"><strong>I buy for government</strong><span>Open AI tenders, the federal AI Source List and other routes in.</span></a>
+  <a href="/watch/"><strong>I follow AI law</strong><span>Dated briefings, the world law map and the deadline calendar.</span></a>
+</nav>
+
 <section class="sec worked" aria-labelledby="worked-h">
   <h2 id="worked-h">Where our team has worked</h2>
   <ul class="cos"><li>Google</li><li>Intel</li><li>Boeing</li><li>Disney</li><li>Meta</li><li>Siemens</li><li>Accenture</li><li>Tesla</li><li>IBM</li><li>Johnson &amp; Johnson</li></ul>
@@ -77,15 +83,16 @@ def render(sections, head, footer, md, esc, card, reviewed, chart_html=None, cha
 </section>
 
 <section class="sec">
-  <div class="sechd"><div><h2>The library</h2><p>Reference pages on law, standards and practice. Each one links to its official sources.</p></div><a class="more" href="/sitemap/">Every page</a></div>
+  <div class="sechd"><div><h2>The library</h2><p>{sum(counts.values())} pages on law, standards and practice, in one library. Each one links to its official sources.</p></div><a class="more" href="/sitemap/">Every page</a></div>
   <ul class="index">{lib}</ul>
 </section>
 
 <section class="sec split">
   <div>
     <p class="quote">AI should earn trust the way good information always has: by showing its sources, admitting its limits, and staying open to inspection.</p>
-    <p style="color:var(--ink-2);max-width:52ch">Our founder is deeply interested in the future of artificial intelligence, and in keeping AI accountable, open and useful to people as the information age matures.</p>
-    <a class="more" href="/outlook/">Read the founder's outlook</a>
+    <p class="sig"><strong>John Khan</strong>, founder of ALENZA CODES</p>
+    <p style="color:var(--ink-2);max-width:52ch">John leads every engagement himself. He brings graduate training in data science and artificial intelligence, a long career in business and finance, the CIM designation, and years on accessibility and disability boards in Ontario.</p>
+    <p class="actions" style="margin-top:14px"><a class="btn line" href="mailto:john@alenza.dev">Email John</a><a class="more" href="/outlook/">Read the founder's outlook</a></p>
   </div>
   <div class="hire" style="grid-template-columns:1fr;gap:20px">
     <img src="/assets/team-workshop.jpg" alt="A team, including a colleague who uses a wheelchair, working together in a Toronto studio" loading="lazy">
@@ -182,6 +189,12 @@ def render_fr(sections, fr_pages, head, footer, esc, chart_html, charts, fr_typo
   </div>
 </section>
 
+<nav class="doors" aria-label="Par où commencer">
+  <a href="/services/"><strong>J'exploite un système d'IA</strong><span>Des essais et des évaluations indépendants, à prix fixe.</span></a>
+  <a href="/procurement/"><strong>J'achète pour le secteur public</strong><span>Les appels d'offres ouverts en IA, la liste fédérale de fournisseurs en IA et les autres voies d'accès.</span></a>
+  <a href="/watch/"><strong>Je suis le droit de l'IA</strong><span>Des notes datées, la carte des lois et le calendrier des échéances.</span></a>
+</nav>
+
 <section class="sec worked" aria-labelledby="worked-h">
   <h2 id="worked-h">Là où notre équipe a travaillé</h2>
   <ul class="cos"><li>Google</li><li>Intel</li><li>Boeing</li><li>Disney</li><li>Meta</li><li>Siemens</li><li>Accenture</li><li>Tesla</li><li>IBM</li><li>Johnson &amp; Johnson</li></ul>
@@ -207,15 +220,16 @@ def render_fr(sections, fr_pages, head, footer, esc, chart_html, charts, fr_typo
 </section>
 
 <section class="sec">
-  <div class="sechd"><div><h2>La bibliothèque</h2><p>Des pages de référence sur le droit, les normes et la pratique. Chacune renvoie à ses sources officielles.</p></div></div>
+  <div class="sechd"><div><h2>La bibliothèque</h2><p>{sum(counts.values())} pages sur le droit, les normes et la pratique, réunies dans une seule bibliothèque. Chacune renvoie à ses sources officielles.</p></div></div>
   <ul class="index">{lib}</ul>
 </section>
 
 <section class="sec split">
   <div>
     <p class="quote">L'IA devrait gagner la confiance comme l'a toujours fait une bonne information : en montrant ses sources, en reconnaissant ses limites et en restant ouverte à l'examen.</p>
-    <p style="color:var(--ink-2);max-width:52ch">Notre fondateur s'intéresse de près à l'avenir de l'intelligence artificielle, et à ce qu'elle demeure responsable, ouverte et utile aux gens à mesure que l'ère de l'information évolue.</p>
-    <a class="more" href="/outlook/">Lire la vision du fondateur</a>
+    <p class="sig"><strong>John Khan</strong>, fondateur d'ALENZA CODES</p>
+    <p style="color:var(--ink-2);max-width:52ch">John dirige lui-même chaque mandat. Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, le titre CIM, et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario.</p>
+    <p class="actions" style="margin-top:14px"><a class="btn line" href="mailto:john@alenza.dev">Écrire à John</a><a class="more" href="/outlook/">Lire la vision du fondateur</a></p>
   </div>
   <div class="hire" style="grid-template-columns:1fr;gap:20px">
     <img src="/assets/team-workshop.jpg" alt="Une équipe, dont une collègue en fauteuil roulant, travaille ensemble dans un studio de Toronto" loading="lazy">
