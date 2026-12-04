@@ -99,7 +99,7 @@ A public [sample assessment report](/services/sample-report/), our open [assessm
 
 ## Company documents
 
-Registration numbers, insurance certificates and other procurement documents are available on request.
+Tell us which registrations, insurance and security requirements your purchase carries. We confirm in writing, during scoping and before any agreement, what we can provide for that purchase. See [how to buy](/services/how-to-buy/).
 """, sources=[]),
 
 dict(url="/corrections/", slug="corrections", title="Corrections log", short="Corrections", tag="Studio",

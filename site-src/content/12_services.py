@@ -271,7 +271,19 @@ P("how-to-buy", "How to buy", "Scope, responsibilities, data handling, completio
 ## Insurance, security and paperwork
 
 Ask us during scoping about insurance, security screening and vendor registration requirements for your organisation. See our [capability statement](/capability-statement/).
-"""),
+
+## For federal government buyers
+
+- **Where contracts are posted.** CanadaBuys is the official source for Government of Canada tender and award notices. Notices and solicitation documents are free and can be read without registering.
+- **Small purchases.** Procurement Assistance Canada notes that for low dollar value purchases, below $25,000 for goods and $40,000 for services, suppliers may approach departments and agencies directly. Check your own organisation's rules.
+- **Before a contract is awarded.** The government asks suppliers for a CRA business number and a SAP Business Network account. Some departments, such as Shared Services Canada, add their own registration step.
+- **Free help for everyone.** Procurement Assistance Canada offers free seminars and personalised help; its National InfoLine is 1-800-811-1148.
+
+Tell us which route applies to your purchase, and we will confirm in writing, before any agreement, that we meet its requirements.
+""", sources=[("PSPC: Electronic procurement (CanadaBuys)","https://www.canada.ca/en/public-services-procurement/services/acquisitions/support-for-businesses/electronic-procurement-transition.html"),
+              ("Procurement Assistance Canada: How the government buys what you sell (seminar notes)","https://www.canada.ca/content/dam/pspc-spac/documents/pac/pac-seminar-notes-how-the-government-buys.docx"),
+              ("Shared Services Canada: Vendor relations","https://www.canada.ca/en/shared-services/services/procurement/vendor-relations.html"),
+              ("Procurement Assistance Canada: Get assistance with procurement","https://www.canada.ca/en/public-services-procurement/services/acquisitions/support-for-businesses/get-assistance.html")]),
 
 P("for-partners", "For prime contractors and partners", "Specialist assessment and testing capacity for larger suppliers, consultancies and advisers.",
 """

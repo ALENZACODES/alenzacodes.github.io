@@ -203,6 +203,15 @@ body="""
 ## Assurances, sécurité et documents
 
 Renseignez-vous pendant le cadrage sur les exigences d'assurance, d'enquête de sécurité et d'inscription des fournisseurs propres à votre organisation. Voir notre [fiche de capacités](/capability-statement/).
+
+## Pour les acheteurs du gouvernement fédéral
+
+- **Où les marchés sont publiés.** CanadaBuys est la source officielle des avis d'appel d'offres et d'attribution du gouvernement du Canada. Les avis et les documents d'appel d'offres sont gratuits et accessibles sans inscription.
+- **Les petits achats.** Selon Soutien en approvisionnement Canada, pour les achats de faible valeur, sous 25 000 $ pour les biens et 40 000 $ pour les services, les fournisseurs peuvent s'adresser directement aux ministères et organismes. Vérifiez les règles de votre propre organisation.
+- **Avant l'attribution d'un contrat.** Le gouvernement demande aux fournisseurs un numéro d'entreprise de l'ARC et un compte SAP Business Network. Certains ministères, comme Services partagés Canada, ajoutent leur propre étape d'inscription.
+- **De l'aide gratuite pour tous.** Soutien en approvisionnement Canada offre gratuitement des séminaires et de l'aide personnalisée; sa ligne InfoLine nationale est le 1-800-811-1148.
+
+Dites-nous quelle voie s'applique à votre achat; nous confirmerons par écrit, avant toute entente, que nous remplissons ses exigences.
 """),
 
 "/contact/": dict(
@@ -280,7 +289,7 @@ Un [exemple public de rapport d'évaluation](/services/sample-report/), notre [m
 
 ## Documents d'entreprise
 
-Les numéros d'enregistrement, les certificats d'assurance et les autres documents d'approvisionnement sont fournis sur demande.
+Indiquez-nous les exigences d'inscription, d'assurance et de sécurité liées à votre achat. Nous confirmons par écrit, pendant le cadrage et avant toute entente, ce que nous pouvons fournir pour cet achat. Voir [comment acheter](/services/how-to-buy/).
 """),
 
 "/healthcare/accessibility-ai-software-and-hardware/": dict(
