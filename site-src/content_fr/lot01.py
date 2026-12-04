@@ -209,6 +209,8 @@ body="""
 
 ALENZA CODES est dirigée par son fondateur, John Khan, qui participe à chaque mandat. Il possède une formation de cycle supérieur en science des données et en intelligence artificielle, une longue carrière en affaires et en finance, et plusieurs années d'engagement au sein de conseils voués à l'accessibilité et au handicap en Ontario. Il détient le titre CIM et le titre AMD ROCm Certified Associate.
 
+Notre équipe a travaillé chez Google, Intel, Boeing, Disney, Meta, Siemens, Accenture, Tesla, IBM et Johnson & Johnson, et apporte une expérience acquise dans des entreprises d'ingénierie, de santé et de technologie.
+
 ## Capacités principales
 
 - **Évaluation indépendante de l'IA :** inventaires, classement des risques, évaluation d'impact (EIA, analyse d'impact sur les droits fondamentaux, démarche alignée sur ISO/IEC 42005), essais et plans de correction. Voir les [services](/services/).
