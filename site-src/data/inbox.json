@@ -311,5 +311,106 @@
   "where": "Research",
   "kind": "research",
   "id": "https://arxiv.org/abs/2611.37435v1"
+ },
+ {
+  "title": "Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+  "link": "https://www.federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change",
+  "date": "2026-12-07",
+  "summary": "",
+  "doctype": "Notice",
+  "source": "US Federal Register",
+  "where": "United States (federal)",
+  "kind": "regulation",
+  "id": "https://www.federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change"
+ },
+ {
+  "title": "Parliamentary Secretary Noormohamed to highlight Budget 2026 federal support in Vancouver",
+  "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/parliamentary-secretary-noormohamed-to-highlight-budget-2026-federal-support-in-vancouver.html",
+  "date": "2026-12-03",
+  "summary": "Taleeb Noormohamed, Parliamentary Secretary to the Minister of Artificial Intelligence and Digital Innovation, will host an event in Vancouver to highlight Budget 2026 investments to build a healthy and secure future in British Columbia.",
+  "source": "Innovation, Science and Economic Development Canada",
+  "where": "Canada (federal)",
+  "kind": "regulation",
+  "id": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/parliamentary-secretary-noormohamed-to-highlight-budget-2026-federal-support-in-vancouver.html"
+ },
+ {
+  "title": "Transparent Where It Matters Most: Combining Interpretable and Black-Box AI for High-Stakes Decisions",
+  "link": "https://arxiv.org/abs/2612.07865v1",
+  "date": "2026-12-04",
+  "summary": "Artificial intelligence (AI) increasingly supports high-stakes decisions in healthcare, business, education, criminal justice, and other areas of society. To ensure the interpretability of these decisions, leading scholars have advocated systematically replacing black-box AI with inherently interpretable models. However, the substantial predictive gains recently achieved by frontier models, such a…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.07865v1"
+ },
+ {
+  "title": "EuSpRIG at 25: From Cell Errors to Sociotechnical Risk in the Age of AI",
+  "link": "https://arxiv.org/abs/2612.07519v1",
+  "date": "2026-12-04",
+  "summary": "Over the past twenty-five years, the EuSpRIG community has traced the evolution of spreadsheet risk from a relatively narrow concern with cell-level errors to a broad sociotechnical understanding of spreadsheet systems embedded in organisational governance. Early research established the empirical frequency of spreadsheet errors and the compounding probability of model failure. Subsequent work exp…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.07519v1"
+ },
+ {
+  "title": "DecisionDiff: Versioned Change Control for AI-Influenced Conference Decisions",
+  "link": "https://arxiv.org/abs/2612.06879v1",
+  "date": "2026-12-04",
+  "summary": "AI-use policies in peer review differ in consent, permitted assistance, disclosure, and tool access. We propose DecisionDiff, a conference-specific change-control protocol for recording which policy governed an AI-influenced review, meta-review, or program-chair action. Within an instrumented workflow, a proposal records the prior decision version, policy profile, input references, tool configurat…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.06879v1"
+ },
+ {
+  "title": "Deviant Machines 2.0: Merton's Adaptations from Conformity to Rebellion in AI Agents",
+  "link": "https://arxiv.org/abs/2612.06139v1",
+  "date": "2026-12-03",
+  "summary": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structure and anomie to the training and deployment of these systems, it argues that AI training reproduces the imbalance between goals and means Me…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.06139v1"
+ },
+ {
+  "title": "Resume optimization with large language models disrupts candidate rankings in recruitment",
+  "link": "https://arxiv.org/abs/2612.05930v2",
+  "date": "2026-12-03",
+  "summary": "Job applicants can now use generative AI to tailor their resumes to any posting, while employers increasingly screen applicants with automated similarity scores. If many applicants optimize for the same posting, what remains of the information that sets them apart? Earlier work has studied aggregate hiring outcomes, fairness under strategic AI use, and hallucinated content in rewritten resumes, bu…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.05930v2"
+ },
+ {
+  "title": "Governing model memory: the operationalisation of enforcement of the right to erasure under the GDPR",
+  "link": "https://arxiv.org/abs/2612.05616v1",
+  "date": "2026-12-03",
+  "summary": "Deploying LLMs poses significant challenges for enforcing the right to erasure under Article 17 GDPR. Unlike traditional databases, LLMs lack mechanisms for the targeted removal of data and store information in distributed, probabilistic representations. Rather than diminishing fundamental rights, this technical complexity necessitates reexamining how the right to erasure is implemented and enforc…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.05616v1"
+ },
+ {
+  "title": "Visual-Intuition Machine Learning Pedagogy and Digital Architectural Agency: A Multi-Cohort Study with Longitudinal Institutional Records",
+  "link": "https://arxiv.org/abs/2612.04653v1",
+  "date": "2026-12-02",
+  "summary": "Non-computer-science engineering students often enter machine learning education with strong professional knowledge but limited programming and mathematics experience. This study examines a course in which instruction shifted progressively toward an architecture-first, visual-intuition approach, and asks what can and cannot be said about that period based on the available evidence. A multi-cohort …",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.04653v1"
+ },
+ {
+  "title": "Decision Intelligence Framework: High-Stakes Decision-Making through a Layered Architecture for Governing AI",
+  "link": "https://arxiv.org/abs/2612.00874v2",
+  "date": "2026-12-01",
+  "summary": "Generative AI is moving from assisting individuals to exercising delegated decision authority within organizations. This transition creates an opportunity to turn distributed knowledge into coordinated action and pursue organizational outcomes through continuous decision-making. Yet an organization can go wrong while every AI output passes review. Decision reliability emerges from the sociotechnic…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.00874v2"
  }
 ]

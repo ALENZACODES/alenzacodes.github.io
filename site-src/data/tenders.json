@@ -1,30 +1,6 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-08",
  "items": [
-  {
-   "title": "One (1) Senior Business Consultant",
-   "buyer": "Department of National Defence (DND)",
-   "closes": "2026-12-04",
-   "published": "2026-11-12",
-   "type": "Request for Proposal",
-   "method": "Competitive - Selective tendering",
-   "region": "*National Capital Region (NCR)",
-   "number": "W8486-270974/A",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=W8486-270974/A",
-   "summary": "NOTICE OF PROPOSED PROCUREMENT File Number: W8486-270974/A Tier: 1 (< $4.5M) This requirement is for the Department of National Defence (DND) for the services of One (1) Senior Business Consultant under Stream 2, Business Consulting/Change Management Stream. The intent of this so…"
-  },
-  {
-   "title": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Q&A #7, Amendment 3",
-   "buyer": "National Research Council of Canada (NRC)",
-   "closes": "2026-12-08",
-   "published": "2026-11-10",
-   "type": "Request for Proposal",
-   "method": "Competitive - Open bidding",
-   "region": "*Canada",
-   "number": "26-58007 Q & A #7 / Question et Réponse 7, Amendment/Modification 3",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=26-58007 Q & A #7 / Question et Réponse 7, Amendment/Modification 3",
-   "summary": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Question and Answer Number 7 (Q&A #7) Please see tender documents for Amendment #3 to RFP 26-58007 ALL OTHER TERMS AND CONDITIONS REMAIN THE SAME ___________________________________________…"
-  },
   {
    "title": "Artificial Intelligence (AI) decision-making process visibility, traceability and compliance governance",
    "buyer": "Department of Public Works and Government Services (PSPC)",
@@ -36,6 +12,18 @@
    "number": "EN578-24ISC4/100",
    "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=EN578-24ISC4/100",
    "summary": "****AMENDMENT 003 - An attachment has been added. The document contains questions and answers related to the Challenge. ***AMENDMENT 002 - An attachment has been added to amend the closing date. **AMENDMENT 001 - An attachment has been added. The document contains questions and a…"
+  },
+  {
+   "title": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Q&A #8",
+   "buyer": "National Research Council of Canada (NRC)",
+   "closes": "2026-12-08",
+   "published": "2026-11-10",
+   "type": "Request for Proposal",
+   "method": "Competitive - Open bidding",
+   "region": "*Canada",
+   "number": "26-58007 Q & A #8 / Question et Réponse 8",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=26-58007 Q & A #8 / Question et Réponse 8",
+   "summary": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Question and Answer Number 8 (Q&A #8) ALL OTHER TERMS AND CONDITIONS REMAIN UNCHANGED _______________________________________________________________________________________________________…"
   },
   {
    "title": "B2B Matchmaking Services in Germany",
