@@ -44,6 +44,7 @@ def render(sections, head, footer, md, esc, card, reviewed, chart_html=None, cha
     <h1>Keeping AI accountable in the information age.</h1>
     <p class="deck">ALENZA CODES is an independent studio in Toronto. We test AI systems and publish the evidence, so anyone can check our findings. We also track how governments around the world regulate AI.</p>
     <p class="actions"><a class="btn" href="/services/">Work with us</a><a class="btn line" href="/blog/">Read the analysis</a></p>
+    <p><a href="/access/">Ontario-first accessibility app</a>, in development.</p>
   </div>
   <div class="figure">
     <p class="label">US federal documents that mention artificial intelligence</p>
@@ -173,6 +174,7 @@ def render_fr(sections, fr_pages, head, footer, esc, chart_html, charts, fr_typo
     <h1>Une IA responsable, à l'ère de l'information.</h1>
     <p class="deck">ALENZA CODES est un studio indépendant établi à Toronto. Nous mettons à l'essai des systèmes d'IA et publions les preuves, afin que chacun puisse vérifier nos constats. Nous suivons aussi la façon dont les gouvernements du monde encadrent l'IA.</p>
     <p class="actions"><a class="btn" href="/services/">Travailler avec nous</a><a class="btn line" href="/blog/">Lire les analyses</a></p>
+    <p><a href="/access/" lang="en">Ontario-first accessibility app</a>, en développement.</p>
   </div>
   <div class="figure">
     <p class="label">Documents fédéraux américains qui mentionnent l'intelligence artificielle</p>

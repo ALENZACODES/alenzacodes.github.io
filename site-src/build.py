@@ -262,6 +262,23 @@ def render_page(p, sec, allpages):
         note += '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v if k=='Primary source' else esc(v)}</dd></div>" for k, v in facts) + "</dl>"
     if sec.get("disclaimer"):
         note = f'<p class="note">{esc(sec["disclaimer"])}</p>'
+    # A standalone page with no siblings (the product page) has no section index
+    # and no "read next" list. Skip the empty sidebar so the article is the page.
+    if sec.get("standalone") and len(sec["pages"]) == 1:
+        out = head(p["title"], p["summary"], p["url"])
+        out += f"""<main id="main" class="wrap page">
+{crumbs([(p.get("short") or p["title"], None)])}
+<article class="prose">
+<h1>{esc(p["title"])}</h1>
+<p class="deck">{esc(p["summary"])}</p>
+{note}
+{body}
+{src_html}
+</article>
+</main>"""
+        if has_chart:
+            out += '<script src="/assets/charts.js" defer></script>'
+        return out + footer()
     out = head(p["title"], p["summary"], p["url"])
     out += f"""<main id="main" class="wrap page">
 {crumbs([(sec["title"], sec["url"]), (p.get("short") or p["title"], None)])}
