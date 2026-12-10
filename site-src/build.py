@@ -25,7 +25,7 @@ EN_UI = {
     "foot": [("Track", [("Analysis", "/blog/"), ("Interactive tools", "/interactive/"), ("AI Watch", "/watch/"), ("Key dates", "/watch/calendar/"), ("World AI law", "/world/"), ("Frameworks", "/frameworks/")]),
              ("Sectors", [("Healthcare AI", "/healthcare/"), ("Governance guides", "/guides/"), ("Glossary", "/glossary/"), ("Risk briefs", "/risks/"), ("Tool directory", "/tools/"), ("Sources we follow", "/sources/")]),
              ("People", [("Researchers", "/researchers/"), ("Institutes", "/institutes/"), ("Founder's outlook", "/outlook/"), ("Careers", "/careers/")]),
-             ("Work with us", [("Services", "/services/"), ("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
+             ("Work with us", [("Open method", "/method/"), ("Capability statement", "/capability-statement/"), ("Procurement", "/procurement/"), ("Contact", "/contact/")])],
     "fine": "Information on this site is general and educational. It is not legal, medical, regulatory or financial advice. Every page links to its official sources; confirm against them before relying on it.",
     "legal": "Disclaimer &amp; privacy", "a11y": "Accessibility", "sitemap": "Site map",
     "company": "ALENZA CODES is a studio of 2846352 Ontario Inc., Toronto, Ontario, Canada. &copy; 2026",
@@ -33,13 +33,13 @@ EN_UI = {
 FR_UI = {
     "skip": "Passer au contenu", "main": "Navigation principale", "menu": "Menu", "search": "Recherche",
     "nav": {"Analysis": "Analyses", "Watch": "Veille", "World": "Monde", "Frameworks": "Cadres", "Healthcare": "Santé",
-            "Tools": "Outils", "Guides": "Guides", "Services": "Services", "Careers": "Carrières"},
+            "Tools": "Outils", "Guides": "Guides", "Careers": "Carrières"},
     "more": [("Chercheurs", "/researchers/"), ("Méthode", "/method/"), ("Glossaire", "/glossary/"), ("Instituts", "/institutes/"),
              ("Approvisionnement", "/procurement/"), ("Fiches de risques", "/risks/")],
     "foot": [("Suivre", [("Analyses", "/blog/"), ("Outils interactifs", "/interactive/"), ("Veille IA", "/watch/"), ("Dates clés", "/watch/calendar/"), ("Lois sur l'IA dans le monde", "/world/"), ("Cadres", "/frameworks/")]),
              ("Secteurs", [("IA en santé", "/healthcare/"), ("Guides de gouvernance", "/guides/"), ("Glossaire", "/glossary/"), ("Fiches de risques", "/risks/"), ("Répertoire d'outils", "/tools/"), ("Nos sources", "/sources/")]),
              ("Personnes", [("Chercheurs", "/researchers/"), ("Instituts", "/institutes/"), ("Vision du fondateur", "/outlook/"), ("Carrières", "/careers/")]),
-             ("Travailler avec nous", [("Services", "/services/"), ("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
+             ("Travailler avec nous", [("Méthode ouverte", "/method/"), ("Fiche de capacités", "/capability-statement/"), ("Approvisionnement", "/procurement/"), ("Nous joindre", "/contact/")])],
     "fine": "L'information présentée sur ce site est générale et éducative. Elle ne constitue pas un avis juridique, médical, réglementaire ou financier. Chaque page renvoie à ses sources officielles; vérifiez-les avant de vous y fier.",
     "legal": "Avis et confidentialité", "a11y": "Accessibilité", "sitemap": "Plan du site",
     "company": "ALENZA CODES est un studio de 2846352 Ontario Inc., Toronto (Ontario), Canada. &copy; 2026",
@@ -49,7 +49,7 @@ ORDER = ["watch", "world", "frameworks", "healthcare", "researchers", "institute
          "guides", "glossary", "services", "method", "procurement", "work", "about-site"]
 
 NAV = [("Analysis", "/blog/"), ("Watch", "/watch/"), ("World", "/world/"), ("Frameworks", "/frameworks/"),
-       ("Healthcare", "/healthcare/"), ("Tools", "/interactive/"), ("Guides", "/guides/"), ("Services", "/services/"), ("Careers", "/careers/")]
+       ("Healthcare", "/healthcare/"), ("Tools", "/interactive/"), ("Guides", "/guides/"), ("Careers", "/careers/")]
 
 MD = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list"])
 
@@ -91,6 +91,11 @@ CSS = (SRC / "style.css").read_text()
 
 FR_URLS = set()
 
+def is_services(path):
+    """English or French URL of a Services page. The pages stay; they are not linked from the chrome."""
+    en = path[3:] if path.startswith("/fr/") else path
+    return en == "/services/" or en.startswith("/services/")
+
 def lang_links(path, lang):
     """hreflang alternates and the visible language switch for a page."""
     en = path[3:] if lang == "fr" else path
@@ -117,7 +122,7 @@ def head(title, desc, path, extra="", lang="en"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{SITE}{path}">
+{('<meta name="robots" content="noindex">\n' if is_services(path) else '')}<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="/assets/favicon.png">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -448,7 +453,7 @@ def main():
     write("/sitemap/", home.render_sitemap(sections, head, footer, esc)); urls.append("/sitemap/")
     (ROOT / "404.html").write_text(home.render_404(head, footer))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"  <url><loc>{SITE}{u}</loc><lastmod>{REVIEWED_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{REVIEWED_ISO}</lastmod></url>\n" for u in urls if not is_services(u)) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm)
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (ROOT / "assets" / "site.css").write_text(CSS)
