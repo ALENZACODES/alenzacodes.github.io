@@ -412,5 +412,215 @@
   "where": "Research",
   "kind": "research",
   "id": "https://arxiv.org/abs/2612.00874v2"
+ },
+ {
+  "title": "MHRA seeks views on software and AI medical devices improvements",
+  "link": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+  "date": "2026-12-11",
+  "summary": "Draft guidance on Predetermined Change Control Plans marks first commitment delivered following Government’s response to National Commission's recommendations.",
+  "source": "GOV.UK news and communications",
+  "where": "United Kingdom",
+  "kind": "regulation",
+  "id": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements"
+ },
+ {
+  "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+  "link": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+  "date": "2026-12-09",
+  "summary": "NIST has released a draft of its SI Risk Management Framework 2.0, the successor to the AI Risk Management Framework 1.0.",
+  "source": "NIST news",
+  "where": "United States (federal)",
+  "kind": "regulation",
+  "id": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks"
+ },
+ {
+  "title": "Government of Canada launches free course to help Canadians understand and use AI with confidence",
+  "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html",
+  "date": "2026-12-14",
+  "summary": "Canadians have questions about artificial intelligence (AI), including how it works, how it can be used safely and responsibly, and what happens to their information when they use it.",
+  "source": "Innovation, Science and Economic Development Canada",
+  "where": "Canada (federal)",
+  "kind": "regulation",
+  "id": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html"
+ },
+ {
+  "title": "Government of Canada advances AI literacy for Canadians",
+  "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-advances-ai-literacy-for-canadians.html",
+  "date": "2026-12-13",
+  "summary": "The Honourable Evan Solomon, Minister of Artificial Intelligence and Digital Innovation and Minister responsible for the Federal Economic Development Agency for Southern Ontario, will announce the launch of AI for All: Essentials for Canadians, part of Canada’s National AI Literacy Initiative and a key deliverable under Canada’s National Artificial Intelligence Strategy: AI for All.",
+  "source": "Innovation, Science and Economic Development Canada",
+  "where": "Canada (federal)",
+  "kind": "regulation",
+  "id": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-advances-ai-literacy-for-canadians.html"
+ },
+ {
+  "title": "Canada and India bring together students to build AI prototypes in health care",
+  "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-and-india-bring-together-students-to-build-ai-prototypes-in-health-care.html",
+  "date": "2026-12-11",
+  "summary": "Artificial intelligence (AI) has the potential to help health care providers make better use of their resources and improve patient care.",
+  "source": "Innovation, Science and Economic Development Canada",
+  "where": "Canada (federal)",
+  "kind": "regulation",
+  "id": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-and-india-bring-together-students-to-build-ai-prototypes-in-health-care.html"
+ },
+ {
+  "title": "Minister Solomon attends Canada–India AI Hackathon awards ceremony",
+  "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-solomon-attends-canadaindia-ai-hackathon-awards-ceremony.html",
+  "date": "2026-12-10",
+  "summary": "Minister Solomon attends Canada–India AI Hackathon awards ceremony",
+  "source": "Innovation, Science and Economic Development Canada",
+  "where": "Canada (federal)",
+  "kind": "regulation",
+  "id": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-solomon-attends-canadaindia-ai-hackathon-awards-ceremony.html"
+ },
+ {
+  "title": "TUPaIR: Tenant Unaware Prediction and Informed Routing for Canvassing Households at Risk for Eviction",
+  "link": "https://arxiv.org/abs/2612.22619v1",
+  "date": "2026-12-14",
+  "summary": "There is increasing interest among municipalities in using eviction-risk predictions to allocate canvassers who conduct door-to-door outreach for tenants in high-risk properties. These predictions are typically tenant-unaware: they rely on property-, owner-, and neighborhood-level information because tenant data are often unavailable to governments, and using them raises fairness and procedural co…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.22619v1"
+ },
+ {
+  "title": "Living Beneath the Cloud: Community Accountability and Political Transitions Around a State-Owned Data Center in Bangladesh",
+  "link": "https://arxiv.org/abs/2612.22196v1",
+  "date": "2026-12-14",
+  "summary": "Governments promote data centers as a means of national development, yet their construction and operation can reshape the livelihoods and environments of local communities. Understanding such development requires examining whether its promises translate into improvements in residents' lives and who remains accountable to these communities when governments change. To examine this, we conducted a fo…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.22196v1"
+ },
+ {
+  "title": "SCOPE: LLM-Driven Scenario Simulation for AI Impact Assessment",
+  "link": "https://arxiv.org/abs/2612.21973v1",
+  "date": "2026-12-14",
+  "summary": "AI Impact Assessment (AIIA) has become central to trustworthy AI governance, yet remains difficult to operationalize at scale. We introduce SCOPE, an LLM-assisted framework for scenario-based AIIA that integrates document reasoning, taxonomy-grounded event generation, simulation, and criteria-based impact reporting. Rather than generating assessments directly from source materials describing the A…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.21973v1"
+ },
+ {
+  "title": "From Predictive Evidence to Ethical Judgment: A Retrospective Audit of Automobile Insurance Models",
+  "link": "https://arxiv.org/abs/2612.20338v1",
+  "date": "2026-12-13",
+  "summary": "Insurance AI raises questions about consent, discrimination, explainability, and institutional responsibility. This paper develops five ethical standards through Kantian, utilitarian, and Rawlsian perspectives and connects empirical evidence to proposed decisions and accountable roles. A retrospective automobile-insurance audit examines 10,301 deduplicated records, including 3,091 held-out records…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.20338v1"
+ },
+ {
+  "title": "Dynamics of favoritism, cronyism, nepotism, and impartiality in academia using elementary cellular automata",
+  "link": "https://arxiv.org/abs/2612.18811v1",
+  "date": "2026-12-11",
+  "summary": "Nowadays, the behavior of individuals who promote preferential treatment based on personal relationships rather than merit across different organizational environments is increasingly evident. Such conduct can be described as favoritism, cronyism, and nepotism, which override established procedures and ethical principles. However, despite the presence of these negative behaviors in daily life, the…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.18811v1"
+ },
+ {
+  "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
+  "link": "https://arxiv.org/abs/2612.17306v1",
+  "date": "2026-12-10",
+  "summary": "AI alignment involves both making systems follow intended objectives and deciding whose intentions and values should guide them. Technical control and independent safety evaluation do not, by themselves, establish the legitimacy of those choices or the accountability of the institutions making them. This perspective examines alignment through seven representational shifts drawing on sociology, ind…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.17306v1"
+ },
+ {
+  "title": "Strategic Games and Algorithmic Secrecy",
+  "link": "https://arxiv.org/abs/2612.16831v1",
+  "date": "2026-12-10",
+  "summary": "Whether algorithmic transparency enables gaming depends on three conditions: how tightly the decision-making proxies track the target that would ideally determine the outcome, how easily decision subjects can alter those proxies, and whether such strategic alterations lead to mistaken decisions. Industry, government, and some legal scholarship claim that algorithmic decision-making processes shoul…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.16831v1"
+ },
+ {
+  "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
+  "link": "https://arxiv.org/abs/2612.16781v1",
+  "date": "2026-12-10",
+  "summary": "Post-quantum cryptography (PQC) migration is usually framed as a technical problem, but for organizations outside direct government mandates it is largely a governance problem. Universities hold student, health and research data that stay sensitive for decades, yet U.S. federal PQC mandates do not name them. We interviewed 13 IT and cybersecurity leaders at U.S. colleges and universities in summer…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.16781v1"
+ },
+ {
+  "title": "Pondering the Future of Chemical Research Amid the Wider Adoption of Artificial Intelligence Technologies",
+  "link": "https://arxiv.org/abs/2612.19186v1",
+  "date": "2026-12-10",
+  "summary": "The rapid adoption of artificial intelligence and machine learning in chemistry coincides with mounting structural pressures on academic research, including funding constraints, talent competition, and changing attitudes toward scientific careers. In this Perspective, we argue that this combination of trends may reshape how and by whom chemical knowledge is produced, rather than simply increase re…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.19186v1"
+ },
+ {
+  "title": "SoK: Shadow IT, Shadow AI, and the Shift from Artefact-Centred to Execution-Path Assurance",
+  "link": "https://arxiv.org/abs/2612.16546v1",
+  "date": "2026-12-10",
+  "summary": "Shadow AI is often characterised as an extension of Shadow IT, yet it remains unclear whether the assumptions, risks, and governance controls developed for Shadow IT adequately apply to the unauthorised use of generative and agentic AI systems. This paper presents a Systematisation of Knowledge comparing Shadow IT and Shadow AI across organisational, security, and governance literature. Our synthe…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.16546v1"
+ },
+ {
+  "title": "Real Revenue, Not Yet Advantage: A Three-Lens Assessment of Quantum Computing's Commercial Readiness",
+  "link": "https://arxiv.org/abs/2612.16533v2",
+  "date": "2026-12-10",
+  "summary": "Quantum computing attracts record public funding and capital-market attention, yet managers lack a consistent way to judge how close the technology is to delivering commercial value. Existing readiness frameworks rely on coarse readiness levels, and even logical-qubit counts are not comparable unless the type of error correction is reported. This article proposes a three-lens readiness framework t…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.16533v2"
+ },
+ {
+  "title": "Observation-Rooted Digital Twins: A Formal Theory of Privacy and Decoupling",
+  "link": "https://arxiv.org/abs/2612.16509v1",
+  "date": "2026-12-10",
+  "summary": "As Digital Twins (DTs) evolve from virtual replicas of physical assets into autonomous counterparts for sovereign people, they must reason under uncertainty while obeying strict legal, safety, and privacy boundaries. Designing a minimal cognitive core for DTs that derives structured beliefs, causal inferences, and self-awareness without conflating empirical evidence with exogenous norms remains an…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.16509v1"
+ },
+ {
+  "title": "Compute buys capacity, not honesty: the time and requirements for raising alignment",
+  "link": "https://arxiv.org/abs/2612.15899v1",
+  "date": "2026-12-09",
+  "summary": "Training compute is the quantity by which frontier AI systems are now governed, and the quantity by which capability is forecast. Using the MASK honesty benchmark and Epoch AI's compute archive, I construct an effective-capability index fitted to seventeen large language models. I show that capability and alignment part company as models scale. Accuracy, as a measure of capability, rises reliably …",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.15899v1"
+ },
+ {
+  "title": "Inclusive governance for language as digital public infrastructure: A case study of the proposed Kenya language corpus framework",
+  "link": "https://arxiv.org/abs/2612.15297v1",
+  "date": "2026-12-09",
+  "summary": "The global artificial intelligence (AI) ecosystem is increasingly dependent on vast repositories of language data, yet the governance structures that oversee this data collection have remained persistently extractive, replicating long-standing patterns of colonial knowledge extraction to the detriment of linguistically diverse and historically marginalised communities. This paper investigates how …",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.15297v1"
+ },
+ {
+  "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+  "link": "https://arxiv.org/abs/2612.15240v1",
+  "date": "2026-12-09",
+  "summary": "Governments are under pressure to set policy on AI and jobs, as use of frontier AI has grown rapidly in the few years since these systems became widely available. Anthropic, OpenAI, Microsoft, and Google have begun to analyze and publish findings from usage data: anonymized records of what people ask AI systems to do. A review finds these studies promising, but identifies eight limitations that cu…",
+  "source": "arXiv: Computers and Society (cs.CY)",
+  "where": "Research",
+  "kind": "research",
+  "id": "https://arxiv.org/abs/2612.15240v1"
  }
 ]

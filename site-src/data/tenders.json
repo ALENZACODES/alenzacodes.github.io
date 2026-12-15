@@ -1,78 +1,6 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-15",
  "items": [
-  {
-   "title": "Artificial Intelligence (AI) decision-making process visibility, traceability and compliance governance",
-   "buyer": "Department of Public Works and Government Services (PSPC)",
-   "closes": "2026-12-08",
-   "published": "2026-10-30",
-   "type": "Request for Proposal",
-   "method": "Competitive - Selective tendering",
-   "region": "*Canada",
-   "number": "EN578-24ISC4/100",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=EN578-24ISC4/100",
-   "summary": "****AMENDMENT 003 - An attachment has been added. The document contains questions and answers related to the Challenge. ***AMENDMENT 002 - An attachment has been added to amend the closing date. **AMENDMENT 001 - An attachment has been added. The document contains questions and a…"
-  },
-  {
-   "title": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Q&A #8",
-   "buyer": "National Research Council of Canada (NRC)",
-   "closes": "2026-12-08",
-   "published": "2026-11-10",
-   "type": "Request for Proposal",
-   "method": "Competitive - Open bidding",
-   "region": "*Canada",
-   "number": "26-58007 Q & A #8 / Question et Réponse 8",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=26-58007 Q & A #8 / Question et Réponse 8",
-   "summary": "26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Question and Answer Number 8 (Q&A #8) ALL OTHER TERMS AND CONDITIONS REMAIN UNCHANGED _______________________________________________________________________________________________________…"
-  },
-  {
-   "title": "B2B Matchmaking Services in Germany",
-   "buyer": "Department of Foreign Affairs, Trade and Development (GAC)",
-   "closes": "2026-12-09",
-   "published": "2026-11-24",
-   "type": "Request for Proposal",
-   "method": "Competitive - Open bidding",
-   "region": "*Germany",
-   "number": "27-328927-MM",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=27-328927-MM",
-   "summary": "The Embassy of Canada in Germany is seeking the services of an experienced contractor to deliver the Business-to-Business (B2B) program for Canadian companies during an upcoming trade mission to Germany. The contractor will organize a series of business-to-business (B2B) matchmak…"
-  },
-  {
-   "title": "B2B Matchmaking Services in France",
-   "buyer": "Department of Foreign Affairs, Trade and Development (GAC)",
-   "closes": "2026-12-09",
-   "published": "2026-11-24",
-   "type": "Request for Proposal",
-   "method": "Competitive - Open bidding",
-   "region": "*France",
-   "number": "27-328926-MM",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=27-328926-MM",
-   "summary": "The Embassy of Canada in France is seeking the services of an experienced contractor to deliver the Business-to-Business (B2B) program for Canadian companies during an upcoming trade mission to France. The contractor will organize a series of business-to-business (B2B) matchmakin…"
-  },
-  {
-   "title": "AI and Cyber KSAO Analysis",
-   "buyer": "Office of the Superintendent of Financial Institutions (OSFI)",
-   "closes": "2026-12-11",
-   "published": "2026-11-25",
-   "type": "Request for Proposal",
-   "method": "Competitive - Selective tendering",
-   "region": "*National Capital Region (NCR)",
-   "number": "20260703",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=20260703",
-   "summary": "The Chief Human Resources Officer (CHRO) of the Office of the Superintendent of Financial Institutions (OSFI) requires a focused analysis of the knowledge, skills, abilities, and other attributes (KSAOs) such as attitudes, values, and ethics required for expertise in artificial i…"
-  },
-  {
-   "title": "BPM026968 - Containerized HPC and AI Module for the NRC",
-   "buyer": "Shared Services Canada",
-   "closes": "2026-12-21",
-   "published": "",
-   "type": "Request for Proposal",
-   "method": "Competitive - Open bidding",
-   "region": "*National Capital Region (NCR)",
-   "number": "BPM026968/35565",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=BPM026968/35565",
-   "summary": "Solicitation Number: BPM026968Department: Shared Services Canada (SSC) on behalf of National Research Council of Canada (NRC)Title: Containerized High-Performance Computing (HPC) and Artificial Intelligence (AI) Modulefor the National Research Council of CanadaDescription: Canada…"
-  },
   {
    "title": "Field Deployable and Rapid Sequencing Genomics Technologies",
    "buyer": "Department of Public Works and Government Services (PSPC)",
@@ -83,7 +11,55 @@
    "region": "*Canada",
    "number": "EN578-26ISC2/001",
    "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=EN578-26ISC2/001",
-   "summary": "*AMENDMENT 001 – An attachment has been added. The document contains the evaluation criteria, selection methodology, and vendor performance scorecard applicable to this Call for Innovation. Suppliers should review this document carefully, as it contains information that will be u…"
+   "summary": "**AMENDMENT 002 - An attachment has been added. The document contains questions and answers related to the Call for Innovations. *AMENDMENT 001 – An attachment has been added. The document contains the evaluation criteria, selection methodology, and vendor performance scorecard a…"
+  },
+  {
+   "title": "AI and Cyber KSAO Analysis",
+   "buyer": "Office of the Superintendent of Financial Institutions (OSFI)",
+   "closes": "2026-12-23",
+   "published": "2026-11-25",
+   "type": "Request for Proposal",
+   "method": "Competitive - Selective tendering",
+   "region": "*National Capital Region (NCR)",
+   "number": "20260703",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=20260703",
+   "summary": "The Chief Human Resources Officer (CHRO) of the Office of the Superintendent of Financial Institutions (OSFI) requires a focused analysis of the knowledge, skills, abilities, and other attributes (KSAOs) such as attitudes, values, and ethics required for expertise in artificial i…"
+  },
+  {
+   "title": "AI Agent Development and Implementation",
+   "buyer": "Office of the Auditor General (OAG)",
+   "closes": "2026-12-28",
+   "published": "2026-12-11",
+   "type": "Request for Proposal",
+   "method": "Competitive - Selective tendering",
+   "region": "*Canada",
+   "number": "20261480",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=20261480",
+   "summary": "Solution-based professional services to advance AI agent development maturity and to implement practical, value-driven business use cases. The Policy on Prioritizing Canadian Suppliers and Canadian Content in Strategic Federal Procurements applies to this solicitation of offers."
+  },
+  {
+   "title": "Request for Information (RFI) - AI-Enabled Narrative Risk Analysis and Assessment Platform",
+   "buyer": "Department of National Defence (DND)",
+   "closes": "2026-12-30",
+   "published": "2026-12-11",
+   "type": "Request for Information",
+   "method": "Competitive - Open bidding",
+   "region": "*Canada",
+   "number": "W6369-27-PSSC-127",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=W6369-27-PSSC-127",
+   "summary": "The Department of National Defence (DND) is seeking information from industry regarding commercially available AI-enabled narrative risk analysis and assessment platforms capable of supporting public information environment monitoring, narrative analysis, stakeholder and actor ma…"
+  },
+  {
+   "title": "Artificial Intelligence-enabled regulatory intelligence software solution",
+   "buyer": "Privy Council Office (PCO)",
+   "closes": "2026-12-31",
+   "published": "2026-12-09",
+   "type": "Advance Contract Award Notice",
+   "method": "Advance contract award notice",
+   "region": "*Canada",
+   "number": "20262000",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=20262000",
+   "summary": "This contract seeks to provide the Major Projects Office (MPO) with an enterprise subscription providing access to a consolidated corpus of regulatory records from Canadian federal, provincial and territorial regulatory, assessment and co-management bodies."
   },
   {
    "title": "AI Voice, Audio and Accessibility RFP",
@@ -100,7 +76,7 @@
   {
    "title": "Digital Twin Workplace Inventory and Asset Management Solution",
    "buyer": "Canada Revenue Agency (CRA)",
-   "closes": "2027-01-06",
+   "closes": "2027-01-13",
    "published": "2026-11-23",
    "type": "Request for Information",
    "method": "Competitive - Open bidding",
@@ -108,6 +84,30 @@
    "number": "1000576234",
    "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=1000576234",
    "summary": "The Canada Revenue Agency (CRA) is seeking information from industry regarding Digital Twin, Reality Capture, Inventory Management, Asset Metadata Management, and Artificial Intelligence-assisted inventory technologies. The objective of this RFI is to better understand current ma…"
+  },
+  {
+   "title": "Amendment #4, 26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Q&A #9",
+   "buyer": "National Research Council of Canada (NRC)",
+   "closes": "2027-01-15",
+   "published": "2026-11-10",
+   "type": "Request for Proposal",
+   "method": "Competitive - Open bidding",
+   "region": "*Canada",
+   "number": "26-58007, Amendment 4 Modification, Q & A #9 / Question et Réponse 9",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=26-58007, Amendment 4 Modification, Q & A #9 / Question et Réponse 9",
+   "summary": "Amendment #4, 26-58007 Mobile Ground Control Station (MGCS) and Cargo Trailer for Drone Field Operations Question and Answer Number 9 (Q&A #9) ALL OTHER TERMS AND CONDITIONS REMAIN UNCHANGED _________________________________________________________________________________________…"
+  },
+  {
+   "title": "BPM026968 - Containerized HPC and AI Module for the NRC",
+   "buyer": "Shared Services Canada",
+   "closes": "2027-01-27",
+   "published": "",
+   "type": "Request for Proposal",
+   "method": "Competitive - Open bidding",
+   "region": "*National Capital Region (NCR)",
+   "number": "BPM026968/35565",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=BPM026968/35565",
+   "summary": "Solicitation Number: BPM026968Department: Shared Services Canada (SSC) on behalf of National Research Council of Canada (NRC)Title: Containerized High-Performance Computing (HPC) and Artificial Intelligence (AI) Modulefor the National Research Council of CanadaDescription: Canada…"
   },
   {
    "title": "Request for Information (RFI) on Accessible Digital Technologies including Artificial Intelligence Systems",
